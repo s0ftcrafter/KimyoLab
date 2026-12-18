@@ -1,0 +1,186 @@
+{
+  "a": {
+    "1280x720": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 18.06
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "1920x1080": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.66
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    }
+  },
+  "b": {
+    "1280x720": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.66
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "1920x1080": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.66
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    }
+  }
+}

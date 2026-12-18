@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "KimyoLab",
+    "loading": "Yuklanmoqda…",
     "subtitle": "Virtual kimyo laboratoriyasi"
   },
   "catalog": {
@@ -19,8 +20,11 @@
       "oxides": "Oksidlar",
       "indicators": "Indikatorlar",
       "water": "Suv",
+      "other": "Boshqa",
       "all": "Hammasi"
-    }
+    },
+    "dragHint": "Modda ustiga bosing yoki uni kolbaga torting.",
+    "substanceLabel": "{name} ({formula})"
   },
   "element": {
     "atomicNumber": "tartib raqami",
@@ -55,7 +59,23 @@
     "title": "Kolba",
     "clear": "Tozalash",
     "hint": "Moddani shu yerga torting yoki ustiga bosing",
-    "empty": "Kolba bo'sh"
+    "empty": "Kolba bo'sh",
+    "maxSubstances": "Kolbaga ko‘pi bilan {max} ta modda qo‘shish mumkin.",
+    "remove": "Kolbadan olib tashlash: {name}"
+  },
+  "info": {
+    "title": "Modda haqida",
+    "name": "Nomi",
+    "formula": "Formulasi",
+    "state": "Agregat holati",
+    "color": "Rangi",
+    "close": "Yopish"
+  },
+  "design": {
+    "switch": "Interfeys varianti",
+    "a": "A",
+    "b": "B",
+    "separator": " | "
   },
   "teacher": {
     "title": "O'qituvchi paneli",
@@ -74,7 +94,8 @@
       "exchange": "almashinish",
       "neutralization": "neytrallanish",
       "combustion": "yonish",
-      "redox": "oksidlanish-qaytarilish"
+      "redox": "oksidlanish-qaytarilish",
+      "indicator": "indikator sinovi"
     },
     "effects": {
       "gasBubbles": "gaz pufakchalari",
@@ -88,6 +109,73 @@
   "settings": {
     "simplifiedAnimations": "Soddalashtirilgan animatsiyalar",
     "fullscreen": "To'liq ekran",
-    "language": "Til"
+    "language": "Til",
+    "languages": {
+      "ru": "RU",
+      "uz": "UZ"
+    }
+  },
+  "a": {
+    "brandStart": "Kimyo",
+    "brandEnd": "Lab",
+    "exitFullscreen": "To'liq ekran rejimidan chiqish",
+    "reagents": "Reaktivlar",
+    "legend": "Elementlar toifalari",
+    "elementLabel": "{number}, {name} ({symbol})",
+    "periodicKeys": "Enter yoki bo'sh joy tugmasi elementni kolbaga qo'shadi. Pastga strelka element kartasini ochadi.",
+    "closeMark": "✕",
+    "unknownValue": "—",
+    "groupPeriod": "guruh / davr",
+    "groupPeriodValue": "{group} / {period}",
+    "add": "Kolbaga qo'shish",
+    "addSubstance": "Kolbaga qo'shish: {name} ({formula})",
+    "filterCategory": "Birikmalar toifasi",
+    "other": "Boshqalar",
+    "emptyFilter": "Bu toifada birikmalar yo'q",
+    "releaseHint": "Qo'shish uchun qo'yib yuboring",
+    "contents": "Kolba tarkibi",
+    "clear": "Tozalash",
+    "verified": "✓ {label}",
+    "predicted": "≈ {label}",
+    "waiting": "Yana bir modda qo'shing",
+    "stepNumber": "{number}",
+    "steps": {
+      "choose": "Moddani tanlang",
+      "add": "Kolbaga qo'shing",
+      "watch": "Reaksiyani kuzating"
+    },
+    "effectList": "Reaksiya effektlari",
+    "gasEffect": "{label} ({formula})",
+    "effects": {
+      "dissolve": "erish",
+      "deposit": "qoplama",
+      "flame": "alanga",
+      "vigorous": "shiddatli reaksiya"
+    }
+  },
+  "b": {
+    "subtitle": "Virtual laboratoriya",
+    "exitFullscreen": "To'liq ekran rejimidan chiqish",
+    "catalog": "Moddalar katalogi",
+    "legend": "Ranglar izohi",
+    "elementDetails": "Element haqida",
+    "unknownValue": "Ma'lumot yo'q",
+    "elementCount": "{count} ta element",
+    "periodicHint": "Qo'shish uchun bosing yoki kolbaga torting.",
+    "periodicKeys": "Strelkalar yordamida elementni tanlang. Enter tugmasi uni kolbaga qo'shadi.",
+    "elementLabel": "{number}, {name} ({formula}). Kolbaga qo'shish",
+    "addSubstance": "Kolbaga qo'shish: {name} ({formula})",
+    "filterCategory": "Birikmalar toifasi",
+    "dropHint": "Moddani shu yerga torting",
+    "flaskFull": "Kolbada {max} ta modda bor. Boshqasini qo'shish uchun bittasini olib tashlang.",
+    "contents": "Kolba tarkibi",
+    "flaskCount": "Kolbada {max} tadan {count} ta modda bor",
+    "occupancy": "{count} / {max}",
+    "waiting": "Qaysi moddadan boshlaymiz?",
+    "waitingNext": "Yana bir modda qo'shing",
+    "startHint": "Element yoki birikmani tanlang. Tajriba natijasi shu yerda ko'rinadi.",
+    "nextHint": "Kolbadagi moddaga aralashtiriladigan moddani tanlang.",
+    "observationOnly": "Kolbadagi kuzatish",
+    "result": "Tajriba natijasi"
   }
 }
