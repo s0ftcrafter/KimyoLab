@@ -1,45 +1,6 @@
-import { Fragment } from 'react'
-import { formatFormula } from '../../engine'
-import type { Effect, ReactionResult } from '../../engine/types'
+import type { ReactionResult } from '../../engine'
 import { localized, type Lang, type useT } from '../../i18n'
-import { flameColor, smokeColor } from './effects/palette'
-
-const effectKeys = {
-  gas: 'a.effects.gasRelease', precipitate: 'reaction.effects.precipitate', color: 'reaction.effects.colorChange',
-  smoke: 'reaction.effects.smoke', glow: 'reaction.effects.glow', heat: 'reaction.effects.heating',
-  dissolve: 'a.effects.dissolve', deposit: 'a.effects.deposit', flame: 'a.effects.flame', vigorous: 'a.effects.vigorous',
-}
-
-function effectColor(effect: Effect, result: ReactionResult) {
-  switch (effect.kind) {
-    case 'gas': return effect.color ?? '#fff'
-    case 'precipitate':
-    case 'deposit': return effect.color
-    case 'color': return effect.to
-    case 'smoke': return smokeColor(result)
-    case 'flame': return flameColor(result)
-    case 'glow':
-    case 'heat': return '#ffb057'
-    default: return undefined
-  }
-}
-
-function Equation({ equation, precipitate }: { equation: string; precipitate?: string }) {
-  const parts = equation.split(/ (\+|(?:—[^→⇌]+)?[→⇌]) /)
-
-  return (
-    <p className="a-equation">
-      {parts.map((part, index) => {
-        if (index % 2 === 1) return <Fragment key={index}>{' '}<span className={part === '+' ? undefined : 'a-equation-arrow'}>{part}</span>{' '}</Fragment>
-        return <span className="a-equation-term" key={index}>{part.split(/([↓↑])/).map((token, i) =>
-          token === '↓' || token === '↑'
-            ? <span key={i} style={{ color: token === '↓' ? precipitate ?? '#fff' : '#fff' }}>{token}</span>
-            : token,
-        )}</span>
-      })}
-    </p>
-  )
-}
+import { Equation, ReactionEffect } from './ReactionDetails'
 
 export function TeacherPanel({ t, language, result, reactionKey, count }: {
   t: ReturnType<typeof useT>
@@ -78,8 +39,7 @@ export function TeacherPanel({ t, language, result, reactionKey, count }: {
           {!!result.effects.length && <ul className="a-observations" aria-label={t('a.effectList')}>
             {result.effects.map((effect, index) => (
               <li key={`${effect.kind}-${index}`}>
-                <span className="a-effect-icon" data-kind={effect.kind} style={{ color: effectColor(effect, result) }} aria-hidden="true" />
-                {effect.kind === 'gas' ? t('a.gasEffect', { label: t(effectKeys.gas), formula: formatFormula(effect.gas) }) : t(effectKeys[effect.kind])}
+                <ReactionEffect effect={effect} result={result} t={t} />
               </li>
             ))}
           </ul>}

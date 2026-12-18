@@ -8,6 +8,20 @@
           "horizontal": false
         }
       },
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "library-run": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
       "empty": {
         "consoleErrors": [],
         "scrollbars": {
@@ -35,7 +49,7 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 7.6
+        "averageFrameTimeMs": 7.62
       },
       "phenolphthalein-naoh": {
         "consoleErrors": [],

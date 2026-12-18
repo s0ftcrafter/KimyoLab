@@ -4,6 +4,7 @@ import { react, resolveSubstance, type ReactionResult } from '../engine'
 import type { Lang } from '../i18n'
 
 export const MAX_FLASK_SUBSTANCES = 4
+const REAGENT_STAGGER_MS = 260
 
 interface LabState {
   language: Lang
@@ -16,13 +17,14 @@ interface LabState {
   addToFlask: (id: string) => void
   removeFromFlask: (id: string) => void
   clearFlask: () => void
+  runReaction: (ids: readonly string[]) => Promise<void>
   selectSubstance: (id: string | null) => void
   toggleSimplified: () => void
 }
 
 export const useLabStore = create<LabState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       language: 'ru',
       flask: [],
       selectedSubstance: null,
@@ -47,6 +49,22 @@ export const useLabStore = create<LabState>()(
         return { flask, lastResult: react(flask), reactionKey: state.reactionKey + 1 }
       }),
       clearFlask: () => set({ flask: [], lastResult: null }),
+      runReaction: async (ids) => {
+        if (ids.length > MAX_FLASK_SUBSTANCES || new Set(ids).size !== ids.length
+          || ids.some((id) => !resolveSubstance(id))) return
+
+        const { addToFlask, clearFlask } = get()
+        clearFlask()
+        let flask = get().flask
+        for (const id of ids) {
+          if (flask.length) {
+            await new Promise<void>((resolve) => setTimeout(resolve, REAGENT_STAGGER_MS))
+            if (get().flask !== flask) return
+          }
+          addToFlask(id)
+          flask = get().flask
+        }
+      },
       selectSubstance: (selectedSubstance) => set({ selectedSubstance }),
       toggleSimplified: () => set((state) => ({ simplifiedAnimations: !state.simplifiedAnimations })),
     }),

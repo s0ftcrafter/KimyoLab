@@ -1,30 +1,18 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, type RefObject } from 'react'
 import type { useT } from '../../i18n'
 import { MAX_FLASK_SUBSTANCES } from '../../store/useLabStore'
 import { markInstructionsSeen } from './instructions-visit'
+import { Modal } from './Modal'
+import { ReactionsIcon } from './ReactionsIcon'
 
-const sections = ['add', 'catalog', 'flask', 'teacher', 'badges', 'settings', 'noReaction'] as const
+const sections = ['add', 'catalog', 'flask', 'teacher', 'badges', 'settings', 'noReaction', 'reactions'] as const
 
 export function Instructions({ t, close, returnFocus }: {
   t: ReturnType<typeof useT>
   close: () => void
   returnFocus: RefObject<HTMLButtonElement | null>
 }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const closeButton = useRef<HTMLButtonElement>(null)
-  const content = useRef<HTMLOListElement>(null)
-
-  useEffect(() => {
-    const modal = dialog.current!
-    const trigger = returnFocus.current
-    modal.showModal()
-    closeButton.current?.focus()
-    markInstructionsSeen()
-    return () => {
-      modal.close()
-      trigger?.focus()
-    }
-  }, [returnFocus])
+  useEffect(() => markInstructionsSeen(), [])
 
   const illustrations = {
     add: (
@@ -51,30 +39,13 @@ export function Instructions({ t, close, returnFocus }: {
     badges: <><span className="a-verified">{t('a.verified', { label: '' }).trim()}</span><span className="a-predicted">{t('a.predicted', { label: '' }).trim()}</span></>,
     settings: <><span className="a-instructions-sample">{t('settings.languages.ru')} / {t('settings.languages.uz')}</span><span className="a-switch-track" /></>,
     noReaction: <span className="a-help-symbol">{t('instructions.mark')}</span>,
+    reactions: <span className="a-instructions-sample"><ReactionsIcon /></span>,
   }
 
   return (
-    <dialog ref={dialog} className="a-instructions" aria-labelledby="a-instructions-title"
-      onCancel={(event) => { event.preventDefault(); close() }}
-      onClick={(event) => {
-        if (event.target !== event.currentTarget) return
-        const bounds = event.currentTarget.getBoundingClientRect()
-        if (event.clientX < bounds.left || event.clientX > bounds.right
-          || event.clientY < bounds.top || event.clientY > bounds.bottom) close()
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== 'Tab') return
-        event.preventDefault()
-        if (event.target === closeButton.current) content.current?.focus()
-        else closeButton.current?.focus()
-      }}>
-      <header className="a-instructions-header">
-        <h2 id="a-instructions-title">{t('instructions.title')}</h2>
-        <button ref={closeButton} className="a-button" type="button" aria-label={t('info.close')} onClick={close}>
-          {t('instructions.closeMark')}
-        </button>
-      </header>
-      <ol ref={content} className="a-instructions-list" tabIndex={0} aria-label={t('instructions.title')}>
+    <Modal className="a-instructions" title={t('instructions.title')} closeLabel={t('info.close')} closeMark={t('instructions.closeMark')}
+      close={close} returnFocus={returnFocus}>
+      <ol className="a-instructions-list" tabIndex={0} aria-label={t('instructions.title')}>
         {sections.map((section, index) => (
           <li key={section}>
             <span className="a-instructions-number" aria-hidden="true">{t('a.stepNumber', { number: index + 1 })}</span>
@@ -86,6 +57,6 @@ export function Instructions({ t, close, returnFocus }: {
           </li>
         ))}
       </ol>
-    </dialog>
+    </Modal>
   )
 }

@@ -5,6 +5,7 @@ import { useLab } from '../../lab/useLab'
 import { FlaskStage } from './FlaskStage'
 import { Instructions } from './Instructions'
 import { shouldShowInstructions } from './instructions-visit'
+import { ReactionsLibrary } from './ReactionsLibrary'
 import { ReagentsPanel } from './ReagentsPanel'
 import { TeacherPanel } from './TeacherPanel'
 import { TopBar } from './TopBar'
@@ -25,7 +26,9 @@ export default function DesignA() {
   const simplified = lab.simplified || (reducedMotion && !motionOverride)
   const [dragOver, setDragOver] = useState(false)
   const [instructionsOpen, setInstructionsOpen] = useState(shouldShowInstructions)
+  const [reactionsOpen, setReactionsOpen] = useState(false)
   const instructionsButton = useRef<HTMLButtonElement>(null)
+  const reactionsButton = useRef<HTMLButtonElement>(null)
   const { add, select: inspect } = lab
 
   const drop = useCallback((id: string) => {
@@ -85,12 +88,14 @@ export default function DesignA() {
   return (
     <main className="a-lab" data-simplified={simplified} lang={lab.language}>
       <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified}
-        toggleMotion={toggleMotion} instructionsButton={instructionsButton} openInstructions={() => setInstructionsOpen(true)} />
+        toggleMotion={toggleMotion} instructionsButton={instructionsButton} openInstructions={() => setInstructionsOpen(true)}
+        reactionsButton={reactionsButton} openReactions={() => setReactionsOpen(true)} />
       <ReagentsPanel lab={lab} inspect={inspect} />
       <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} />
       <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length} />
       <DragLayer />
       {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} />}
+      {reactionsOpen && <ReactionsLibrary t={lab.t} close={() => setReactionsOpen(false)} returnFocus={reactionsButton} run={lab.runReaction} />}
     </main>
   )
 }

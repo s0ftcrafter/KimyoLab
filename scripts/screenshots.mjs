@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -13,6 +14,8 @@ const directory = join(output, 'a')
 const viewports = [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }]
 const scenarios = [
   { name: 'instructions', reagents: [], waitMs: 0, width: 1280 },
+  { name: 'reactions-library', reagents: [], waitMs: 0, width: 1280 },
+  { name: 'library-run', reagents: [], waitMs: 3000, width: 1280 },
   { name: 'empty', reagents: [], waitMs: 0 },
   { name: 'cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 4600 },
   { name: 'zn-hcl', reagents: ['Zn', 'hcl'], waitMs: 1500 },
@@ -75,6 +78,61 @@ async function prepareScenario(page, scenario, fallbacks) {
   }
 }
 
+async function prepareReactionLibrary(page) {
+  const { title, search, groups, entries } = ru.reactionsLibrary
+  const trigger = page.getByRole('button', { name: title, exact: true })
+  const library = page.getByRole('dialog', { name: title, exact: true })
+  const searchBox = library.getByRole('searchbox', { name: search })
+
+  await trigger.click()
+  await library.waitFor()
+  assert.equal(await searchBox.evaluate((element) => document.activeElement === element), true)
+  assert.deepEqual(await library.getByRole('heading', { level: 3 }).allTextContents(), Object.values(groups))
+  assert.equal(await library.locator('.a-library-row').count(), Object.keys(entries).length)
+  await searchBox.press('Escape')
+  await library.waitFor({ state: 'hidden' })
+  assert.equal(await trigger.evaluate((element) => document.activeElement === element), true)
+
+  await page.evaluate(() => window.__kimyolab.add('Kr'))
+  await trigger.click()
+  await searchBox.fill('Na[Al(OH)4]')
+  assert.equal(await library.locator('.a-library-row').count(), 1)
+  await library.getByRole('button', { name: new RegExp(entries['al-naoh-h2o']) }).click()
+  await library.waitFor({ state: 'hidden' })
+  await assertLibraryRun(page, ['Al', 'NaOH', 'H₂O'], '2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑')
+
+  await trigger.click()
+  await searchBox.fill(entries['h2o2-mno2'])
+  await searchBox.press('Tab')
+  const row = library.getByRole('button', { name: new RegExp(entries['h2o2-mno2']) })
+  assert.equal(await row.evaluate((element) => document.activeElement === element), true)
+  await row.press('Enter')
+  await library.waitFor({ state: 'hidden' })
+  await assertLibraryRun(page, ['H₂O₂', 'MnO₂'], '2H₂O₂ —MnO₂→ 2H₂O + O₂↑')
+
+  await page.evaluate(() => window.__kimyolab.clear())
+  await trigger.click()
+  await library.waitFor()
+}
+
+async function assertLibraryRun(page, reactants, expectedEquation) {
+  const flask = page.locator('.a-contents strong')
+  await flask.nth(reactants.length - 1).waitFor()
+  assert.deepEqual(await flask.allTextContents(), reactants)
+  assert.equal(await page.locator('.a-teacher .a-equation').textContent(), expectedEquation)
+}
+
+async function prepareLibraryRun(page) {
+  const { title, search, groups, entries } = ru.reactionsLibrary
+  await page.getByRole('button', { name: title, exact: true }).click()
+  const library = page.getByRole('dialog', { name: title, exact: true })
+  await library.getByRole('searchbox', { name: search }).fill('BaCl2 + H2SO4')
+  await library.getByRole('region', { name: groups.precipitates, exact: true })
+    .getByRole('button', { name: new RegExp(entries['bacl2-h2so4']) }).click()
+  await library.waitFor({ state: 'hidden' })
+  await assertLibraryRun(page, ['BaCl₂', 'H₂SO₄'], 'BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl')
+}
+
 async function measureFrameTime(page) {
   return page.evaluate(() => new Promise((resolve) => {
     let start
@@ -128,6 +186,8 @@ async function captureViewport(browser, viewport) {
         else if (index === 0) await instructions.getByRole('button', { name: ru.info.close }).click()
         else await instructions.waitFor({ state: 'hidden' })
         await prepareScenario(page, scenario, fallbacks)
+        if (scenario.name === 'reactions-library') await prepareReactionLibrary(page)
+        if (scenario.name === 'library-run') await prepareLibraryRun(page)
         if (scenario.name === 'fe-s') {
           await page.getByText(ru.instructions.equation, { exact: true }).waitFor()
         }
