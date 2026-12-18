@@ -8,8 +8,14 @@ import { PeriodicTable } from './PeriodicTable'
 type Tab = 'elements' | 'compounds'
 const tabs = ['elements', 'compounds'] as const
 
-export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>; inspect: (id: string | null) => void }) {
-  const { t, language, selected, add } = lab
+export function ReagentsPanel({ lab, inspect, add, tabbed, hidden }: {
+  lab: ReturnType<typeof useLab>
+  inspect: (id: string | null) => void
+  add: (id: string) => void
+  tabbed: boolean
+  hidden: boolean
+}) {
+  const { t, language, selected } = lab
   const [tab, setTab] = useState<Tab>('elements')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<CompoundFilter>('all')
@@ -32,7 +38,7 @@ export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>
   }
 
   useEffect(() => {
-    if (!element) return
+    if (!element || hidden) return
     const id = element.id
     function onEscape(event: globalThis.KeyboardEvent) {
       if (event.key !== 'Escape' || (event.target instanceof Element && event.target.closest('dialog[open]'))) return
@@ -42,7 +48,7 @@ export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>
     }
     window.addEventListener('keydown', onEscape)
     return () => window.removeEventListener('keydown', onEscape)
-  }, [element, inspect])
+  }, [element, hidden, inspect])
 
   function closeCard() {
     if (!element) return
@@ -51,7 +57,8 @@ export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>
   }
 
   return (
-    <section className="a-panel a-reagents" aria-label={t('a.reagents')} ref={catalog}>
+    <section id="a-view-reagents" className="a-panel a-reagents" hidden={hidden} role={tabbed ? 'tabpanel' : undefined}
+      aria-labelledby={tabbed ? 'a-view-tab-reagents' : undefined} aria-label={tabbed ? undefined : t('a.reagents')} ref={catalog}>
       <div className="a-tabs" role="tablist" aria-label={t('a.reagents')}>
         {tabs.map((name) => (
           <button key={name} id={`a-tab-${name}`} type="button" role="tab" aria-selected={tab === name}
@@ -75,8 +82,8 @@ export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>
         {tab === 'compounds' && <CompoundList language={language} results={results} query={query} filter={filter} setFilter={setFilter} t={t} />}
       </div>
       {element && <ElementCard key={element.id} element={element} language={language} t={t} close={closeCard} add={() => {
-        add(element.id)
         closeCard()
+        add(element.id)
       }} />}
     </section>
   )

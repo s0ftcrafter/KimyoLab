@@ -23,6 +23,7 @@ function CompoundCard({ compound, language, t }: { compound: CompoundSubstance; 
         <strong>{indicator ? name : formula}</strong>
         {!indicator && <span>{name}</span>}
       </span>
+      <span className="a-drag-grip" aria-hidden="true" />
     </button>
   )
 }

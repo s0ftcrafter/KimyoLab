@@ -6,11 +6,13 @@ import { MAX_FLASK_SUBSTANCES } from '../../store/useLabStore'
 import { Flask } from './Flask'
 import { prepareScene } from './effects/scene'
 
-export function FlaskStage({ lab, onDrop, dragOver, simplified }: {
+export function FlaskStage({ lab, onDrop, dragOver, simplified, phone, tabbed }: {
   lab: ReturnType<typeof useLab>
   onDrop: (id: string) => void
   dragOver: boolean
   simplified: boolean
+  phone: boolean
+  tabbed: boolean
 }) {
   const { flask, result, reactionKey, remove, clear, t } = lab
   const drop = useDropTarget(onDrop)
@@ -25,7 +27,7 @@ export function FlaskStage({ lab, onDrop, dragOver, simplified }: {
         clear()
       }}>
       <div className="a-vessel-space">
-        <Flask scene={scene} reactionKey={reactionKey} simplified={simplified} />
+        <Flask scene={scene} reactionKey={reactionKey} simplified={simplified} phone={phone} />
         {dragOver && <p className="a-release-hint" role="status">{t('a.releaseHint')}</p>}
       </div>
       <div className="a-flask-controls" data-count={flask.length}>
@@ -34,7 +36,7 @@ export function FlaskStage({ lab, onDrop, dragOver, simplified }: {
             <svg viewBox="0 0 24 42" width="24" height="42" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M12 40V5" strokeDasharray="3 4" /><path d="m5 12 7-7 7 7" />
             </svg>
-            {t('flask.hint')}
+            {t(tabbed ? 'a.tabbedFlaskHint' : 'flask.hint')}
           </p>
         ) : (
           <ul className="a-contents" aria-label={t('a.contents')}>

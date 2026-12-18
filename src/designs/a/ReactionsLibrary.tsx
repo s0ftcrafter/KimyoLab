@@ -9,11 +9,12 @@ function normalizeSearch(value: string) {
     .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080))
 }
 
-export function ReactionsLibrary({ t, close, returnFocus, run }: {
+export function ReactionsLibrary({ t, close, returnFocus, run, phone }: {
   t: ReturnType<typeof useT>
   close: () => void
   returnFocus: RefObject<HTMLButtonElement | null>
   run: (reactants: readonly string[]) => Promise<void>
+  phone: boolean
 }) {
   const search = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -29,7 +30,7 @@ export function ReactionsLibrary({ t, close, returnFocus, run }: {
 
   return (
     <Modal className="a-reaction-library" title={t('reactionsLibrary.title')} closeLabel={t('info.close')}
-      closeMark={t('instructions.closeMark')} close={close} returnFocus={returnFocus} initialFocus={search}>
+      closeMark={t('instructions.closeMark')} close={close} returnFocus={returnFocus} initialFocus={phone ? undefined : search}>
       <div className="a-library-search">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <circle cx="10" cy="10" r="6" /><path d="m14.5 14.5 6 6" />

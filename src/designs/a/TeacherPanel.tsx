@@ -2,17 +2,21 @@ import type { ReactionResult } from '../../engine'
 import { localized, type Lang, type useT } from '../../i18n'
 import { Equation, ReactionEffect } from './ReactionDetails'
 
-export function TeacherPanel({ t, language, result, reactionKey, count }: {
+export function TeacherPanel({ t, language, result, reactionKey, count, phone, hidden }: {
   t: ReturnType<typeof useT>
   language: Lang
   result: ReactionResult | null
   reactionKey: number
   count: number
+  phone?: boolean
+  hidden?: boolean
 }) {
   const precipitate = result?.effects.find((effect) => effect.kind === 'precipitate')?.color
 
   return (
-    <aside className="a-panel a-teacher" aria-label={t('teacher.title')} aria-live="polite">
+    <aside id={phone ? 'a-view-equation' : undefined} className="a-panel a-teacher" hidden={hidden} role={phone ? 'tabpanel' : undefined}
+      aria-labelledby={phone ? 'a-view-tab-equation' : undefined} aria-label={phone ? undefined : t('teacher.title')}
+      tabIndex={phone ? 0 : undefined} aria-live="polite">
       <h2>{t('teacher.equation')}</h2>
       {!count && (
         <ol className="a-teacher-steps">
