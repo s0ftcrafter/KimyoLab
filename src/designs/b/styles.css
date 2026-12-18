@@ -81,7 +81,7 @@
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) clamp(119px, calc(47px + 10dvh), 165px);
+  grid-template-rows: minmax(0, 1fr) fit-content(30dvh);
   gap: 12px;
 }
 
@@ -168,7 +168,7 @@
 .b-search-empty { padding: 12px; }
 
 .b-teacher {
-  min-height: 0;
+  min-height: clamp(119px, calc(47px + 10dvh), 165px);
   min-width: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -306,6 +306,7 @@
   .b-settings { flex-wrap: wrap; gap: 4px; }
   .b-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(160px, 1.2fr) minmax(135px, 1fr); gap: 6px; padding: 6px; }
   .b-reference { grid-template-rows: minmax(55px, 1fr) minmax(82px, 40%); gap: 5px; }
+  .b-teacher { min-height: 0; }
   .b-bench { flex-direction: row; }
   .b-contents { max-height: none; flex: 0 1 50%; }
   .b-drop-hint { padding-bottom: 4px; }

@@ -134,7 +134,7 @@
     "emptyFilter": "Bu toifada birikmalar yo'q",
     "releaseHint": "Qo'shish uchun qo'yib yuboring",
     "contents": "Kolba tarkibi",
-    "clear": "Kolbani tozalash",
+    "clear": "Tozalash",
     "verified": "✓ {label}",
     "predicted": "≈ {label}",
     "waiting": "Yana bir modda qo'shing",

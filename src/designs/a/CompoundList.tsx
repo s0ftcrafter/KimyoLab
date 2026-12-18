@@ -10,7 +10,8 @@ const filters = ['all', 'acids', 'alkalis', 'bases', 'salts', 'oxides', 'indicat
 function CompoundCard({ compound, language, t }: { compound: CompoundSubstance; language: Lang; t: ReturnType<typeof useT> }) {
   const { style, ...drag } = useDraggableSubstance(compound.id)
   const name = localized(compound.name, language)
-  const formula = compound.class === 'indicator' ? name : formatFormula(compound.formula)
+  const formula = formatFormula(compound.formula)
+  const indicator = compound.class === 'indicator'
   const colorless = compound.color === '#ffffff' && compound.state !== 'solid'
     || ['#e8f4ff', '#e8f8ff'].includes(compound.color) && (compound.state === 'liquid' || compound.state === 'solution')
 
@@ -19,8 +20,8 @@ function CompoundCard({ compound, language, t }: { compound: CompoundSubstance; 
       aria-label={t('a.addSubstance', { name, formula })} title={t('catalog.substanceLabel', { name, formula })}>
       <span className="a-compound-swatch" data-colorless={colorless} style={colorless ? undefined : { backgroundColor: compound.color }} aria-hidden="true" />
       <span className="a-compound-text">
-        <strong>{formatFormula(compound.formula)}</strong>
-        <span>{name}</span>
+        <strong>{indicator ? name : formula}</strong>
+        {!indicator && <span>{name}</span>}
       </span>
     </button>
   )

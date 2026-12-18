@@ -4,13 +4,17 @@ import { BOTTOM, CENTER, liquidHalfWidth, NECK, type Scene } from './scene'
 
 type Gas = Extract<Effect, { kind: 'gas' }>
 
-export function gasEmitter(effect: Gas, scene: Scene, pool: ParticlePool, random: () => number) {
+export function gasEmitter(
+  effect: Gas, scene: Scene, pool: ParticlePool, random: () => number,
+  originAt: (seconds: number) => { x: number; y: number } | undefined = () => scene.gasOrigin,
+) {
   const interval = gasInterval(effect.intensity)
   const bubble = schedule(interval, GAS_DURATION, (start) => {
-    const origin = scene.gasOrigin
+    const origin = originAt(start)
     pool.emit({
       kind: 'bubble', start, life: 0.72 + random() * 0.25 + (BOTTOM - scene.surface) / 390,
-      x: (origin?.x ?? CENTER) + (random() - 0.5) * (origin ? 28 : 114), y: (origin?.y ?? BOTTOM) - 8,
+      x: (origin?.x ?? CENTER) + (random() - 0.5) * (origin ? 28 : 114),
+      y: (origin?.y ?? BOTTOM) + (scene.gasOrigin?.floating ? 8 : -8),
       size: 3 + random() * 6, drift: 6 + random() * 9, phase: random() * Math.PI * 2, color: '#fff',
     })
   })

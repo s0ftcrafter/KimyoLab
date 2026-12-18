@@ -39,8 +39,8 @@ export function FlaskStage({ lab, onDrop, dragOver, simplified }: {
         ) : (
           <ul className="a-contents" aria-label={t('a.contents')}>
             {flask.map(({ id, formattedFormula, name }) => (
-              <li key={id} className="a-flask-chip" title={t('catalog.substanceLabel', { name, formula: formattedFormula })}>
-                <span><strong>{formattedFormula}</strong>{' '}{name}</span>
+              <li key={id} className="a-flask-chip" title={name} aria-label={name}>
+                <strong>{formattedFormula}</strong>
                 <button type="button" className="a-button a-close" aria-label={t('flask.remove', { name })} onClick={() => remove(id)}>
                   {t('a.closeMark')}
                 </button>

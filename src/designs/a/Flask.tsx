@@ -8,16 +8,19 @@ const pieces = [
   'M15 -1 Q12 -5 17 -10 L25 -15 Q30 -16 32 -11 L35 -6 Q35 -1 29 1 H20 Z',
 ]
 
-function Solid({ x, y, metal, color }: Scene['solids'][number]) {
+function Solid({ id, x, y, metal, color, floating }: Scene['solids'][number]) {
+  const paths = floating ? [pieces[1]] : pieces
   return (
-    <g transform={`translate(${x} ${y})`} fill={color}>
-      {metal ? pieces.map((path, index) => (
-        <path key={path} d={path} fillOpacity={0.82 + index * 0.09} stroke="#0f1714" strokeWidth="1" strokeOpacity=".45" />
-      )) : Array.from({ length: 33 }, (_, index) => {
-        const row = Math.floor(index / 8)
-        return <circle key={index} cx={(index % 8 - 3.5) * (6.2 - row)} cy={-row * 4 - (index % 3)}
-          r={1.4 + index % 4 * 0.55} opacity={0.62 + index % 5 * 0.09} />
-      })}
+    <g transform={`translate(${x} ${y})`}>
+      <g fill={color} data-solid={id}>
+        {metal ? paths.map((path, index) => (
+          <path key={path} d={path} fillOpacity={0.82 + index * 0.09} stroke="#0f1714" strokeWidth="1" strokeOpacity=".45" />
+        )) : Array.from({ length: 33 }, (_, index) => {
+          const row = Math.floor(index / 8)
+          return <circle key={index} cx={(index % 8 - 3.5) * (6.2 - row)} cy={-row * 4 - (index % 3)}
+            r={1.4 + index % 4 * 0.55} opacity={0.62 + index % 5 * 0.09} />
+        })}
+      </g>
     </g>
   )
 }
@@ -70,8 +73,7 @@ export const Flask = memo(function Flask({ scene, reactionKey, simplified }: {
         <g clipPath={`url(#${id}-glass)`}>
           <path ref={base} data-liquid="base" data-mask={`url(#${id}-clear)`} />
           <path ref={tint} data-liquid="tint" clipPath={`url(#${id}-dye)`} />
-          {scene.solids.filter(({ reacts }) => !reacts).map((solid) => <Solid key={solid.id} {...solid} />)}
-          <g ref={solid}>{scene.solids.filter(({ reacts }) => reacts).map((solid) => <Solid key={solid.id} {...solid} />)}</g>
+          <g ref={solid}>{scene.solids.map((solid) => <Solid key={solid.id} {...solid} />)}</g>
           <path d="M171 74 V157" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".25" />
         </g>
         <path d={GLASS_PATH} fill="none" stroke="var(--glass-edge)" strokeWidth="4" strokeLinejoin="round" />

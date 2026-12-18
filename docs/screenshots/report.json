@@ -2,13 +2,7 @@
   "a": {
     "1280x720": {
       "empty": {
-        "consoleErrors": [
-          {
-            "source": "console",
-            "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-            "url": "http://localhost:4173/favicon.ico"
-          }
-        ],
+        "consoleErrors": [],
         "scrollbars": {
           "vertical": false,
           "horizontal": false
@@ -34,7 +28,7 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 18.28
+        "averageFrameTimeMs": 18.06
       },
       "phenolphthalein-naoh": {
         "consoleErrors": [],
@@ -126,7 +120,7 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 16.67
+        "averageFrameTimeMs": 16.66
       },
       "phenolphthalein-naoh": {
         "consoleErrors": [],

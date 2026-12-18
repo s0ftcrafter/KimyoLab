@@ -8,13 +8,17 @@ export function easeOut(progress: number) {
   return 1 - (1 - clampProgress(progress)) ** 3
 }
 
+export function liquidSurfaceY(x: number, surface: number, seconds: number, simplified: boolean) {
+  if (simplified) return surface
+  const phase = seconds * Math.PI / 2
+  return surface + 2 * (Math.sin(x / 70 + phase) + Math.sin(x / 43 - phase))
+}
+
 export function liquidPath(surface: number, seconds: number, simplified: boolean) {
   if (surface >= BOTTOM) return ''
-  const phase = seconds * Math.PI / 2
   const points = Array.from({ length: 41 }, (_, index) => {
     const x = index * 10
-    const wave = simplified ? 0 : 4 * (Math.sin(x / 70 + phase) + Math.sin(x / 43 - phase)) / 2
-    return `${index ? 'L' : 'M'}${x} ${(surface + wave).toFixed(2)}`
+    return `${index ? 'L' : 'M'}${x} ${liquidSurfaceY(x, surface, seconds, simplified).toFixed(2)}`
   })
   return `${points.join(' ')} V${FLASK_HEIGHT} H0 Z`
 }

@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'vitest'
+import { react } from '../../../engine'
+import { resolveSubstance } from '../../../engine/substances'
 import { gasEmitter } from './gas'
 import { ParticlePool, gasInterval, randomSequence, scheduledSpawns, type Particle } from './engine'
 import { sedimentTop, settlingY } from './precipitate'
-import { DEFAULT_LIQUID, liquidColor, liquidLevel, liquidSurface, prepareScene } from './scene'
-import { resolveSubstance } from '../../../engine/substances'
+import { DEFAULT_LIQUID, liquidLevel, liquidSurface, prepareScene } from './scene'
 
 const bubble: Particle = {
   kind: 'bubble', start: 0, life: 1, x: 200, y: 420, size: 4, drift: 6, phase: 0, color: '#fff',
@@ -73,18 +74,31 @@ describe('flask liquid', () => {
     expect(liquidSurface(liquidLevel(count))).toBeCloseTo(452 - 280 * expected)
   })
 
-  test('prefers the result color, then the most recent dissolved substance, then the default', () => {
-    const dissolved = [{ color: '#ffffff' }, { color: '#abcdef' }]
-    expect(liquidColor('#ff0000', dissolved)).toBe('#ff0000')
-    expect(liquidColor(null, dissolved)).toBe('#abcdef')
-    expect(liquidColor(undefined, [])).toBe(DEFAULT_LIQUID)
+  test.each(['#e8f4ff', '#FFF', '#ffffff', '#f7f5ee', 'white', null])('uses the translucent fill for %s', (solutionColor) => {
+    const ids = ['cuso4', 'naoh']
+    const scene = prepareScene(ids.map((id) => resolveSubstance(id)!), { ...react(ids), solutionColor })
+    expect(scene.targetColor).toBe(DEFAULT_LIQUID)
+  })
+
+  test.each([
+    [['cuso4'], 'rgba(63,167,224,0.85)'], [['fecl3'], 'rgba(201,131,46,0.85)'],
+    [['naoh', 'phenolphthalein'], 'rgba(224,33,138,0.85)'],
+  ] as const)('uses the coloured fill for %j', (ids, expected) => {
+    expect(prepareScene(ids.map((id) => resolveSubstance(id)!), react(ids)).targetColor).toBe(expected)
   })
 
   test('does not choose the color of a solid metal as the liquid color', () => {
     const water = resolveSubstance('h2o')!
     const copper = resolveSubstance('Cu')!
     const scene = prepareScene([water, copper], null)
-    expect(scene.targetColor).toBe(water.color)
+    expect(scene.targetColor).toBe(DEFAULT_LIQUID)
     expect(scene.solids.map(({ id }) => id)).toEqual(['Cu'])
+  })
+
+  test.each(['Li', 'Na', 'K', 'Cu'])('makes %s float only if it is lighter than water and water is present', (id) => {
+    const metal = resolveSubstance(id)!
+    const water = resolveSubstance('h2o')!
+    expect(prepareScene([metal], react([id])).solids[0].floating).toBe(false)
+    expect(prepareScene([metal, water], react([id, 'h2o'])).solids[0].floating).toBe(id !== 'Cu')
   })
 })

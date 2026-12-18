@@ -11,11 +11,11 @@ const output = fileURLToPath(new URL('../docs/screenshots/', import.meta.url))
 const viewports = [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }]
 const scenarios = [
   { name: 'empty', reagents: [], waitMs: 0 },
-  { name: 'cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 3500 },
+  { name: 'cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 3500, designAWaitMs: 4600 },
   { name: 'zn-hcl', reagents: ['Zn', 'hcl'], waitMs: 1500 },
   { name: 'na-h2o', reagents: ['Na', 'h2o'], waitMs: 1000 },
   { name: 'phenolphthalein-naoh', reagents: ['naoh', 'phenolphthalein'], waitMs: 2000 },
-  { name: 'uz-cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 3500, language: 'uz' },
+  { name: 'uz-cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 3500, designAWaitMs: 4600, language: 'uz' },
 ]
 const formulas = {
   cuso4: ['CuSO4', 'CuSO₄'],
@@ -146,7 +146,8 @@ async function captureViewport(browser, design, viewport, directory) {
       if (fallbacks.length) result.uiFallbacks = fallbacks
 
       const frameTime = scenario.name === 'na-h2o' && !result.scenarioError ? measureFrameTime(page) : null
-      await delay(scenario.waitMs)
+      const waitMs = design === 'a' ? scenario.designAWaitMs ?? scenario.waitMs : scenario.waitMs
+      await delay(waitMs)
       await page.screenshot({ path: join(directory, `${size}-${scenario.name}.png`) })
       result.scrollbars = await page.evaluate(() => ({
         vertical: document.documentElement.scrollHeight > innerHeight,

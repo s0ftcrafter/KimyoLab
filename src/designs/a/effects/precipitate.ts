@@ -1,5 +1,8 @@
 import { clampProgress, schedule, type Particle, type ParticlePool } from './engine'
-import { BOTTOM, CENTER, liquidHalfWidth } from './scene'
+import { BOTTOM, CENTER, FLASK_WIDTH, liquidHalfWidth } from './scene'
+
+const SETTLING_START = 2.5
+const SETTLING_END = 4.5
 
 export function sedimentTop(x: number, surface: number) {
   const fraction = 0.11 + Math.sin(x / 17) * 0.019 + Math.cos(x / 7) * 0.011
@@ -17,7 +20,7 @@ export function precipitateEmitter(color: string, surface: number, pool: Particl
     const width = liquidHalfWidth(surface + depth * (BOTTOM - surface)) - 9
     const x = CENTER + (random() * 2 - 1) * width
     pool.emit({
-      kind: 'flake', start, life: 2.5 + random() * 1.5,
+      kind: 'flake', start, life: SETTLING_START + random() * 1.5,
       x, y: surface + depth * (sedimentTop(x, surface) - surface),
       size: 1.6 + random() * 4.4, drift: 4 + random() * 14, phase: random() * Math.PI * 2, color,
     })
@@ -44,16 +47,16 @@ export function drawSediment(context: CanvasRenderingContext2D, color: string, s
     context.filter = 'none'
   }
 
-  const progress = clampProgress((seconds - 2.5) / 2)
+  const progress = clampProgress((seconds - SETTLING_START) / (SETTLING_END - SETTLING_START))
   if (!progress) return
-  context.globalAlpha = 0.94 * progress
+  context.globalAlpha = 1
   context.fillStyle = color
   context.beginPath()
   context.moveTo(0, BOTTOM)
-  for (let x = 0; x <= 400; x += 4) {
+  for (let x = 0; x <= FLASK_WIDTH; x += 4) {
     context.lineTo(x, BOTTOM + (sedimentTop(x, surface) - BOTTOM) * progress)
   }
-  context.lineTo(400, BOTTOM)
+  context.lineTo(FLASK_WIDTH, BOTTOM)
   context.closePath()
   context.fill()
 }
