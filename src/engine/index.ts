@@ -1,2 +1,184 @@
+import curatedData from '../data/curated.json'
+import type { CuratedReaction } from '../types/chemistry'
+import { balance, formatEquation } from './balance'
+import { classify, solubility } from './classify'
+import { effectsFor } from './effects'
+import { ionsForFormula } from './ions'
+import type { Pair } from './reagents'
+import { activeMetalWater } from './rules/active-metal-water'
+import { elementCombination } from './rules/element-combination'
+import { indicator } from './rules/indicator'
+import { ionExchange } from './rules/ion-exchange'
+import { metalAcid } from './rules/metal-acid'
+import { metalSalt } from './rules/metal-salt'
+import { neutralization } from './rules/neutralization'
+import { oxideReaction } from './rules/oxide-reaction'
+import { oxideWater } from './rules/oxide-water'
+import { resolveSubstance } from './substances'
+import type { Substance } from './substances'
+import type { Effect, ReactionResult, RuleId, RuleResult } from './types'
+
 export { balance, formatEquation, isBalanced } from './balance'
+export { activityIndex, classify, isMoreActive, medium, solubility } from './classify'
+export { effectsFor } from './effects'
 export { formatFormula, parseFormula, parseIon } from './parse'
+export { resolveSubstance } from './substances'
+export type { Substance } from './substances'
+export type { Effect, ReactionResult, ReactionType, RuleId, RuleResult } from './types'
+
+const rules: readonly [RuleId, (pair: Pair) => RuleResult | null][] = [
+  ['active-metal-water', activeMetalWater],
+  ['neutralization', neutralization],
+  ['metal-acid', metalAcid],
+  ['metal-salt', metalSalt],
+  ['ion-exchange', ionExchange],
+  ['oxide-water', oxideWater],
+  ['oxide-reaction', oxideReaction],
+  ['element-combination', elementCombination],
+]
+
+const curated: CuratedReaction[] = curatedData
+const subscript = '₀₁₂₃₄₅₆₇₈₉'
+const simpleEffects: Record<string, Effect> = {
+  heating: { kind: 'heat' }, heat: { kind: 'heat' }, vigorous: { kind: 'vigorous' },
+  glow: { kind: 'glow' }, flame: { kind: 'flame' }, smoke: { kind: 'smoke' }, dissolve: { kind: 'dissolve' },
+}
+
+function curatedMatch(ids: readonly string[]): { result: ReactionResult; marks: RuleResult['marks'] } | null {
+  if (!curated.length) return null
+  const key = JSON.stringify([...ids].sort())
+  const entry = curated.find(({ reactants }) => JSON.stringify([...reactants].sort()) === key)
+  if (!entry) return null
+  const sides = entry.equation.split(/⇌|⇄|↔|→|⟶|<=>|->|=/).map((side) =>
+    side.trim().split(/\s*\+\s*/).map((term) => {
+      const coefficient = term.match(/^\d+/)?.[0] ?? ''
+      const species = term.slice(coefficient.length).trim().replace(/[₀-₉]/g, (digit) => String(subscript.indexOf(digit)))
+      const mark: RuleResult['marks'][string] | null = /(?:↑|\(g\))$/.test(species)
+        ? '↑'
+        : /(?:↓|\(s\))$/.test(species) ? '↓' : null
+      const formula = species
+        .replace(/\s*(?:\((?:aq|s|l|g)\)|[↑↓])+$/, '')
+      return { formula, coefficient: Number(coefficient || 1), mark }
+    }),
+  )
+  const [reactants, products = []] = sides
+  const result: ReactionResult = {
+    equation: entry.equation, reactants: reactants.map(({ formula }) => formula),
+    products: entry.products ?? products.map(({ formula }) => formula),
+    coefficients: [...reactants, ...products].map(({ coefficient }) => coefficient),
+    type: entry.type,
+    effects: entry.effects.flatMap((effect) => typeof effect === 'string' ? simpleEffects[effect] ?? [] : effect),
+    solutionColor: entry.solutionColor ?? null,
+    description: entry.description,
+    source: 'curated',
+  }
+  const marks: RuleResult['marks'] = {}
+  for (const [index, product] of products.entries()) {
+    if (product.mark) marks[result.products[index] ?? product.formula] = product.mark
+  }
+  return { result, marks }
+}
+
+function matchReaction(substances: Substance[]) {
+  for (let first = 0; first < substances.length; first++) {
+    for (let second = first + 1; second < substances.length; second++) {
+      const pair: Pair = [substances[first], substances[second]]
+      for (const [ruleId, rule] of rules) {
+        const result = rule(pair)
+        if (!result) continue
+        const coefficients = balance(result.reactants, result.products)
+        if (coefficients) return { ruleId, result, coefficients }
+        if (import.meta.env.DEV) throw new Error(`Cannot balance ${ruleId} for ${pair.map(({ id }) => id).join(', ')}`)
+      }
+    }
+  }
+  return null
+}
+
+function mixtureAfter(
+  substances: Substance[],
+  result: Pick<RuleResult, 'reactants' | 'products' | 'marks'>,
+  coefficients: number[],
+) {
+  const amounts = new Map<string, number>()
+  for (const { formula } of substances) amounts.set(formula, (amounts.get(formula) ?? 0) + 1)
+  const extent = Math.min(...result.reactants.map((formula, index) =>
+    (amounts.get(formula) ?? Infinity) / coefficients[index],
+  ))
+  for (const [index, formula] of result.reactants.entries()) {
+    const amount = amounts.get(formula)
+    if (amount !== undefined) amounts.set(formula, Math.max(0, amount - extent * coefficients[index]))
+  }
+  for (const [index, formula] of result.products.entries()) {
+    if (!result.marks[formula]) {
+      amounts.set(formula, (amounts.get(formula) ?? 0) + extent * coefficients[result.reactants.length + index])
+    }
+  }
+  return { formulas: [...amounts.keys()], amounts: [...amounts.values()] }
+}
+
+function rulesResult(result: RuleResult, ruleId: RuleId, coefficients: number[]): ReactionResult {
+  const { reactants, products, marks, type, description } = result
+  const effects = effectsFor(result, { ruleId })
+  const equation = type ? formatEquation(reactants, products, coefficients, marks) : null
+  return {
+    equation: result.reversible ? equation?.replace(' → ', ' ⇌ ') ?? null : equation,
+    reactants, products, coefficients, type, effects, description,
+    solutionColor: effects.find((effect) => effect.kind === 'color')?.to ?? null,
+    source: 'rules', ruleId,
+  }
+}
+
+export function react(ids: string[]): ReactionResult {
+  const exact = curatedMatch(ids)
+  if (exact) return exact.result
+  const substances = ids.map(resolveSubstance).filter((substance) => substance !== null)
+  const reagents = substances.filter((substance) => classify(substance) !== 'indicator')
+  const hasIndicator = substances.length > reagents.length
+  const curatedReagents = hasIndicator ? curatedMatch(reagents.map(({ id }) => id)) : null
+  if (curatedReagents) {
+    const { result, marks } = curatedReagents
+    const dye = indicator(substances, mixtureAfter(reagents, { ...result, marks }, result.coefficients))
+    if (dye) {
+      const effects = [...result.effects.filter(({ kind }) => kind !== 'color'), ...effectsFor(dye, { ruleId: 'indicator' })]
+      return {
+        ...result, effects, solutionColor: dye.solutionColor ?? null,
+        description: {
+          ru: `${result.description.ru} ${dye.description.ru}`,
+          uz: `${result.description.uz} ${dye.description.uz}`,
+        },
+      }
+    }
+  }
+  const matched = matchReaction(reagents)
+  const dye = hasIndicator
+    ? indicator(substances, matched ? mixtureAfter(reagents, matched.result, matched.coefficients) : undefined)
+    : null
+
+  if (matched) {
+    const { result, ruleId, coefficients } = matched
+    if (dye) {
+      result.solutionColor = dye.solutionColor
+      result.description = {
+        ru: `${result.description.ru} ${dye.description.ru}`,
+        uz: `${result.description.uz} ${dye.description.uz}`,
+      }
+    }
+    return rulesResult(result, ruleId, coefficients)
+  }
+  if (dye) return rulesResult(dye, 'indicator', [])
+
+  const waterActiveMetal = reagents.some((substance) => classify(substance) === 'metal-active')
+  const solubleSalt = reagents.some((substance) => {
+    const pair = classify(substance) === 'salt' && ionsForFormula(substance.formula)
+    return pair && solubility(pair.cation, pair.anion) === 'soluble'
+  })
+  return {
+    equation: null, reactants: reagents.map(({ formula }) => formula).sort(), products: [], coefficients: [],
+    type: null, effects: [], solutionColor: null, source: 'none',
+    description: {
+      ru: 'Реакция не идёт в стандартных условиях' + (waterActiveMetal && solubleSalt ? '. Металл реагирует с водой.' : ''),
+      uz: 'Standart sharoitda reaksiya bormaydi' + (waterActiveMetal && solubleSalt ? ". Metall suv bilan ta'sirlashadi." : ''),
+    },
+  }
+}

@@ -1,3 +1,5 @@
+import type { Effect, ReactionType } from '../engine/types'
+
 export interface LocalizedText {
   ru: string
   uz: string
@@ -87,5 +89,11 @@ export interface IndicatorInfo {
 export interface CuratedReaction {
   id: string
   reactants: string[]
-  products: string[]
+  equation: string
+  products?: string[]
+  type: ReactionType
+  effects: (Effect | string)[]
+  solutionColor?: string | null
+  description: LocalizedText
+  verified: boolean
 }

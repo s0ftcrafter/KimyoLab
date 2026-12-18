@@ -870,6 +870,16 @@
     "tags": ["school"]
   },
   {
+    "id": "li2o",
+    "formula": "Li2O",
+    "name": { "ru": "Оксид лития", "uz": "Litiy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
     "id": "na2o",
     "formula": "Na2O",
     "name": { "ru": "Оксид натрия", "uz": "Natriy oksid" },
