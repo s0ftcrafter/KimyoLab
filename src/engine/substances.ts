@@ -6,19 +6,20 @@ export type ElementSubstance = Element & { kind: 'element'; id: string }
 export type CompoundSubstance = Compound & { kind: 'compound' }
 export type Substance = ElementSubstance | CompoundSubstance
 
-const elements = new Map<string, ElementSubstance>(
-  (elementData as Element[]).map((element) => [element.symbol, { ...element, id: element.symbol, kind: 'element' }]),
+export const elements: readonly ElementSubstance[] = (elementData as Element[]).map(
+  (element) => ({ ...element, id: element.symbol, kind: 'element' }),
 )
-const compounds = new Map<string, CompoundSubstance>(
-  (compoundData as Compound[]).map((compound) => [compound.id, { ...compound, kind: 'compound' }]),
+export const compounds: readonly CompoundSubstance[] = (compoundData as Compound[]).map(
+  (compound) => ({ ...compound, kind: 'compound' }),
 )
+const substancesById = new Map([...compounds, ...elements].map((substance) => [substance.id, substance]))
 const formulas = new Map<string, Substance>()
-for (const substance of [...elements.values(), ...compounds.values()]) {
+for (const substance of [...elements, ...compounds]) {
   if (!formulas.has(substance.formula)) formulas.set(substance.formula, substance)
 }
 
 export function resolveSubstance(id: string): Substance | null {
-  return elements.get(id) ?? compounds.get(id) ?? null
+  return substancesById.get(id) ?? null
 }
 
 export function substanceByFormula(formula: string): Substance | null {

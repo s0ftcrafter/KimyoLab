@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "KimyoLab",
+    "loading": "Загрузка…",
     "subtitle": "Виртуальная лаборатория по химии"
   },
   "catalog": {
@@ -19,8 +20,11 @@
       "oxides": "Оксиды",
       "indicators": "Индикаторы",
       "water": "Вода",
+      "other": "Прочее",
       "all": "Все"
-    }
+    },
+    "dragHint": "Нажмите на вещество или перетащите его в колбу.",
+    "substanceLabel": "{name} ({formula})"
   },
   "element": {
     "atomicNumber": "атомный номер",
@@ -55,7 +59,23 @@
     "title": "Колба",
     "clear": "Очистить",
     "hint": "Перетащите вещество сюда или нажмите на него",
-    "empty": "Колба пуста"
+    "empty": "Колба пуста",
+    "maxSubstances": "В колбе может быть не более {max} веществ.",
+    "remove": "Убрать из колбы: {name}"
+  },
+  "info": {
+    "title": "О веществе",
+    "name": "Название",
+    "formula": "Формула",
+    "state": "Агрегатное состояние",
+    "color": "Цвет",
+    "close": "Закрыть"
+  },
+  "design": {
+    "switch": "Вариант интерфейса",
+    "a": "A",
+    "b": "B",
+    "separator": " | "
   },
   "teacher": {
     "title": "Панель учителя",
@@ -88,6 +108,10 @@
   "settings": {
     "simplifiedAnimations": "Упрощённые анимации",
     "fullscreen": "Полный экран",
-    "language": "Язык"
+    "language": "Язык",
+    "languages": {
+      "ru": "RU",
+      "uz": "UZ"
+    }
   }
 }

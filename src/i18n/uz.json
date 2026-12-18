@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "KimyoLab",
+    "loading": "Yuklanmoqda…",
     "subtitle": "Virtual kimyo laboratoriyasi"
   },
   "catalog": {
@@ -19,8 +20,11 @@
       "oxides": "Oksidlar",
       "indicators": "Indikatorlar",
       "water": "Suv",
+      "other": "Boshqa",
       "all": "Hammasi"
-    }
+    },
+    "dragHint": "Modda ustiga bosing yoki uni kolbaga torting.",
+    "substanceLabel": "{name} ({formula})"
   },
   "element": {
     "atomicNumber": "tartib raqami",
@@ -55,7 +59,23 @@
     "title": "Kolba",
     "clear": "Tozalash",
     "hint": "Moddani shu yerga torting yoki ustiga bosing",
-    "empty": "Kolba bo'sh"
+    "empty": "Kolba bo'sh",
+    "maxSubstances": "Kolbaga ko‘pi bilan {max} ta modda qo‘shish mumkin.",
+    "remove": "Kolbadan olib tashlash: {name}"
+  },
+  "info": {
+    "title": "Modda haqida",
+    "name": "Nomi",
+    "formula": "Formulasi",
+    "state": "Agregat holati",
+    "color": "Rangi",
+    "close": "Yopish"
+  },
+  "design": {
+    "switch": "Interfeys varianti",
+    "a": "A",
+    "b": "B",
+    "separator": " | "
   },
   "teacher": {
     "title": "O'qituvchi paneli",
@@ -88,6 +108,10 @@
   "settings": {
     "simplifiedAnimations": "Soddalashtirilgan animatsiyalar",
     "fullscreen": "To'liq ekran",
-    "language": "Til"
+    "language": "Til",
+    "languages": {
+      "ru": "RU",
+      "uz": "UZ"
+    }
   }
 }
