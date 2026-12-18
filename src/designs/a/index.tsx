@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { resolveSubstance } from '../../engine'
 import { DragLayer } from '../../lab/dnd'
 import { useLab } from '../../lab/useLab'
 import { FlaskStage } from './FlaskStage'
+import { Instructions } from './Instructions'
+import { shouldShowInstructions } from './instructions-visit'
 import { ReagentsPanel } from './ReagentsPanel'
 import { TeacherPanel } from './TeacherPanel'
 import { TopBar } from './TopBar'
@@ -21,29 +24,22 @@ export default function DesignA() {
   const [motionOverride, setMotionOverride] = useState(false)
   const simplified = lab.simplified || (reducedMotion && !motionOverride)
   const [dragOver, setDragOver] = useState(false)
-  const inspectOnRelease = useRef<string | null>(null)
+  const [instructionsOpen, setInstructionsOpen] = useState(shouldShowInstructions)
+  const instructionsButton = useRef<HTMLButtonElement>(null)
   const { add, select: inspect } = lab
 
   const drop = useCallback((id: string) => {
-    if (inspectOnRelease.current === id) {
-      inspectOnRelease.current = null
-      inspect(id)
-      return
-    }
     add(id)
+    if (resolveSubstance(id)?.kind === 'element') inspect(id)
   }, [add, inspect])
 
   useEffect(() => {
-    let press: { id: string; inspect: boolean; x: number; y: number; pointer: number; dragged: boolean } | null = null
+    let press: { x: number; y: number; pointer: number; dragged: boolean } | null = null
 
     function start(event: PointerEvent) {
       const source = event.target instanceof Element && event.target.closest<HTMLElement>('.a-lab [data-a-reagent]')
       if (!source || !event.isPrimary || event.button !== 0 || press) return
-      inspectOnRelease.current = null
-      press = {
-        id: source.dataset.aReagent!, inspect: source.hasAttribute('data-a-inspect'),
-        x: event.clientX, y: event.clientY, pointer: event.pointerId, dragged: false,
-      }
+      press = { x: event.clientX, y: event.clientY, pointer: event.pointerId, dragged: false }
     }
 
     function move(event: PointerEvent) {
@@ -60,9 +56,6 @@ export default function DesignA() {
 
     function release(event: PointerEvent) {
       if (press?.pointer !== event.pointerId) return
-      if (press.inspect && !press.dragged && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 6) {
-        inspectOnRelease.current = press.id
-      }
       cancel()
     }
 
@@ -85,13 +78,19 @@ export default function DesignA() {
     if (lab.simplified !== !simplified) lab.toggleSimplified()
   }
 
+  function closeInstructions() {
+    setInstructionsOpen(false)
+  }
+
   return (
     <main className="a-lab" data-simplified={simplified} lang={lab.language}>
-      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified} toggleMotion={toggleMotion} />
+      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified}
+        toggleMotion={toggleMotion} instructionsButton={instructionsButton} openInstructions={() => setInstructionsOpen(true)} />
       <ReagentsPanel lab={lab} inspect={inspect} />
       <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} />
       <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length} />
       <DragLayer />
+      {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} />}
     </main>
   )
 }

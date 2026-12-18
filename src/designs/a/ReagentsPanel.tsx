@@ -35,7 +35,7 @@ export function ReagentsPanel({ lab, inspect }: { lab: ReturnType<typeof useLab>
     if (!element) return
     const id = element.id
     function onEscape(event: globalThis.KeyboardEvent) {
-      if (event.key !== 'Escape') return
+      if (event.key !== 'Escape' || (event.target instanceof Element && event.target.closest('dialog[open]'))) return
       event.preventDefault()
       inspect(null)
       catalog.current?.querySelector<HTMLButtonElement>(`[data-a-reagent="${id}"]`)?.focus()

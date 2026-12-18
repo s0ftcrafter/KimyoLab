@@ -57,7 +57,7 @@
   "flask": {
     "title": "Kolba",
     "clear": "Tozalash",
-    "hint": "Moddani shu yerga torting yoki ustiga bosing",
+    "hint": "Element yoki birikma ustiga bosing yoki uni kolbaga torting",
     "empty": "Kolba bo'sh",
     "maxSubstances": "Kolbaga ko‘pi bilan {max} ta modda qo‘shish mumkin.",
     "remove": "Kolbadan olib tashlash: {name}"
@@ -108,6 +108,43 @@
       "uz": "UZ"
     }
   },
+  "instructions": {
+    "title": "Yo'riqnoma",
+    "mark": "?",
+    "closeMark": "×",
+    "element": "Fe",
+    "equation": "Fe + S —t°→ FeS",
+    "sections": {
+      "add": {
+        "title": "Moddani qanday qo'shish mumkin?",
+        "body": "Element yoki birikma ustiga bosing yoki uni kolbaga torting. Kolbaga ko'pi bilan {max} ta modda qo'shish mumkin."
+      },
+      "catalog": {
+        "title": "Mendeleyev jadvali va birikmalar",
+        "body": "Nomi, belgisi yoki formulasi bo'yicha qidiring. «Birikmalar» bo'limida moddalarni toifasi bo'yicha saralash mumkin."
+      },
+      "flask": {
+        "title": "Kolba va «Tozalash» tugmasi",
+        "body": "Moddani olib tashlash uchun formula yonidagi xochni bosing. «Tozalash» tugmasi kolbani butunlay bo'shatadi."
+      },
+      "teacher": {
+        "title": "O'qituvchi paneli",
+        "body": "Panelda tenglama, reaksiya turi va kuzatuv ko'rsatiladi. Strelka yonidagi belgilar sharoitni bildiradi: t° — qizdirish yoki yondirish, kat. — katalizator, hν — yorug'lik, p — bosim."
+      },
+      "badges": {
+        "title": "«Tekshirilgan» va «Qoidalar bo'yicha bashorat qilingan»",
+        "body": "✓ belgisi tekshirilgan yozuvni, ≈ belgisi kimyoviy qoidalar asosida bashorat qilingan natijani bildiradi."
+      },
+      "settings": {
+        "title": "Til, to'liq ekran va animatsiyalar",
+        "body": "Tilni RU va UZ tugmalari bilan almashtiring. Sinfga ko'rsatish uchun to'liq ekranga o'ting. Soddalashtirilgan animatsiyalar harakatni kamaytiradi."
+      },
+      "noReaction": {
+        "title": "Reaksiya bormasa",
+        "body": "Sababini aniqlash mumkin bo'lsa, u o'qituvchi panelida ko'rsatiladi."
+      }
+    }
+  },
   "a": {
     "brandStart": "Kimyo",
     "brandEnd": "Lab",
@@ -115,7 +152,7 @@
     "reagents": "Reaktivlar",
     "legend": "Elementlar toifalari",
     "elementLabel": "{number}, {name} ({symbol})",
-    "periodicKeys": "Enter yoki bo'sh joy tugmasi elementni kolbaga qo'shadi. Pastga strelka element kartasini ochadi.",
+    "periodicKeys": "Enter yoki probel elementni kolbaga qo'shadi va kartasini ochadi. Pastga strelka faqat kartani ochadi.",
     "closeMark": "✕",
     "unknownValue": "—",
     "groupPeriod": "guruh / davr",
@@ -140,6 +177,7 @@
     "effectList": "Reaksiya effektlari",
     "gasEffect": "{label} ({formula})",
     "effects": {
+      "gasRelease": "gaz ajralishi",
       "dissolve": "erish",
       "deposit": "qoplama",
       "flame": "alanga",

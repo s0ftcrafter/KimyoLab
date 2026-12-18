@@ -12,11 +12,13 @@ const output = fileURLToPath(new URL('../docs/screenshots/', import.meta.url))
 const directory = join(output, 'a')
 const viewports = [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }]
 const scenarios = [
+  { name: 'instructions', reagents: [], waitMs: 0, width: 1280 },
   { name: 'empty', reagents: [], waitMs: 0 },
   { name: 'cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 4600 },
   { name: 'zn-hcl', reagents: ['Zn', 'hcl'], waitMs: 1500 },
   { name: 'na-h2o', reagents: ['Na', 'h2o'], waitMs: 1000 },
   { name: 'phenolphthalein-naoh', reagents: ['naoh', 'phenolphthalein'], waitMs: 2000 },
+  { name: 'fe-s', reagents: ['Fe', 'S'], waitMs: 750, width: 1280 },
   { name: 'uz-cuso4-naoh', reagents: ['cuso4', 'naoh'], waitMs: 4600, language: 'uz' },
 ]
 const formulas = {
@@ -47,9 +49,6 @@ async function addThroughCatalog(page, id, messages) {
   }
   await search.fill(compound?.[0] ?? id)
   await page.locator(`[data-a-reagent="${id}"]`).click()
-  if (!compound) {
-    await page.getByRole('button', { name: messages.a.add, exact: true }).click()
-  }
 }
 
 async function prepareScenario(page, scenario, fallbacks) {
@@ -113,9 +112,10 @@ async function captureViewport(browser, viewport) {
       consoleErrors.push({ source: 'page', message: error.message })
     })
 
-    for (const scenario of scenarios) {
+    const viewportScenarios = scenarios.filter(({ width }) => !width || viewport.width === width)
+    for (const [index, scenario] of viewportScenarios.entries()) {
       consoleErrors = []
-      const response = scenario === scenarios[0] ? await page.goto(serverURL.href) : await page.reload()
+      const response = index === 0 ? await page.goto(serverURL.href) : await page.reload()
       if (!response?.ok()) throw new Error(`Failed to load ${serverURL.href} (HTTP ${response?.status()})`)
       await page.locator('.a-lab[lang="ru"]').waitFor()
       await page.evaluate(() => document.fonts.ready)
@@ -123,7 +123,14 @@ async function captureViewport(browser, viewport) {
       const result = { consoleErrors }
       const fallbacks = []
       try {
+        const instructions = page.getByRole('dialog', { name: ru.instructions.title })
+        if (scenario.name === 'instructions') await instructions.waitFor()
+        else if (index === 0) await instructions.getByRole('button', { name: ru.info.close }).click()
+        else await instructions.waitFor({ state: 'hidden' })
         await prepareScenario(page, scenario, fallbacks)
+        if (scenario.name === 'fe-s') {
+          await page.getByText(ru.instructions.equation, { exact: true }).waitFor()
+        }
       } catch (error) {
         result.scenarioError = error.message.split('\n')[0]
         process.exitCode = 1

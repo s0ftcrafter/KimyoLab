@@ -126,7 +126,7 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, initi
           if (particle.kind === 'splash' && !simplified) drawSplash(context, particle, progress)
           if (particle.kind === 'smoke' || particle.kind === 'vapor') drawCloud(context, particle, progress, simplified)
         }
-        if (kinds.has('heat') && seconds < 3) drawHeat(context, seconds, simplified)
+        if (kinds.has('heat') && seconds < 3) drawHeat(context, seconds, simplified, surface < BOTTOM)
       }
       context.globalAlpha = 1
       stableCanvas = !live || !effects.length

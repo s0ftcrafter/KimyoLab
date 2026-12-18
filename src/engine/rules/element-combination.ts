@@ -3,11 +3,11 @@ import { reaction } from '../products'
 import { orderedPair } from '../reagents'
 import type { Pair } from '../reagents'
 import type { ElementSubstance } from '../substances'
-import type { RuleResult } from '../types'
+import type { ReactionCondition, RuleResult } from '../types'
 
 const oxygenProducts: Readonly<Record<string, string>> = {
   C: 'CO2', S: 'SO2', P: 'P2O5', H: 'H2O',
-  Fe: 'Fe3O4', Mn: 'Mn3O4', Ba: 'BaO2', Na: 'Na2O', K: 'K2O', Li: 'Li2O',
+  Fe: 'Fe3O4', Mn: 'Mn3O4', Ba: 'BaO2', Na: 'Na2O2', K: 'KO2', Li: 'Li2O', Rb: 'RbO2', Cs: 'CsO2',
   Mg: 'MgO', Al: 'Al2O3', Zn: 'ZnO', Ca: 'CaO', Cu: 'CuO',
 }
 const combustionObservations = {
@@ -23,6 +23,43 @@ const combustionObservations = {
 const inertInOxygen = new Set(['Au', 'Pt', 'Ag'])
 const halogens = new Set(['Cl', 'Br', 'I'])
 const hydrides = new Set(['Na', 'K', 'Ca'])
+const nitrides: Readonly<Record<string, string>> = { Li: 'Li3N', Mg: 'Mg3N2', Ca: 'Ca3N2' }
+const roomTemperatureMetals = new Set(['Li', 'Na', 'K'])
+const lithiumNitridation = {
+  ru: 'При комнатной температуре процесс может идти медленно.',
+  uz: 'Xona haroratida jarayon sekin kechishi mumkin.',
+}
+const otherElementCombinations: [string[], string, Parameters<typeof reaction>[3]][] = [
+  [['H2', 'Cl2'], 'HCl', {
+    conditions: ['light'], markGas: false,
+    conditionDescription: {
+      ru: 'Реакция идёт на свету или при поджигании.',
+      uz: "Reaksiya yorug'likda yoki yondirilganda boradi.",
+    },
+  }],
+  [['H2', 'Br2'], 'HBr', { conditions: ['heat'] }],
+  [['H2', 'I2'], 'HI', { conditions: ['heat'], reversible: true }],
+  [['H2', 'F2'], 'HF', {
+    vigorous: true,
+    conditionDescription: {
+      ru: 'При комнатной температуре реакция протекает со взрывом.',
+      uz: 'Xona haroratida reaksiya portlash bilan kechadi.',
+    },
+  }],
+  [['H2', 'S'], 'H2S', { conditions: ['heat'] }],
+  [['N2', 'H2'], 'NH3', {
+    conditions: ['heat', 'pressure', 'catalyst'], catalyst: 'Fe', reversible: true, markGas: false,
+  }],
+  [['C', 'H2'], 'CH4', { conditions: ['heat', 'catalyst'], catalyst: 'Ni' }],
+  [['Si', 'O2'], 'SiO2', { conditions: ['heat'] }],
+  [['N2', 'O2'], 'NO', {
+    conditions: ['heat'], reversible: true, markGas: false,
+    conditionDescription: {
+      ru: 'Реакция идёт только при очень высокой температуре (электрический разряд).',
+      uz: 'Reaksiya faqat juda yuqori haroratda (elektr razryadida) boradi.',
+    },
+  }],
+]
 const metalStates: Readonly<Record<string, number>> = {
   Ti: 4, V: 5, Cr: 3, Co: 2, Ni: 2, Cu: 2, Hg: 2, Pb: 2, Pt: 4, Au: 3,
 }
@@ -46,6 +83,12 @@ function binaryFormula(metal: ElementSubstance, nonmetal: string, anionCharge: n
 
 export function elementCombination(pair: Pair): RuleResult | null {
   if (pair[0].kind !== 'element' || pair[1].kind !== 'element') return null
+  if (pair[0].formula === pair[1].formula) return null
+  const special = otherElementCombinations.find(([reactants]) => pair.every(({ formula }) => reactants.includes(formula)))
+  if (special) {
+    const [reactants, product, options] = special
+    return reaction([...reactants], [product], 'combination', options)
+  }
   const [first, second] = orderedPair(pair, (substance) => classify(substance).startsWith('metal'))
   if (first.kind !== 'element' || second.kind !== 'element') return null
 
@@ -55,7 +98,8 @@ export function elementCombination(pair: Pair): RuleResult | null {
     const product = oxygenProducts[fuel.symbol]
       ?? (classify(fuel).startsWith('metal') ? binaryFormula(fuel, 'O', 2) : '')
     if (!product) return null
-    const result = reaction([fuel.formula, oxygen.formula], [product], 'combustion')
+    const conditions: ReactionCondition[] = roomTemperatureMetals.has(fuel.symbol) ? [] : ['ignition']
+    const result = reaction([fuel.formula, oxygen.formula], [product], 'combustion', { conditions })
     if (fuel.symbol === 'Fe' || fuel.symbol === 'S') {
       const observation = combustionObservations[fuel.symbol]
       result.description = {
@@ -73,7 +117,11 @@ export function elementCombination(pair: Pair): RuleResult | null {
   let product = ''
   if (halogens.has(partner)) product = binaryFormula(first, partner, 1)
   if (partner === 'S') product = binaryFormula(first, 'S', 2)
-  if (partner === 'N' && metal === 'Li') product = 'Li3N'
+  if (partner === 'N') product = nitrides[metal] ?? ''
   if (partner === 'H' && hydrides.has(metal)) product = binaryFormula(first, 'H', 1)
-  return product ? reaction([first.formula, second.formula], [product], 'combination') : null
+  if (!product) return null
+  const reactants = [first.formula, second.formula]
+  if (product === 'Li3N') return reaction(reactants, [product], 'combination', { conditionDescription: lithiumNitridation })
+  const conditions: ReactionCondition[] = partner === 'Cl' && roomTemperatureMetals.has(metal) ? [] : ['heat']
+  return reaction(reactants, [product], 'combination', { conditions })
 }

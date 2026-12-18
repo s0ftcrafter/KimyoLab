@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import compounds from '../../src/data/compounds.json'
 import elements from '../../src/data/elements.json'
-import activity from '../../src/data/rules/activity.json'
 import type { CuratedReaction } from '../../src/types/chemistry'
 import { isBalanced, react } from '../../src/engine'
 
@@ -11,7 +10,7 @@ afterEach(() => { curated.length = 0 })
 
 function parseEquation(equation: string) {
   const subscripts = '₀₁₂₃₄₅₆₇₈₉'
-  const [left, right] = equation.split(/ [→⇌] /).map((side) =>
+  const [left, right] = equation.split(/ (?:—[^→⇌]+)?[→⇌] /).map((side) =>
     side.split(' + ').map((term) => {
       const match = /^(\d*)(.*?)[↑↓]?$/.exec(term)!
       return {
@@ -34,6 +33,7 @@ describe('react', () => {
       reactants: ['NaOH', 'HCl'],
       products: ['NaCl', 'H2O'],
       coefficients: [1, 1, 1, 1],
+      conditions: [],
       type: 'neutralization',
       effects: [{ kind: 'heat' }],
       solutionColor: null,
@@ -46,11 +46,34 @@ describe('react', () => {
   it('returns the standard bilingual no-reaction result', () => {
     expect(react(['Fe', 'h2o'])).toEqual({
       equation: null, reactants: ['Fe', 'H2O'], products: [], coefficients: [],
-      type: null, effects: [], solutionColor: null, source: 'none',
+      type: null, effects: [], solutionColor: null, source: 'none', conditions: [],
       description: { ru: 'Реакция не идёт в стандартных условиях', uz: 'Standart sharoitda reaksiya bormaydi' },
     })
     expect(react(['Na', 'cuso4']).description.ru).toContain('Металл реагирует с водой')
     expect(react([]).source).toBe('none')
+  })
+
+  it.each([
+    [['Fe', 'Cu'], 'Оба вещества — металлы.', 'Ikkala modda ham metall.'],
+    [['He', 'Fe'], 'Инертный газ', 'Inert gaz'],
+    [['Fe', 'Fe'], 'Добавьте второе вещество.', "Ikkinchi moddani qo'shing."],
+    [['Fe'], 'Добавьте второе вещество.', "Ikkinchi moddani qo'shing."],
+    [['Cu', 'hcl'], 'после водорода', 'vodoroddan keyin'],
+    [['Cu', 'feso4'], 'Металл менее активен', 'kamroq faol'],
+    [['nacl', 'kno3'], 'Все возможные продукты растворимы', 'barcha mahsulotlar eruvchan'],
+    [['nacl', 'kcl'], 'Все возможные продукты растворимы', 'barcha mahsulotlar eruvchan'],
+  ] as const)('explains why %j does not react', (ids, ru, uz) => {
+    const result = react(ids)
+    expect(result.source).toBe('none')
+    expect(result.noReactionReason?.ru).toContain(ru)
+    expect(result.noReactionReason?.uz).toContain(uz)
+    expect(result.description).toEqual(result.noReactionReason)
+    expect(react([...ids].reverse())).toEqual(result)
+  })
+
+  it('reserves activity-based explanations for non-oxidizing acids and other metals', () => {
+    expect(react(['Au', 'hno3']).noReactionReason).toBeUndefined()
+    expect(react(['Cu', 'cuso4']).noReactionReason).toBeUndefined()
   })
 
   it.each([['unknown'], ['hcl', 'naoh', 'unknown']])('rejects unknown IDs in %j', (...ids) => {
@@ -67,6 +90,7 @@ describe('react', () => {
     expect(react(['naoh', 'hcl'])).toEqual({
       equation: 'HCl + NaOH → NaCl + H₂O',
       reactants: ['HCl', 'NaOH'], products: ['NaCl', 'H2O'], coefficients: [1, 1, 1, 1],
+      conditions: [],
       type: 'neutralization', effects: [{ kind: 'heat' }], solutionColor: '#ffffff',
       description: { ru: 'Ручная запись.', uz: "Qo'lda yozilgan." }, source: 'curated',
     })
@@ -130,11 +154,9 @@ describe('react', () => {
   })
 
   it('returns a balanced formatted equation for every reacting pair in the catalog sweep', () => {
-    const commonNonmetals = new Set(['H', 'C', 'N', 'O', 'F', 'P', 'S', 'Cl', 'Br', 'I'])
     const ids = [
       ...compounds.map(({ id }) => id),
-      ...elements.filter(({ z, symbol }) => z <= 56 && (activity.series.includes(symbol) || commonNonmetals.has(symbol)))
-        .map(({ symbol }) => symbol),
+      ...elements.map(({ symbol }) => symbol),
     ]
     let matches = 0
     for (const [first, id] of ids.entries()) {

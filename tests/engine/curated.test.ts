@@ -114,11 +114,17 @@ it.each(curated)('$id has valid catalog fields and a canonical balanced equation
 
 it.each(curated)('$id matches the curated result regardless of input order', (entry) => {
   const result = react(entry.reactants)
+  const conditions = entry.conditions ?? []
   expect(result).toMatchObject({
-    equation: entry.equation, products: entry.products, coefficients: entry.coefficients,
+    conditions, products: entry.products, coefficients: entry.coefficients,
     type: entry.type, effects: entry.effects, solutionColor: entry.solutionColor,
-    description: entry.description, source: 'curated',
+    source: 'curated',
   })
+  const unannotated = result.equation?.replace(/—[^→⇌]+(?=[→⇌])/, '') ?? null
+  expect(unannotated).toBe(entry.equation)
+  for (const language of ['ru', 'uz'] as const) expect(result.description[language]).toContain(entry.description[language])
+  if (conditions.length) expect(result.equation).toMatch(/ —[^→⇌]+[→⇌] /)
+  if (entry.catalyst) expect(result.catalyst).toBe(entry.catalyst)
   expect(react([...entry.reactants].reverse())).toEqual(result)
   if (entry.implicitWater) {
     const withoutWater = entry.reactants.filter((id) => id !== 'h2o')
@@ -130,7 +136,19 @@ it.each(curated)('$id matches the curated result regardless of input order', (en
 
 it.each(curated.filter(({ exception }) => !exception))('$id agrees with any rule result', (entry) => {
   const rules = reactByRules(entry.reactants)
-  if (rules) expect(rules.equation).toBe(entry.equation)
+  if (rules) {
+    expect(rules.equation?.replace(/—[^→⇌]+(?=[→⇌])/, '') ?? null).toBe(entry.equation)
+    if (entry.reactants.every((id) => resolveSubstance(id)?.kind === 'element')) expect(react(entry.reactants).equation).toBe(rules.equation)
+  }
+})
+
+it('formats the conditions for heated iron and sulfur and for catalytic peroxide decomposition', () => {
+  expect(react(['Fe', 'S'])).toMatchObject({
+    equation: 'Fe + S —t°→ FeS', conditions: ['heat'], source: 'curated',
+  })
+  expect(react(['h2o2', 'mno2'])).toMatchObject({
+    equation: '2H₂O₂ —MnO₂→ 2H₂O + O₂↑', conditions: ['catalyst'], catalyst: 'MnO2',
+  })
 })
 
 it('lists every intentional exception to the rules', () => {

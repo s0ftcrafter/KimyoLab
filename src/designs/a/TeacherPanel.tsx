@@ -5,7 +5,7 @@ import { localized, type Lang, type useT } from '../../i18n'
 import { flameColor, smokeColor } from './effects/palette'
 
 const effectKeys = {
-  gas: 'reaction.effects.gasBubbles', precipitate: 'reaction.effects.precipitate', color: 'reaction.effects.colorChange',
+  gas: 'a.effects.gasRelease', precipitate: 'reaction.effects.precipitate', color: 'reaction.effects.colorChange',
   smoke: 'reaction.effects.smoke', glow: 'reaction.effects.glow', heat: 'reaction.effects.heating',
   dissolve: 'a.effects.dissolve', deposit: 'a.effects.deposit', flame: 'a.effects.flame', vigorous: 'a.effects.vigorous',
 }
@@ -25,7 +25,7 @@ function effectColor(effect: Effect, result: ReactionResult) {
 }
 
 function Equation({ equation, precipitate }: { equation: string; precipitate?: string }) {
-  const parts = equation.split(/ ([+→⇌]) /)
+  const parts = equation.split(/ (\+|(?:—[^→⇌]+)?[→⇌]) /)
 
   return (
     <p className="a-equation">
@@ -60,7 +60,7 @@ export function TeacherPanel({ t, language, result, reactionKey, count }: {
           ))}
         </ol>
       )}
-      {count > 0 && result?.source === 'none' && <p className="a-teacher-message">{t('teacher.noReaction')}</p>}
+      {count > 0 && result?.source === 'none' && <p className="a-teacher-message">{localized(result.description, language)}</p>}
       {count > 0 && !result && <p className="a-teacher-message">{t('a.waiting')}</p>}
       {result && result.source !== 'none' && (
         <div className="a-teacher-result">

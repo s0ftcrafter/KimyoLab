@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { reactByRules } from '../../src/engine'
+import { react, reactByRules } from '../../src/engine'
 
 const cases: [string, string, string | null][] = [
   ['Na', 'h2o', '2Na + 2H₂O → 2NaOH + H₂↑'],
@@ -104,32 +104,29 @@ const cases: [string, string, string | null][] = [
   ['cao', 'co2', 'CaO + CO₂ → CaCO₃'],
   ['sio2', 'hcl', null],
 
-  ['Mg', 'O', '2Mg + O₂ → 2MgO'],
-  ['Fe', 'Cl', '2Fe + 3Cl₂ → 2FeCl₃'],
-  ['Fe', 'S', 'Fe + S → FeS'],
-  ['Fe', 'O', '3Fe + 2O₂ → Fe₃O₄'],
-  ['Cu', 'O', '2Cu + O₂ → 2CuO'],
-  ['Cu', 'Cl', 'Cu + Cl₂ → CuCl₂'],
-  ['Cu', 'S', 'Cu + S → CuS'],
+  ['Mg', 'O', '2Mg + O₂ —t°→ 2MgO'],
+  ['Fe', 'Cl', '2Fe + 3Cl₂ —t°→ 2FeCl₃'],
+  ['Fe', 'S', 'Fe + S —t°→ FeS'],
+  ['Fe', 'O', '3Fe + 2O₂ —t°→ Fe₃O₄'],
+  ['Cu', 'O', '2Cu + O₂ —t°→ 2CuO'],
+  ['Cu', 'Cl', 'Cu + Cl₂ —t°→ CuCl₂'],
+  ['Cu', 'S', 'Cu + S —t°→ CuS'],
   ['Na', 'Cl', '2Na + Cl₂ → 2NaCl'],
-  ['Na', 'O', '4Na + O₂ → 2Na₂O'],
-  ['K', 'O', '4K + O₂ → 2K₂O'],
+  ['Na', 'O', '2Na + O₂ → Na₂O₂'],
+  ['K', 'O', 'K + O₂ → KO₂'],
   ['Li', 'O', '4Li + O₂ → 2Li₂O'],
-  ['Al', 'O', '4Al + 3O₂ → 2Al₂O₃'],
-  ['Zn', 'O', '2Zn + O₂ → 2ZnO'],
-  ['Ca', 'O', '2Ca + O₂ → 2CaO'],
-  ['C', 'O', 'C + O₂ → CO₂↑'],
-  ['S', 'O', 'S + O₂ → SO₂↑'],
-  ['P', 'O', '4P + 5O₂ → 2P₂O₅'],
-  ['H', 'O', '2H₂ + O₂ → 2H₂O'],
-  ['Fe', 'Br', '2Fe + 3Br₂ → 2FeBr₃'],
-  ['Fe', 'I', 'Fe + I₂ → FeI₂'],
-  ['Li', 'N', '6Li + N₂ → 2Li₃N'],
-  ['Mg', 'N', null],
-  ['Na', 'H', '2Na + H₂ → 2NaH'],
-  ['K', 'H', '2K + H₂ → 2KH'],
-  ['Ca', 'H', 'Ca + H₂ → CaH₂'],
-  ['N', 'O', null],
+  ['Al', 'O', '4Al + 3O₂ —t°→ 2Al₂O₃'],
+  ['Zn', 'O', '2Zn + O₂ —t°→ 2ZnO'],
+  ['Ca', 'O', '2Ca + O₂ —t°→ 2CaO'],
+  ['C', 'O', 'C + O₂ —t°→ CO₂↑'],
+  ['S', 'O', 'S + O₂ —t°→ SO₂↑'],
+  ['P', 'O', '4P + 5O₂ —t°→ 2P₂O₅'],
+  ['H', 'O', '2H₂ + O₂ —t°→ 2H₂O'],
+  ['Fe', 'Br', '2Fe + 3Br₂ —t°→ 2FeBr₃'],
+  ['Fe', 'I', 'Fe + I₂ —t°→ FeI₂'],
+  ['Na', 'H', '2Na + H₂ —t°→ 2NaH'],
+  ['K', 'H', '2K + H₂ —t°→ 2KH'],
+  ['Ca', 'H', 'Ca + H₂ —t°→ CaH₂'],
   ['Au', 'O', null],
   ['Pt', 'O', null],
   ['Ag', 'O', null],
@@ -138,6 +135,45 @@ const cases: [string, string, string | null][] = [
 describe('school reaction rules', () => {
   it.each(cases)('%s + %s → %s', (first, second, equation) => {
     expect(reactByRules([first, second])?.equation ?? null).toBe(equation)
+  })
+
+  it.each([
+    ['H', 'Cl', 'H₂ + Cl₂ —hν→ 2HCl', ['light'], 'хлороводород', 'vodorod xlorid'],
+    ['H', 'Br', 'H₂ + Br₂ —t°→ 2HBr', ['heat'], 'бромоводород', 'vodorod bromid'],
+    ['H', 'I', 'H₂ + I₂ —t°⇌ 2HI', ['heat'], 'иодоводород', 'vodorod yodid'],
+    ['H', 'F', 'H₂ + F₂ → 2HF', [], 'фтороводород', 'vodorod ftorid'],
+    ['H', 'S', 'H₂ + S —t°→ H₂S↑', ['heat'], 'сероводород', 'vodorod sulfid'],
+    ['N', 'H', 'N₂ + 3H₂ —Fe, t°, p⇌ 2NH₃', ['heat', 'pressure', 'catalyst'], 'аммиак', 'ammiak'],
+    ['C', 'H', 'C + 2H₂ —Ni, t°→ CH₄', ['heat', 'catalyst'], 'метан', 'metan'],
+    ['Si', 'O', 'Si + O₂ —t°→ SiO₂', ['heat'], 'оксид кремния(IV)', 'kremniy(IV) oksid'],
+    ['N', 'O', 'N₂ + O₂ —t°⇌ 2NO', ['heat'], 'оксид азота(II)', 'azot(II) oksid'],
+    ['Li', 'N', '6Li + N₂ → 2Li₃N', [], 'нитрид лития', 'litiy nitrid'],
+    ['Mg', 'N', '3Mg + N₂ —t°→ Mg₃N₂', ['heat'], 'нитрид магния', 'magniy nitrid'],
+    ['Ca', 'N', '3Ca + N₂ —t°→ Ca₃N₂', ['heat'], 'нитрид кальция', 'kalsiy nitrid'],
+    ['Au', 'Cl', '2Au + 3Cl₂ —t°→ 2AuCl₃', ['heat'], 'хлорид золота(III)', 'oltin(III) xlorid'],
+  ] as const)('combines %s and %s with conditions and localized products', (first, second, equation, conditions, ru, uz) => {
+    const result = react([first, second])
+    expect(result).toMatchObject({ equation, conditions, source: 'rules' })
+    expect(result.description.ru).toContain(ru)
+    expect(result.description.uz).toContain(uz)
+    expect(react([second, first])).toEqual(result)
+  })
+
+  it('describes initiation, pressure, catalysis and exceptional conditions', () => {
+    expect(react(['Mg', 'N']).description).toMatchObject({
+      ru: expect.stringContaining('Реакция идёт при нагревании.'),
+      uz: expect.stringContaining('Reaksiya qizdirilganda boradi.'),
+    })
+    expect(react(['H', 'O']).description.uz).toContain('yondirilganda')
+    expect(react(['H', 'Cl']).description.ru).toContain('на свету или при поджигании')
+    expect(react(['N', 'O']).description).toMatchObject({
+      ru: expect.stringContaining('только при очень высокой температуре'),
+      uz: expect.stringContaining('faqat juda yuqori haroratda'),
+    })
+    expect(react(['N', 'H']).catalyst).toBe('Fe')
+    expect(react(['C', 'H']).catalyst).toBe('Ni')
+    expect(react(['N', 'H']).description.uz).toContain('yuqori bosimda va Fe katalizator ishtirokida')
+    expect(react(['H', 'F']).effects).toContainEqual({ kind: 'vigorous' })
   })
 
   it.each([
@@ -172,8 +208,8 @@ describe('school reaction rules', () => {
       uz: "Natijada natriy gidroksid hosil bo'ladi. Gaz ajralib chiqadi (vodorod).",
     })
     expect(reactByRules(['Fe', 'O'])?.description).toEqual({
-      ru: 'После поджигания железная вата ярко искрит. Образуется железная окалина (Fe3O4).',
-      uz: "Mayda temir tolalari yoqilganda yorqin uchqunlar sochiladi. Natijada temir kuyindisi (Fe3O4) hosil bo'ladi.",
+      ru: 'После поджигания железная вата ярко искрит. Образуется железная окалина (Fe3O4). Реакция идёт при поджигании.',
+      uz: "Mayda temir tolalari yoqilganda yorqin uchqunlar sochiladi. Natijada temir kuyindisi (Fe3O4) hosil bo'ladi. Reaksiya yondirilganda boradi.",
     })
     expect(reactByRules(['agno3', 'kbr'])?.description.ru).toContain('кремовый осадок (бромид серебра)')
   })

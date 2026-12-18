@@ -1,6 +1,13 @@
 {
   "a": {
     "1280x720": {
+      "instructions": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
       "empty": {
         "consoleErrors": [],
         "scrollbars": {
@@ -28,9 +35,16 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 7.64
+        "averageFrameTimeMs": 7.6
       },
       "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "fe-s": {
         "consoleErrors": [],
         "scrollbars": {
           "vertical": false,

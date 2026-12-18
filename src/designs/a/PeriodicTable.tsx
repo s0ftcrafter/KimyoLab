@@ -26,7 +26,7 @@ const PeriodicCell = memo(function PeriodicCell({ element, row, col, language, d
 
   return (
     <button {...drag} type="button" className="a-element-cell" data-category={element.category}
-      data-dimmed={dimmed} data-a-reagent={element.id} data-a-inspect="" aria-label={label} title={label}
+      data-dimmed={dimmed} data-a-reagent={element.id} aria-label={label} title={label}
       aria-expanded={open} aria-controls={open ? 'a-element-card' : undefined} aria-describedby="a-periodic-keys"
       style={{ ...style, gridRow: row, gridColumn: col }}
       onKeyDown={(event) => {

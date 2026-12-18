@@ -1,4 +1,4 @@
-import type { Effect, ReactionType } from '../engine/types'
+import type { Effect, ReactionConditions, ReactionType } from '../engine/types'
 
 export interface LocalizedText {
   ru: string
@@ -86,7 +86,7 @@ export interface IndicatorInfo {
   transparentIn: ('acid' | 'neutral' | 'base')[]
 }
 
-export interface CuratedReaction {
+export interface CuratedReaction extends Partial<ReactionConditions> {
   id: string
   reactants: string[]
   equation: string | null

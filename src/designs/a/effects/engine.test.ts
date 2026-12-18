@@ -51,6 +51,15 @@ describe('particle engine', () => {
     expect(scheduledSpawns(20, interval, 4)).toBe(Math.floor(4 / interval))
   })
 
+  test('does not draw bubbles for gas from a dry reaction', () => {
+    const scene = prepareScene(['H', 'S'].map((id) => resolveSubstance(id)!), react(['H', 'S']))
+    const gas = scene.effects.find((effect) => effect.kind === 'gas')!
+    const pool = new ParticlePool(false)
+    gasEmitter(gas, scene, pool, randomSequence(1))(1)
+    expect(scene.level).toBe(0)
+    expect(pool.particles).toHaveLength(0)
+  })
+
   test('flakes finish on the irregular bottom layer', () => {
     const surface = liquidSurface(0.55)
     for (const x of [74, 194, 234, 328]) {
@@ -69,6 +78,13 @@ describe('particle engine', () => {
 })
 
 describe('flask liquid', () => {
+  test('keeps the flask dry when heating iron and sulfur', () => {
+    const ids = ['Fe', 'S']
+    const scene = prepareScene(ids.map((id) => resolveSubstance(id)!), react(ids))
+    expect(scene.level).toBe(0)
+    expect(scene.solids.map(({ id }) => id)).toEqual(ids)
+  })
+
   test.each([[0, 0], [1, 0.35], [2, 0.55], [3, 0.7], [4, 0.7]])('uses the specified fill for %d substances', (count, expected) => {
     expect(liquidLevel(count)).toBe(expected)
     expect(liquidSurface(liquidLevel(count))).toBeCloseTo(452 - 280 * expected)
