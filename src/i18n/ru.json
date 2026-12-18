@@ -115,6 +115,44 @@
       "uz": "UZ"
     }
   },
+  "a": {
+    "brandStart": "Kimyo",
+    "brandEnd": "Lab",
+    "exitFullscreen": "Выйти из полноэкранного режима",
+    "reagents": "Реактивы",
+    "legend": "Категории элементов",
+    "elementLabel": "{number}, {name} ({symbol})",
+    "periodicKeys": "Enter или пробел добавляет элемент в колбу. Стрелка вниз открывает карточку элемента.",
+    "closeMark": "✕",
+    "unknownValue": "—",
+    "groupPeriod": "группа / период",
+    "groupPeriodValue": "{group} / {period}",
+    "add": "В колбу",
+    "addSubstance": "Добавить в колбу: {name} ({formula})",
+    "filterCategory": "Категория соединений",
+    "other": "Другие",
+    "emptyFilter": "В этой категории нет соединений",
+    "releaseHint": "Отпустите, чтобы добавить",
+    "contents": "Состав колбы",
+    "clear": "Очистить колбу",
+    "verified": "✓ {label}",
+    "predicted": "≈ {label}",
+    "waiting": "Добавьте ещё вещество",
+    "stepNumber": "{number}",
+    "steps": {
+      "choose": "Выберите вещество",
+      "add": "Добавьте в колбу",
+      "watch": "Смотрите на реакцию"
+    },
+    "effectList": "Эффекты реакции",
+    "gasEffect": "{label} ({formula})",
+    "effects": {
+      "dissolve": "растворение",
+      "deposit": "налёт",
+      "flame": "пламя",
+      "vigorous": "бурная реакция"
+    }
+  },
   "b": {
     "subtitle": "Виртуальная лаборатория",
     "exitFullscreen": "Выйти из полноэкранного режима",

@@ -115,6 +115,44 @@
       "uz": "UZ"
     }
   },
+  "a": {
+    "brandStart": "Kimyo",
+    "brandEnd": "Lab",
+    "exitFullscreen": "To'liq ekran rejimidan chiqish",
+    "reagents": "Reaktivlar",
+    "legend": "Elementlar toifalari",
+    "elementLabel": "{number}, {name} ({symbol})",
+    "periodicKeys": "Enter yoki bo'sh joy tugmasi elementni kolbaga qo'shadi. Pastga strelka element kartasini ochadi.",
+    "closeMark": "✕",
+    "unknownValue": "—",
+    "groupPeriod": "guruh / davr",
+    "groupPeriodValue": "{group} / {period}",
+    "add": "Kolbaga qo'shish",
+    "addSubstance": "Kolbaga qo'shish: {name} ({formula})",
+    "filterCategory": "Birikmalar toifasi",
+    "other": "Boshqalar",
+    "emptyFilter": "Bu toifada birikmalar yo'q",
+    "releaseHint": "Qo'shish uchun qo'yib yuboring",
+    "contents": "Kolba tarkibi",
+    "clear": "Kolbani tozalash",
+    "verified": "✓ {label}",
+    "predicted": "≈ {label}",
+    "waiting": "Yana bir modda qo'shing",
+    "stepNumber": "{number}",
+    "steps": {
+      "choose": "Moddani tanlang",
+      "add": "Kolbaga qo'shing",
+      "watch": "Reaksiyani kuzating"
+    },
+    "effectList": "Reaksiya effektlari",
+    "gasEffect": "{label} ({formula})",
+    "effects": {
+      "dissolve": "erish",
+      "deposit": "qoplama",
+      "flame": "alanga",
+      "vigorous": "shiddatli reaksiya"
+    }
+  },
   "b": {
     "subtitle": "Virtual laboratoriya",
     "exitFullscreen": "To'liq ekran rejimidan chiqish",
