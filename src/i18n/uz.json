@@ -1,7 +1,6 @@
 {
   "app": {
     "title": "KimyoLab",
-    "loading": "Yuklanmoqda…",
     "subtitle": "Virtual kimyo laboratoriyasi"
   },
   "catalog": {
@@ -70,12 +69,6 @@
     "state": "Agregat holati",
     "color": "Rangi",
     "close": "Yopish"
-  },
-  "design": {
-    "switch": "Interfeys varianti",
-    "a": "A",
-    "b": "B",
-    "separator": " | "
   },
   "teacher": {
     "title": "O'qituvchi paneli",
@@ -152,30 +145,5 @@
       "flame": "alanga",
       "vigorous": "shiddatli reaksiya"
     }
-  },
-  "b": {
-    "subtitle": "Virtual laboratoriya",
-    "exitFullscreen": "To'liq ekran rejimidan chiqish",
-    "catalog": "Moddalar katalogi",
-    "legend": "Ranglar izohi",
-    "elementDetails": "Element haqida",
-    "unknownValue": "Ma'lumot yo'q",
-    "elementCount": "{count} ta element",
-    "periodicHint": "Qo'shish uchun bosing yoki kolbaga torting.",
-    "periodicKeys": "Strelkalar yordamida elementni tanlang. Enter tugmasi uni kolbaga qo'shadi.",
-    "elementLabel": "{number}, {name} ({formula}). Kolbaga qo'shish",
-    "addSubstance": "Kolbaga qo'shish: {name} ({formula})",
-    "filterCategory": "Birikmalar toifasi",
-    "dropHint": "Moddani shu yerga torting",
-    "flaskFull": "Kolbada {max} ta modda bor. Boshqasini qo'shish uchun bittasini olib tashlang.",
-    "contents": "Kolba tarkibi",
-    "flaskCount": "Kolbada {max} tadan {count} ta modda bor",
-    "occupancy": "{count} / {max}",
-    "waiting": "Qaysi moddadan boshlaymiz?",
-    "waitingNext": "Yana bir modda qo'shing",
-    "startHint": "Element yoki birikmani tanlang. Tajriba natijasi shu yerda ko'rinadi.",
-    "nextHint": "Kolbadagi moddaga aralashtiriladigan moddani tanlang.",
-    "observationOnly": "Kolbadagi kuzatish",
-    "result": "Tajriba natijasi"
   }
 }
