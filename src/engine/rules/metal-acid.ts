@@ -11,7 +11,8 @@ const leadFilmAcids = new Set(['HCl', 'H2SO4'])
 export function metalAcid(pair: Pair): RuleResult | null {
   const [metal, acid] = orderedPair(pair, (substance) => substance.kind === 'element')
   if (metal.kind !== 'element' || !isMoreActive(metal.symbol, 'H') || classify(acid) !== 'acid') return null
-  if (!nonOxidizing.has(acid.formula) || (metal.symbol === 'Pb' && leadFilmAcids.has(acid.formula))) return null
+  if (acid.kind !== 'compound' || acid.tags.includes('concentrated') || !nonOxidizing.has(acid.formula)
+    || (metal.symbol === 'Pb' && leadFilmAcids.has(acid.formula))) return null
   const acidIons = ionsForFormula(acid.formula)
   if (!acidIons) return null
   const salt = ionicFormula(lowestMetalIon(metal), acidIons.anion)

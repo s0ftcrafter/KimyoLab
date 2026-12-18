@@ -10,6 +10,7 @@ export interface IonPair {
 
 export const ions: Record<string, Ion> = {
   ...(ionData as Record<string, Ion>),
+  'H^-': { charge: -1, kind: 'anion', name: { ru: 'Гидрид-ион', uz: 'Gidrid ioni' }, color: null },
   'Cr^2+': { charge: 2, kind: 'cation', name: { ru: 'Ион хрома(II)', uz: 'Xrom(II) ioni' }, color: null },
   'AlO2^-': { charge: -1, kind: 'anion', name: { ru: 'Алюминат-ион', uz: 'Alyuminat ioni' }, color: null },
   'ZnO2^2-': { charge: -2, kind: 'anion', name: { ru: 'Цинкат-ион', uz: 'Sinkat ioni' }, color: null },

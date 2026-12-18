@@ -32,7 +32,9 @@ function exchangeProduct(cation: string, anion: string, acid?: Substance): Excha
   const status = solubility(cation, anion)
   if (cation === 'H^+') {
     if (releases[anion]) {
-      return { formulas: anion === 'S^2-' ? ['H2S'] : [releases[anion], 'H2O'], drivesReaction: true }
+      const gas = releases[anion]
+      const formulas = anion === 'S^2-' ? [gas] : anion === 'CO3^2-' ? ['H2O', gas] : [gas, 'H2O']
+      return { formulas, drivesReaction: true }
     }
     if (formula === 'H2O' || (acid && acidStrength[acid.formula] < weakAcids[formula])) {
       return { formulas: [formula], drivesReaction: true }
@@ -81,11 +83,12 @@ export function ionExchange(pair: Pair): RuleResult | null {
   const newLeft = exchangeProduct(left.cation, right.anion, acid)
   const newRight = exchangeProduct(right.cation, left.anion, acid)
   if (!newLeft || !newRight || !(newLeft.drivesReaction || newRight.drivesReaction)) return null
-  const participants = acid || newLeft.drivesReaction ? [newLeft, newRight] : [newRight, newLeft]
+  const ammoniumWithBase = left.cation === 'NH4^+' && right.anion === 'OH^-'
+  const participants = acid || (newLeft.drivesReaction && !ammoniumWithBase) ? [newLeft, newRight] : [newRight, newLeft]
   if (!newLeft.drivesReaction && classify(second) === 'salt') reactants.reverse()
   const products = [...new Set(participants.flatMap(({ formulas }) => formulas))]
   const water = products.indexOf('H2O')
-  if (water >= 0) {
+  if (water >= 0 && !(acid && left.anion === 'CO3^2-')) {
     products.splice(water, 1)
     products.push('H2O')
   }

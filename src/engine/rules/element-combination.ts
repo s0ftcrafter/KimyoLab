@@ -10,6 +10,16 @@ const oxygenProducts: Readonly<Record<string, string>> = {
   Fe: 'Fe3O4', Mn: 'Mn3O4', Ba: 'BaO2', Na: 'Na2O', K: 'K2O', Li: 'Li2O',
   Mg: 'MgO', Al: 'Al2O3', Zn: 'ZnO', Ca: 'CaO', Cu: 'CuO',
 }
+const combustionObservations = {
+  Fe: {
+    ru: 'После поджигания железная вата ярко искрит.',
+    uz: 'Mayda temir tolalari yoqilganda yorqin uchqunlar sochiladi.',
+  },
+  S: {
+    ru: 'После поджигания сера горит синим пламенем.',
+    uz: "Oltingugurt yoqilganda ko'k alanga bilan yonadi.",
+  },
+}
 const inertInOxygen = new Set(['Au', 'Pt', 'Ag'])
 const halogens = new Set(['Cl', 'Br', 'I'])
 const hydrides = new Set(['Na', 'K', 'Ca'])
@@ -44,7 +54,16 @@ export function elementCombination(pair: Pair): RuleResult | null {
     if (inertInOxygen.has(fuel.symbol)) return null
     const product = oxygenProducts[fuel.symbol]
       ?? (classify(fuel).startsWith('metal') ? binaryFormula(fuel, 'O', 2) : '')
-    return product ? reaction([fuel.formula, oxygen.formula], [product], 'combustion') : null
+    if (!product) return null
+    const result = reaction([fuel.formula, oxygen.formula], [product], 'combustion')
+    if (fuel.symbol === 'Fe' || fuel.symbol === 'S') {
+      const observation = combustionObservations[fuel.symbol]
+      result.description = {
+        ru: `${observation.ru} ${result.description.ru}`,
+        uz: `${observation.uz} ${result.description.uz}`,
+      }
+    }
+    return result
   }
   if (!classify(first).startsWith('metal') || classify(second) !== 'nonmetal') return null
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { react } from '../../src/engine'
+import { reactByRules } from '../../src/engine'
 
 const cases: [string, string, string | null][] = [
   ['Na', 'h2o', '2Na + 2H₂O → 2NaOH + H₂↑'],
@@ -53,11 +53,11 @@ const cases: [string, string, string | null][] = [
   ['bacl2', 'na2so4', 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl'],
   ['bacl2', 'h2so4', 'BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl'],
   ['pbno32', 'ki', 'Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃'],
-  ['na2co3', 'hcl', 'Na₂CO₃ + 2HCl → 2NaCl + CO₂↑ + H₂O'],
-  ['caco3', 'hcl', 'CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O'],
+  ['na2co3', 'hcl', 'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑'],
+  ['caco3', 'hcl', 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑'],
   ['na2s', 'hcl', 'Na₂S + 2HCl → 2NaCl + H₂S↑'],
   ['na2so3', 'h2so4', 'Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + H₂O'],
-  ['nh4cl', 'naoh', 'NH₄Cl + NaOH → NH₃↑ + NaCl + H₂O'],
+  ['nh4cl', 'naoh', 'NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O'],
   ['na2sio3', 'hcl', 'Na₂SiO₃ + 2HCl → 2NaCl + H₂SiO₃↓'],
   ['agno3', 'naoh', '2AgNO₃ + 2NaOH → Ag₂O↓ + 2NaNO₃ + H₂O'],
   ['nacl', 'kno3', null],
@@ -137,37 +137,103 @@ const cases: [string, string, string | null][] = [
 
 describe('school reaction rules', () => {
   it.each(cases)('%s + %s → %s', (first, second, equation) => {
-    expect(react([first, second]).equation).toBe(equation)
+    expect(reactByRules([first, second])?.equation ?? null).toBe(equation)
   })
 
   it.each([
     [['phenolphthalein', 'naoh'], '#e0218a', null],
-    [['phenolphthalein', 'h2o'], 'none', null],
+    [['phenolphthalein', 'h2o'], null, null],
     [['litmus', 'hcl'], '#d62828', null],
     [['methylorange', 'h2o'], '#f39c12', null],
     [['methylorange', 'naoh'], '#f1c40f', null],
     [['litmus', 'nahco3'], '#1f5fbf', null],
     [['litmus', 'nh4cl'], '#d62828', null],
-    [['phenolphthalein', 'hcl', 'naoh'], 'none', 'NaOH + HCl → NaCl + H₂O'],
+    [['phenolphthalein', 'hcl', 'naoh'], null, 'NaOH + HCl → NaCl + H₂O'],
     [['phenolphthalein', 'hcl', 'naoh', 'naoh'], '#e0218a', 'NaOH + HCl → NaCl + H₂O'],
     [['litmus', 'h2so4', 'naoh'], '#d62828', '2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O'],
     [['litmus', 'h2so4', 'naoh', 'naoh'], '#8e44ad', '2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O'],
     [['litmus', 'ch3cooh', 'naoh'], '#1f5fbf', 'NaOH + CH₃COOH → CH₃COONa + H₂O'],
     [['litmus', 'co2', 'h2o'], '#d62828', 'CO₂ + H₂O ⇌ H₂CO₃'],
   ] as const)('colors %j', (ids, solutionColor, equation) => {
-    const result = react([...ids])
+    const result = reactByRules(ids)!
     expect(result).toMatchObject({ equation, solutionColor, source: 'rules' })
-    expect(result.effects).toContainEqual({ kind: 'color', to: solutionColor })
+    expect(result.effects.filter(({ kind }) => kind === 'color')).toEqual(
+      solutionColor === null ? [] : [{ kind: 'color', to: solutionColor }],
+    )
   })
 
   it('describes the products using their catalog names and precipitate colors', () => {
-    expect(react(['cuso4', 'naoh']).description).toMatchObject({
-      ru: expect.stringContaining('голубой осадок (Гидроксид меди(II))'),
-      uz: expect.stringContaining("Mis(II) gidroksidning havorang cho'kmasi tushadi"),
+    expect(reactByRules(['cuso4', 'naoh'])?.description).toMatchObject({
+      ru: expect.stringContaining('голубой осадок (гидроксид меди(II))'),
+      uz: expect.stringContaining("mis(II) gidroksidning havorang cho'kmasi"),
     })
-    expect(react(['Fe', 'O']).description).toEqual({
-      ru: 'Образуется Железная окалина (Fe3O4).',
-      uz: "Temir kuyindisi (Fe3O4) hosil bo'ladi.",
+    expect(reactByRules(['Na', 'h2o'])?.description).toMatchObject({
+      ru: 'Образуется гидроксид натрия. Выделяется газ (водород).',
+      uz: "Natijada natriy gidroksid hosil bo'ladi. Gaz ajralib chiqadi (vodorod).",
     })
+    expect(reactByRules(['Fe', 'O'])?.description).toEqual({
+      ru: 'После поджигания железная вата ярко искрит. Образуется железная окалина (Fe3O4).',
+      uz: "Mayda temir tolalari yoqilganda yorqin uchqunlar sochiladi. Natijada temir kuyindisi (Fe3O4) hosil bo'ladi.",
+    })
+    expect(reactByRules(['agno3', 'kbr'])?.description.ru).toContain('кремовый осадок (бромид серебра)')
+  })
+
+  it.each([
+    [['caoh2', 'ch3cooh'], 'Ca(CH3COO)2', 'ацетат кальция', 'kalsiy asetat'],
+    [['Al', 'S'], 'Al2S3', 'сульфид алюминия', 'alyuminiy sulfid'],
+    [['Na', 'H'], 'NaH', 'гидрид натрия', 'natriy gidrid'],
+    [['Ca', 'H'], 'CaH2', 'гидрид кальция', 'kalsiy gidrid'],
+    [['Fe', 'Cl'], 'FeCl3', 'хлорид железа(III)', 'temir(III) xlorid'],
+    [['Fe', 'Br'], 'FeBr3', 'бромид железа(III)', 'temir(III) bromid'],
+  ] as const)('names the ionic product of %j', (ids, formula, ru, uz) => {
+    const result = reactByRules(ids)!
+    expect(result.products).toContain(formula)
+    expect(result.description.ru).toContain(`Образуется ${ru}.`)
+    expect(result.description.uz).toContain(`Natijada ${uz} hosil bo'ladi.`)
+  })
+
+  it.each([
+    ['Cl', 'kbr', 'Cl₂ + 2KBr → 2KCl + Br₂', '#e8a33d'],
+    ['Cl', 'ki', 'Cl₂ + 2KI → 2KCl + I₂', '#8b4513'],
+    ['Br', 'ki', 'Br₂ + 2KI → 2KBr + I₂', '#8b4513'],
+    ['Cl', 'nabr', 'Cl₂ + 2NaBr → 2NaCl + Br₂', '#e8a33d'],
+  ])('displaces the halide in %s + %s', (halogen, salt, equation, solutionColor) => {
+    const result = reactByRules([halogen, salt])
+    expect(result).toMatchObject({
+      type: 'displacement', ruleId: 'halogen-displacement', equation, solutionColor,
+      effects: [{ kind: 'color', to: solutionColor }],
+    })
+    expect(reactByRules([salt, halogen])).toEqual(result)
+  })
+
+  it.each([['Br', 'kcl'], ['I', 'kbr'], ['Cl', 'agi'], ['F', 'kbr'], ['Cl', 'naf']])(
+    'skips halogen displacement for %s + %s',
+    (halogen, salt) => expect(reactByRules([halogen, salt])).toBeNull(),
+  )
+
+  it.each(['Fe', 'Cu'])('adds smoke for %s + Cl₂', (metal) => {
+    expect(reactByRules([metal, 'Cl'])?.effects).toContainEqual({ kind: 'smoke' })
+  })
+
+  it('shows only a glow for hydrogen combustion', () => {
+    expect(reactByRules(['H', 'O'])?.effects).toEqual([{ kind: 'glow' }])
+  })
+
+  it('shows the blue flame of burning sulfur', () => {
+    const sulfur = reactByRules(['S', 'O'])
+    expect(sulfur?.description.ru).toContain('синим пламенем')
+    expect(sulfur?.effects).toContainEqual({ kind: 'flame' })
+    expect(sulfur?.effects).not.toContainEqual({ kind: 'smoke' })
+    expect(reactByRules(['Fe', 'O'])?.effects).toEqual([{ kind: 'glow' }])
+  })
+
+  it.each([
+    ['cuo', 'h2so4'], ['fe2o3', 'hcl'], ['zno', 'hcl'], ['cuoh2', 'hcl'], ['feoh3', 'hno3'],
+  ])('shows %s dissolving in %s', (solid, acid) => {
+    expect(reactByRules([solid, acid])?.effects).toContainEqual({ kind: 'dissolve' })
+  })
+
+  it.each(['hno3-conc', 'h2so4-conc'])('does not evolve hydrogen from %s', (acid) => {
+    expect(reactByRules(['Zn', acid])).toBeNull()
   })
 })

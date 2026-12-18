@@ -89,11 +89,14 @@ export interface IndicatorInfo {
 export interface CuratedReaction {
   id: string
   reactants: string[]
-  equation: string
-  products?: string[]
-  type: ReactionType
-  effects: (Effect | string)[]
-  solutionColor?: string | null
+  equation: string | null
+  products: string[]
+  coefficients: number[]
+  type: ReactionType | null
+  effects: Effect[]
+  solutionColor: string | null
   description: LocalizedText
-  verified: boolean
+  verified: true
+  exception?: true
+  implicitWater?: true
 }

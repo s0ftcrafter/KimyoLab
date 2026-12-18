@@ -55,36 +55,47 @@ function productName(formula: string): LocalizedText {
   if (!pair) return { ru: formula, uz: formula }
   const cation = ions[pair.cation].name
   const anion = ions[pair.anion].name
-  return { ru: `${formula} (${cation.ru}, ${anion.ru})`, uz: `${formula} (${cation.uz}, ${anion.uz})` }
+  return {
+    ru: `${anion.ru.replace(/-ион$/, '')} ${cation.ru.replace(/^Ион /, '')}`,
+    uz: `${cation.uz.replace(/ ioni$/, '')} ${lowercaseFirst(anion.uz.replace(/ ioni$/, ''))}`,
+  }
+}
+
+function lowercaseFirst(name: string): string {
+  return name.slice(0, 1).toLowerCase() + name.slice(1)
 }
 
 export function reaction(
   reactants: string[],
   products: string[],
   type: ReactionType,
-  { aqueous = false, reversible = false }: { aqueous?: boolean; reversible?: boolean } = {},
+  { aqueous = false, reversible = false, dissolves }: Pick<RuleResult, 'aqueous' | 'reversible' | 'dissolves'> = {},
 ): RuleResult {
   const marks: RuleResult['marks'] = {}
   const observations = products.map((formula): LocalizedText => {
-    const name = productName(formula)
+    const listed = productName(formula)
+    const name = {
+      ru: listed.ru.startsWith(formula) ? listed.ru : lowercaseFirst(listed.ru),
+      uz: listed.uz.startsWith(formula) ? listed.uz : lowercaseFirst(listed.uz),
+    }
     const pair = aqueous ? ionsForFormula(formula) : null
     if (aqueous && (formula === 'Ag2O' || (pair && solubilityEntry(pair.cation, pair.anion).solubility === 'insoluble'))) {
       marks[formula] = '↓'
       const color = colorWords[precipitateColor(formula)]
       return {
         ru: `Выпадает ${color ? `${color.ru} ` : ''}осадок (${name.ru}).`,
-        uz: `${name.uz}ning ${color ? `${color.uz} ` : ''}cho'kmasi tushadi.`,
+        uz: `Eritmada ${name.uz}ning ${color ? `${color.uz} ` : ''}cho'kmasi hosil bo'ladi.`,
       }
     }
     if (Object.hasOwn(gases, formula) && !(aqueous && formula === 'HCl')) {
       marks[formula] = '↑'
       const gas = gases[formula].name
-      return { ru: `Выделяется газ (${gas.ru}).`, uz: `${gas.uz} gazi ajralib chiqadi.` }
+      return { ru: `Выделяется газ (${lowercaseFirst(gas.ru)}).`, uz: `Gaz ajralib chiqadi (${lowercaseFirst(gas.uz)}).` }
     }
-    return { ru: `Образуется ${name.ru}.`, uz: `${name.uz} hosil bo'ladi.` }
+    return { ru: `Образуется ${name.ru}.`, uz: `Natijada ${name.uz} hosil bo'ladi.` }
   })
   return {
-    reactants, products, marks, type, aqueous, reversible,
+    reactants, products, marks, type, aqueous, reversible, dissolves,
     description: {
       ru: observations.map(({ ru }) => ru).join(' '),
       uz: observations.map(({ uz }) => uz).join(' '),

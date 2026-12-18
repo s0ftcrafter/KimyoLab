@@ -51,13 +51,17 @@ describe('react', () => {
     })
     expect(react(['Na', 'cuso4']).description.ru).toContain('Металл реагирует с водой')
     expect(react([]).source).toBe('none')
-    expect(react(['unknown']).source).toBe('none')
+  })
+
+  it.each([['unknown'], ['hcl', 'naoh', 'unknown']])('rejects unknown IDs in %j', (...ids) => {
+    expect(() => react(ids)).toThrow(new Error('Unknown substance: unknown'))
   })
 
   it('checks curated entries before rules with order-independent matching', () => {
     curated.push({
       id: 'fixture', reactants: ['hcl', 'naoh'], equation: 'HCl + NaOH → NaCl + H₂O',
-      type: 'neutralization', effects: ['heating'], solutionColor: '#ffffff', verified: true,
+      products: ['NaCl', 'H2O'], coefficients: [1, 1, 1, 1],
+      type: 'neutralization', effects: [{ kind: 'heat' }], solutionColor: '#ffffff', verified: true,
       description: { ru: 'Ручная запись.', uz: "Qo'lda yozilgan." },
     })
     expect(react(['naoh', 'hcl'])).toEqual({
@@ -68,15 +72,15 @@ describe('react', () => {
     })
     expect(react(['hcl', 'naoh', 'h2o']).source).toBe('rules')
     expect(react(['hcl', 'naoh', 'phenolphthalein'])).toMatchObject({
-      equation: 'HCl + NaOH → NaCl + H₂O', solutionColor: 'none', source: 'curated',
-      effects: [{ kind: 'heat' }, { kind: 'color', to: 'none' }],
+      equation: 'HCl + NaOH → NaCl + H₂O', solutionColor: null, source: 'curated',
+      effects: [{ kind: 'heat' }],
     })
   })
 
   it('reads curated coefficients with explicit products and structured effects', () => {
     curated.push({
       id: 'fixture', reactants: ['hcl', 'Zn'], equation: 'Zn + 2HCl → ZnCl₂ + H₂↑',
-      products: ['ZnCl2', 'H2'], type: 'displacement', verified: true,
+      products: ['ZnCl2', 'H2'], coefficients: [1, 2, 1, 1], type: 'displacement', solutionColor: null, verified: true,
       effects: [{ kind: 'gas', gas: 'H2', intensity: 'high', color: null }],
       description: { ru: 'Водород.', uz: 'Vodorod.' },
     })

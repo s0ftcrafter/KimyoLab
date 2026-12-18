@@ -17,7 +17,7 @@ export function neutralization(pair: Pair): RuleResult | null {
   if (otherClass === 'acid' && ['alkali', 'base-insoluble', 'base-amphoteric'].includes(baseClass)) {
     if (solubility(baseIons.cation, otherIons.anion) === 'decomposes') return null
     const salt = ionicFormula(baseIons.cation, otherIons.anion)
-    return reaction(reactants, [salt, 'H2O'], 'neutralization', { aqueous: true })
+    return reaction(reactants, [salt, 'H2O'], 'neutralization', { aqueous: true, dissolves: baseClass !== 'alkali' })
   }
 
   const [hydroxide, alkali] = orderedPair(pair, (substance) => classify(substance) === 'base-amphoteric')

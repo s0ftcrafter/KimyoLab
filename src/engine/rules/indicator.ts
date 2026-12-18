@@ -26,8 +26,8 @@ export function indicator(
     reactants: substances.map(({ formula }) => formula).sort(),
     products: [],
     marks: {},
-    type: null,
-    solutionColor: color,
+    type: 'indicator',
+    solutionColor: color === 'none' ? null : color,
     description: color === 'none' ? {
       ru: `${dye.name.ru} остаётся бесцветным в ${name.ru} среде.`,
       uz: `${dye.name.uz} ${name.uz} muhitda rangsiz qoladi.`,

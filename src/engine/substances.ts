@@ -12,7 +12,10 @@ const elements = new Map<string, ElementSubstance>(
 const compounds = new Map<string, CompoundSubstance>(
   (compoundData as Compound[]).map((compound) => [compound.id, { ...compound, kind: 'compound' }]),
 )
-const formulas = new Map([...elements.values(), ...compounds.values()].map((substance) => [substance.formula, substance]))
+const formulas = new Map<string, Substance>()
+for (const substance of [...elements.values(), ...compounds.values()]) {
+  if (!formulas.has(substance.formula)) formulas.set(substance.formula, substance)
+}
 
 export function resolveSubstance(id: string): Substance | null {
   return elements.get(id) ?? compounds.get(id) ?? null

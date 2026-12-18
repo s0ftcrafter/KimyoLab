@@ -18,7 +18,9 @@ export function oxideReaction(pair: Pair): RuleResult | null {
   if (cation && ions[cation]) {
     const otherIons = ionsForFormula(other.formula)
     if (otherClass === 'acid' && otherIons && solubility(cation, otherIons.anion) !== 'decomposes') {
-      return reaction(reactants, [ionicFormula(cation, otherIons.anion), 'H2O'], 'exchange', { aqueous: true })
+      return reaction(reactants, [ionicFormula(cation, otherIons.anion), 'H2O'], 'exchange', {
+        aqueous: true, dissolves: true,
+      })
     }
     const amphoteric = amphotericAnions[cation]
     if (oxideClass === 'oxide-amphoteric' && amphoteric && otherClass === 'alkali' && otherIons) {
