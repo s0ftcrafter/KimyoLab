@@ -1,8 +1,9 @@
 import type { Effect } from '../../../engine/types'
 
 export const MAX_PARTICLES = 150
-export const PHONE_MAX_PARTICLES = 60
+export const COMPACT_MAX_PARTICLES = 60
 export const SIMPLIFIED_MAX_PARTICLES = 40
+export const COMPACT_SIMPLIFIED_MAX_PARTICLES = 24
 export const EFFECT_DURATION = 5
 export const GAS_DURATION = 4
 
@@ -18,9 +19,9 @@ export function canvasResolution(width: number, height: number, devicePixelRatio
   return { width: Math.round(width * scale), height: Math.round(height * scale) }
 }
 
-function particleLimit(simplified: boolean, phone: boolean) {
-  if (simplified) return SIMPLIFIED_MAX_PARTICLES
-  return phone ? PHONE_MAX_PARTICLES : MAX_PARTICLES
+function particleLimit(simplified: boolean, compact: boolean) {
+  if (simplified) return compact ? COMPACT_SIMPLIFIED_MAX_PARTICLES : SIMPLIFIED_MAX_PARTICLES
+  return compact ? COMPACT_MAX_PARTICLES : MAX_PARTICLES
 }
 
 export type ParticleKind = 'bubble' | 'dissolveBubble' | 'vapor' | 'flake' | 'splash' | 'smoke'
@@ -41,12 +42,12 @@ export class ParticlePool {
   private readonly free: Particle[] = []
   private capacity: number
 
-  constructor(simplified: boolean, phone = false) {
-    this.capacity = particleLimit(simplified, phone)
+  constructor(simplified: boolean, compact = false) {
+    this.capacity = particleLimit(simplified, compact)
   }
 
-  setBudget(simplified: boolean, phone: boolean) {
-    this.capacity = particleLimit(simplified, phone)
+  setBudget(simplified: boolean, compact: boolean) {
+    this.capacity = particleLimit(simplified, compact)
     while (this.particles.length > this.capacity) this.free.push(this.particles.pop()!)
   }
 

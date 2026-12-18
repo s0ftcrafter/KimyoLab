@@ -26,7 +26,7 @@ export function LabHarness() {
   } = useLab()
   const [query, setQuery] = useState('')
   const dropTarget = useDropTarget(add)
-  const { isFullscreen, toggle } = useFullscreen()
+  const { supported, isFullscreen, toggle } = useFullscreen()
   const results = searchSubstances(query, language).slice(0, 20)
 
   useEffect(() => {
@@ -45,9 +45,9 @@ export function LabHarness() {
             </button>
           ))}
         </div>
-        <button type="button" className={buttonClass} aria-pressed={isFullscreen} onClick={toggle}>
+        {supported && <button type="button" className={buttonClass} aria-pressed={isFullscreen} onClick={toggle}>
           {t('settings.fullscreen')}
-        </button>
+        </button>}
         <label className="flex items-center gap-1">
           <input type="checkbox" checked={simplified} onChange={toggleSimplified} />
           {t('settings.simplifiedAnimations')}

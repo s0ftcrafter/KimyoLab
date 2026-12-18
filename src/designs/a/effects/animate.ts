@@ -12,7 +12,7 @@ import { drawCloud, smokeEmitter } from './smoke'
 import { drawSplash, shakeOffset, splashEmitter } from './vigorous'
 
 export type LiquidState = { surface: number; color: string }
-type Options = { simplified: boolean; phone: boolean }
+type Options = { simplified: boolean; compact: boolean }
 
 interface FlaskNodes {
   frame: HTMLDivElement
@@ -27,7 +27,7 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, optio
   const { frame, canvas, base, tint, mask, solid } = nodes
   const context = canvas.getContext('2d')
   const glass = new Path2D(GLASS_PATH)
-  const pool = new ParticlePool(options.simplified, options.phone)
+  const pool = new ParticlePool(options.simplified, options.compact)
   const random = randomSequence(key)
   const { effects, kinds, gasOrigin } = scene
   const precipitate = effects.find((effect) => effect.kind === 'precipitate')
@@ -158,7 +158,7 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, optio
   render(started)
   return {
     setOptions(next: Options) {
-      pool.setBudget(next.simplified, next.phone)
+      pool.setBudget(next.simplified, next.compact)
       if (simplified !== next.simplified) {
         simplified = next.simplified
         stableCanvas = false

@@ -21,14 +21,14 @@ const PeriodicCell = memo(function PeriodicCell({ element, row, col, language, d
   open: boolean
   inspect: (id: string) => void
 }) {
-  const { style, ...drag } = useDraggableSubstance(element.id)
+  const drag = useDraggableSubstance(element.id)
   const label = translate(language, 'a.elementLabel', { number: element.z, name: element.name[language], symbol: element.symbol })
 
   return (
     <button {...drag} type="button" className="a-element-cell" data-category={element.category}
       data-dimmed={dimmed} data-a-reagent={element.id} aria-label={label} title={label}
       aria-expanded={open} aria-controls={open ? 'a-element-card' : undefined} aria-describedby="a-periodic-keys"
-      style={{ ...style, touchAction: 'var(--a-cell-touch, none)', gridRow: row, gridColumn: col }}
+      style={{ gridRow: row, gridColumn: col }}
       onKeyDown={(event) => {
         if (event.key !== 'ArrowDown') return
         event.preventDefault()
@@ -36,7 +36,6 @@ const PeriodicCell = memo(function PeriodicCell({ element, row, col, language, d
       }}>
       <span className="a-atomic-number">{element.z}</span>
       <span className="a-symbol">{element.symbol}</span>
-      <span className="a-drag-grip" aria-hidden="true" />
     </button>
   )
 })
