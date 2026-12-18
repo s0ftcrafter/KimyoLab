@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react'
 import { resolveSubstance } from '../../engine'
-import { DragLayer } from '../../lab/dnd'
+import { DragLayer, useDragOver } from '../../lab/dnd'
 import { useLab } from '../../lab/useLab'
 import { useLabStore } from '../../store/useLabStore'
 import { FlaskStage } from './FlaskStage'
@@ -26,6 +26,7 @@ export default function DesignA() {
   const lab = useLab()
   const layout = useLayout()
   const phone = layout === 'phone'
+  const compact = layout !== 'desktop'
   const tabbed = phone || layout === 'tablet-portrait'
   const [selectedTab, setTab] = useState<LabTab>('flask')
   const tab = !phone && selectedTab === 'equation' ? 'flask' : selectedTab
@@ -33,7 +34,7 @@ export default function DesignA() {
   const reducedMotion = useSyncExternalStore(subscribeToMotion, systemReducedMotion, () => false)
   const [motionOverride, setMotionOverride] = useState(false)
   const simplified = lab.simplified || (reducedMotion && !motionOverride)
-  const [dragOver, setDragOver] = useState(false)
+  const dragOver = useDragOver()
   const [instructionsOpen, setInstructionsOpen] = useState(shouldShowInstructions)
   const [reactionsOpen, setReactionsOpen] = useState(false)
   const instructionsButton = useRef<HTMLButtonElement>(null)
@@ -53,46 +54,6 @@ export default function DesignA() {
     if (!tabbed && resolveSubstance(id)?.kind === 'element') inspect(id)
   }, [addReagent, inspect, tabbed])
 
-  useEffect(() => {
-    let press: { x: number; y: number; pointer: number; dragged: boolean } | null = null
-
-    function start(event: PointerEvent) {
-      const source = event.target instanceof Element && event.target.closest<HTMLElement>('.a-lab [data-a-reagent]')
-      if (!source || !event.isPrimary || event.button !== 0 || press) return
-      press = { x: event.clientX, y: event.clientY, pointer: event.pointerId, dragged: false }
-    }
-
-    function move(event: PointerEvent) {
-      if (press?.pointer !== event.pointerId) return
-      press.dragged ||= Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 6
-      if (!press.dragged) return
-      setDragOver(Boolean(document.elementFromPoint(event.clientX, event.clientY)?.closest('.a-lab :is(.a-stage, #a-view-tab-flask)')))
-    }
-
-    function cancel() {
-      press = null
-      setDragOver(false)
-    }
-
-    function release(event: PointerEvent) {
-      if (press?.pointer !== event.pointerId) return
-      cancel()
-    }
-
-    const listeners = new AbortController()
-    const options = { capture: true, signal: listeners.signal }
-    window.addEventListener('pointerdown', start, options)
-    window.addEventListener('pointermove', move, options)
-    window.addEventListener('pointerup', release, options)
-    window.addEventListener('pointercancel', cancel, options)
-    window.addEventListener('lostpointercapture', cancel, options)
-    window.addEventListener('blur', cancel, { signal: listeners.signal })
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') cancel()
-    }, options)
-    return () => listeners.abort()
-  }, [])
-
   function toggleMotion() {
     setMotionOverride(true)
     if (lab.simplified !== !simplified) lab.toggleSimplified()
@@ -104,20 +65,20 @@ export default function DesignA() {
 
   return (
     <main className="a-lab" data-layout={layout} data-drag-over={dragOver} data-simplified={simplified} lang={lab.language}>
-      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified} phone={phone} compact={layout !== 'desktop'}
+      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified} compact={compact}
         toggleMotion={toggleMotion} instructionsButton={instructionsButton} openInstructions={() => setInstructionsOpen(true)}
         reactionsButton={reactionsButton} openReactions={() => setReactionsOpen(true)} />
       {tabbed && <LabTabs t={lab.t} tab={tab} select={setTab} phone={phone} onDrop={drop} flaskTab={flaskTab} />}
       <ReagentsPanel lab={lab} inspect={inspect} add={addReagent} tabbed={tabbed} hidden={tabbed && tab !== 'reagents'} />
       <div className="a-flask-view" id="a-view-flask" role={tabbed ? 'tabpanel' : undefined}
         aria-labelledby={tabbed ? 'a-view-tab-flask' : undefined} hidden={tabbed && tab !== 'flask'}>
-        <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} phone={phone} tabbed={tabbed} />
+        <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} compact={compact} tabbed={tabbed} />
         {!phone && <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length} />}
       </div>
       {phone && <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length}
         phone hidden={tab !== 'equation'} />}
       <DragLayer />
-      {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} compact={layout !== 'desktop'} />}
+      {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} compact={compact} />}
       {reactionsOpen && <ReactionsLibrary t={lab.t} close={() => setReactionsOpen(false)} returnFocus={reactionsButton} phone={phone}
         run={(reactants) => {
           if (tabbed) setTab('flask')

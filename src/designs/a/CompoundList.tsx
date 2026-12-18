@@ -8,7 +8,7 @@ import { useDraggableSubstance } from '../../lab/dnd'
 const filters = ['all', 'acids', 'alkalis', 'bases', 'salts', 'oxides', 'indicators', 'water', 'other'] as const
 
 function CompoundCard({ compound, language, t }: { compound: CompoundSubstance; language: Lang; t: ReturnType<typeof useT> }) {
-  const { style, ...drag } = useDraggableSubstance(compound.id)
+  const drag = useDraggableSubstance(compound.id)
   const name = localized(compound.name, language)
   const formula = formatFormula(compound.formula)
   const indicator = compound.class === 'indicator'
@@ -16,14 +16,13 @@ function CompoundCard({ compound, language, t }: { compound: CompoundSubstance; 
     || ['#e8f4ff', '#e8f8ff'].includes(compound.color) && (compound.state === 'liquid' || compound.state === 'solution')
 
   return (
-    <button type="button" {...drag} style={{ ...style, touchAction: 'pan-y' }} className="a-compound" data-a-reagent={compound.id}
+    <button type="button" {...drag} className="a-compound" data-a-reagent={compound.id}
       aria-label={t('a.addSubstance', { name, formula })} title={t('catalog.substanceLabel', { name, formula })}>
       <span className="a-compound-swatch" data-colorless={colorless} style={colorless ? undefined : { backgroundColor: compound.color }} aria-hidden="true" />
       <span className="a-compound-text">
         <strong>{indicator ? name : formula}</strong>
         {!indicator && <span>{name}</span>}
       </span>
-      <span className="a-drag-grip" aria-hidden="true" />
     </button>
   )
 }

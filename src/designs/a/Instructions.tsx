@@ -53,7 +53,7 @@ export function Instructions({ t, close, returnFocus, compact }: {
             <div>
               <h3>{t(`instructions.sections.${section}.title`)}</h3>
               <p>{t(`instructions.sections.${section}.body`, { max: MAX_FLASK_SUBSTANCES })}</p>
-              {compact && section === 'add' && <p>{t('a.touchDrag')}</p>}
+              {compact && section === 'settings' && <p>{t('a.compactSettingsHint')}</p>}
             </div>
             <div className="a-instructions-illustration" aria-hidden="true">{illustrations[section]}</div>
           </li>

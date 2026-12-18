@@ -11,9 +11,9 @@ const bubble: Particle = {
 }
 
 describe('particle engine', () => {
-  test.each([[false, false, 150], [false, true, 60], [true, false, 40], [true, true, 40]] as const)(
-    'caps the pool with simplified=%s and phone=%s', (simplified, phone, limit) => {
-      const pool = new ParticlePool(simplified, phone)
+  test.each([[false, false, 150], [false, true, 60], [true, false, 40], [true, true, 24]] as const)(
+    'caps the pool with simplified=%s and compact=%s', (simplified, compact, limit) => {
+      const pool = new ParticlePool(simplified, compact)
       for (let i = 0; i < 200; i++) pool.emit({ ...bubble })
       expect(pool.particles).toHaveLength(limit)
       pool.expire(1)
@@ -29,12 +29,12 @@ describe('particle engine', () => {
     pool.setBudget(false, true)
     expect(pool.particles).toHaveLength(60)
     pool.setBudget(true, true)
-    expect(pool.particles).toHaveLength(40)
+    expect(pool.particles).toHaveLength(24)
     pool.emit(bubble)
-    expect(pool.particles).toHaveLength(40)
+    expect(pool.particles).toHaveLength(24)
     pool.setBudget(false, false)
     pool.emit(bubble)
-    expect(pool.particles).toHaveLength(41)
+    expect(pool.particles).toHaveLength(25)
   })
 
   test.each([

@@ -117,7 +117,7 @@
     "sections": {
       "add": {
         "title": "Moddani qanday qo'shish mumkin?",
-        "body": "Element yoki birikma ustiga bosing yoki uni kolbaga torting. Kolbaga ko'pi bilan {max} ta modda qo'shish mumkin."
+        "body": "Element yoki birikma ustiga bosing. Uni sichqoncha yordamida kolbaga tortish ham mumkin. Kolbaga ko'pi bilan {max} ta modda qo'shish mumkin."
       },
       "catalog": {
         "title": "Mendeleyev jadvali va birikmalar",
@@ -230,9 +230,9 @@
     "reagents": "Reaktivlar",
     "equationTab": "Tenglama",
     "tabbedFlaskHint": "«Reaktivlar» bo‘limidan modda tanlang",
-    "touchDrag": "Sensorli ekranda kartochkadagi nuqtalardan ushlab, kolbaga yoki «Kolba» bo‘limiga torting.",
+    "tapToAdd": "Kolbaga qo‘shish uchun element yoki birikma ustiga bosing",
     "moreSettings": "Boshqa sozlamalar",
-    "changeLanguage": "Tilni {language} tiliga almashtirish",
+    "compactSettingsHint": "Bu sozlamalar «⋯» menyusida joylashgan.",
     "legend": "Elementlar toifalari",
     "elementLabel": "{number}, {name} ({symbol})",
     "periodicKeys": "Enter yoki probel elementni kolbaga qo'shadi va kartasini ochadi. Pastga strelka faqat kartani ochadi.",

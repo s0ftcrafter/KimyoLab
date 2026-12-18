@@ -25,11 +25,11 @@ function Solid({ id, x, y, metal, color, floating }: Scene['solids'][number]) {
   )
 }
 
-export const Flask = memo(function Flask({ scene, reactionKey, simplified, phone }: {
+export const Flask = memo(function Flask({ scene, reactionKey, simplified, compact }: {
   scene: Scene
   reactionKey: number
   simplified: boolean
-  phone: boolean
+  compact: boolean
 }) {
   const id = useId()
   const frame = useRef<HTMLDivElement>(null)
@@ -39,13 +39,13 @@ export const Flask = memo(function Flask({ scene, reactionKey, simplified, phone
   const mask = useRef<SVGCircleElement>(null)
   const solid = useRef<SVGGElement>(null)
   const liquid = useRef({ surface: BOTTOM, color: DEFAULT_LIQUID })
-  const settings = useRef({ simplified, phone })
+  const settings = useRef({ simplified, compact })
   const animation = useRef<ReturnType<typeof animateFlask> | null>(null)
 
   useEffect(() => {
-    settings.current = { simplified, phone }
+    settings.current = { simplified, compact }
     animation.current?.setOptions(settings.current)
-  }, [simplified, phone])
+  }, [simplified, compact])
 
   useEffect(() => {
     if (!frame.current || !canvas.current || !base.current || !tint.current || !mask.current || !solid.current) return
