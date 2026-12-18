@@ -3,12 +3,15 @@ import { Flask } from './components/Flask'
 import { LanguageSwitch } from './components/LanguageSwitch'
 import { PeriodicTable } from './components/PeriodicTable'
 import { TeacherPanel } from './components/TeacherPanel'
+import { useT } from './i18n'
 
 export default function App() {
+  const t = useT()
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
       <header className="flex items-center justify-between gap-4 border-b border-slate-600 bg-slate-900 px-4 py-4 sm:px-6">
-        <h1 className="text-xl font-semibold">KimyoLab</h1>
+        <h1 className="text-xl font-semibold">{t('app.title')}</h1>
         <LanguageSwitch />
       </header>
 

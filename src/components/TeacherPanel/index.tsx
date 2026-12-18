@@ -1,3 +1,6 @@
+import { useT } from '../../i18n'
+
 export function TeacherPanel() {
-  return <div>TeacherPanel</div>
+  const t = useT()
+  return <div>{t('teacher.title')}</div>
 }

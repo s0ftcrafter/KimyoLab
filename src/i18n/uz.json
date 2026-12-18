@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "KimyoLab",
+    "subtitle": "Virtual kimyo laboratoriyasi"
+  },
+  "catalog": {
+    "tabs": {
+      "elements": "Davriy jadval",
+      "compounds": "Birikmalar"
+    },
+    "searchPlaceholder": "Nom yoki formula bo'yicha qidirish",
+    "searchNoResults": "'{query}' bo'yicha hech narsa topilmadi",
+    "filters": {
+      "metals": "Metallar",
+      "acids": "Kislotalar",
+      "bases": "Asoslar",
+      "alkalis": "Ishqorlar",
+      "salts": "Tuzlar",
+      "oxides": "Oksidlar",
+      "indicators": "Indikatorlar",
+      "water": "Suv",
+      "all": "Hammasi"
+    }
+  },
+  "element": {
+    "atomicNumber": "tartib raqami",
+    "atomicMass": "atom massasi",
+    "group": "guruh",
+    "period": "davr",
+    "oxidationStates": "oksidlanish darajalari",
+    "electronegativity": "elektrmanfiylik",
+    "state": "agregat holati",
+    "categories": {
+      "alkali-metal": "ishqoriy metallar",
+      "alkaline-earth-metal": "ishqoriy-yer metallari",
+      "transition-metal": "o'tish metallari",
+      "post-transition-metal": "o'tishdan keyingi metallar",
+      "metalloid": "yarim metallar",
+      "nonmetal": "nometallar",
+      "halogen": "galogenlar",
+      "noble-gas": "inert gazlar",
+      "lanthanide": "lantanoidlar",
+      "actinide": "aktinoidlar",
+      "unknown": "noma'lum"
+    }
+  },
+  "states": {
+    "solid": "qattiq",
+    "liquid": "suyuq",
+    "gas": "gaz",
+    "solution": "eritma",
+    "unknown": "noma'lum"
+  },
+  "flask": {
+    "title": "Kolba",
+    "clear": "Tozalash",
+    "hint": "Moddani shu yerga torting yoki ustiga bosing",
+    "empty": "Kolba bo'sh"
+  },
+  "teacher": {
+    "title": "O'qituvchi paneli",
+    "equation": "Reaksiya tenglamasi",
+    "reactionType": "Reaksiya turi",
+    "observation": "Kuzatish",
+    "verified": "Tekshirilgan",
+    "predicted": "Qoidalar bo'yicha bashorat qilingan",
+    "noReaction": "Standart sharoitda reaksiya bormaydi"
+  },
+  "reaction": {
+    "types": {
+      "combination": "birikish",
+      "decomposition": "parchalanish",
+      "displacement": "o'rin olish",
+      "exchange": "almashinish",
+      "neutralization": "neytrallanish",
+      "combustion": "yonish",
+      "redox": "oksidlanish-qaytarilish"
+    },
+    "effects": {
+      "gasBubbles": "gaz pufakchalari",
+      "precipitate": "cho'kma",
+      "colorChange": "rang o'zgarishi",
+      "smoke": "tutun",
+      "glow": "yorug'lik chiqishi",
+      "heating": "qizish"
+    }
+  },
+  "settings": {
+    "simplifiedAnimations": "Soddalashtirilgan animatsiyalar",
+    "fullscreen": "To'liq ekran",
+    "language": "Til"
+  }
+}

@@ -1,3 +1,6 @@
+import { useT } from '../../i18n'
+
 export function PeriodicTable() {
-  return <div>PeriodicTable</div>
+  const t = useT()
+  return <div>{t('catalog.tabs.elements')}</div>
 }

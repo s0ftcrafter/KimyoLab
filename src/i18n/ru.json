@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "KimyoLab",
+    "subtitle": "Виртуальная лаборатория по химии"
+  },
+  "catalog": {
+    "tabs": {
+      "elements": "Таблица Менделеева",
+      "compounds": "Соединения"
+    },
+    "searchPlaceholder": "Поиск по названию или формуле",
+    "searchNoResults": "По запросу «{query}» ничего не найдено",
+    "filters": {
+      "metals": "Металлы",
+      "acids": "Кислоты",
+      "bases": "Основания",
+      "alkalis": "Щёлочи",
+      "salts": "Соли",
+      "oxides": "Оксиды",
+      "indicators": "Индикаторы",
+      "water": "Вода",
+      "all": "Все"
+    }
+  },
+  "element": {
+    "atomicNumber": "атомный номер",
+    "atomicMass": "атомная масса",
+    "group": "группа",
+    "period": "период",
+    "oxidationStates": "степени окисления",
+    "electronegativity": "электроотрицательность",
+    "state": "агрегатное состояние",
+    "categories": {
+      "alkali-metal": "щелочные металлы",
+      "alkaline-earth-metal": "щёлочноземельные металлы",
+      "transition-metal": "переходные металлы",
+      "post-transition-metal": "постпереходные металлы",
+      "metalloid": "полуметаллы",
+      "nonmetal": "неметаллы",
+      "halogen": "галогены",
+      "noble-gas": "благородные газы",
+      "lanthanide": "лантаноиды",
+      "actinide": "актиноиды",
+      "unknown": "неизвестно"
+    }
+  },
+  "states": {
+    "solid": "твёрдое",
+    "liquid": "жидкое",
+    "gas": "газ",
+    "solution": "раствор",
+    "unknown": "неизвестно"
+  },
+  "flask": {
+    "title": "Колба",
+    "clear": "Очистить",
+    "hint": "Перетащите вещество сюда или нажмите на него",
+    "empty": "Колба пуста"
+  },
+  "teacher": {
+    "title": "Панель учителя",
+    "equation": "Уравнение реакции",
+    "reactionType": "Тип реакции",
+    "observation": "Наблюдение",
+    "verified": "Проверено",
+    "predicted": "Предсказано по правилам",
+    "noReaction": "Реакция не идёт в стандартных условиях"
+  },
+  "reaction": {
+    "types": {
+      "combination": "соединение",
+      "decomposition": "разложение",
+      "displacement": "замещение",
+      "exchange": "обмен",
+      "neutralization": "нейтрализация",
+      "combustion": "горение",
+      "redox": "окислительно-восстановительная"
+    },
+    "effects": {
+      "gasBubbles": "пузырьки газа",
+      "precipitate": "осадок",
+      "colorChange": "смена цвета",
+      "smoke": "дым",
+      "glow": "свечение",
+      "heating": "нагрев"
+    }
+  },
+  "settings": {
+    "simplifiedAnimations": "Упрощённые анимации",
+    "fullscreen": "Полный экран",
+    "language": "Язык"
+  }
+}

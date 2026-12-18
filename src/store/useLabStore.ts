@@ -1,10 +1,9 @@
 import { create } from 'zustand'
-
-type Language = 'ru' | 'uz'
+import type { Lang } from '../i18n'
 
 interface LabState {
-  language: Language
-  setLanguage: (language: Language) => void
+  language: Lang
+  setLanguage: (language: Lang) => void
   flaskContents: string[]
   addToFlask: (id: string) => void
   clearFlask: () => void
