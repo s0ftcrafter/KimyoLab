@@ -2,9 +2,12 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { resolveSubstance } from '../../engine'
 import { DragLayer } from '../../lab/dnd'
 import { useLab } from '../../lab/useLab'
+import { useLabStore } from '../../store/useLabStore'
 import { FlaskStage } from './FlaskStage'
 import { Instructions } from './Instructions'
 import { shouldShowInstructions } from './instructions-visit'
+import { LabTabs, type LabTab } from './LabTabs'
+import { useLayout } from './layout'
 import { ReactionsLibrary } from './ReactionsLibrary'
 import { ReagentsPanel } from './ReagentsPanel'
 import { TeacherPanel } from './TeacherPanel'
@@ -21,6 +24,12 @@ const subscribeToMotion = (onChange: () => void) => {
 
 export default function DesignA() {
   const lab = useLab()
+  const layout = useLayout()
+  const phone = layout === 'phone'
+  const tabbed = phone || layout === 'tablet-portrait'
+  const [selectedTab, setTab] = useState<LabTab>('flask')
+  const tab = !phone && selectedTab === 'equation' ? 'flask' : selectedTab
+  const flaskTab = useRef<HTMLButtonElement>(null)
   const reducedMotion = useSyncExternalStore(subscribeToMotion, systemReducedMotion, () => false)
   const [motionOverride, setMotionOverride] = useState(false)
   const simplified = lab.simplified || (reducedMotion && !motionOverride)
@@ -31,10 +40,18 @@ export default function DesignA() {
   const reactionsButton = useRef<HTMLButtonElement>(null)
   const { add, select: inspect } = lab
 
-  const drop = useCallback((id: string) => {
+  const addReagent = useCallback((id: string) => {
+    const previous = useLabStore.getState().reactionKey
     add(id)
-    if (resolveSubstance(id)?.kind === 'element') inspect(id)
-  }, [add, inspect])
+    if (!tabbed || previous === useLabStore.getState().reactionKey) return
+    if (document.activeElement?.matches('.a-reagents button:focus-visible')) flaskTab.current?.focus({ preventScroll: true })
+    setTab('flask')
+  }, [add, tabbed])
+
+  const drop = useCallback((id: string) => {
+    addReagent(id)
+    if (!tabbed && resolveSubstance(id)?.kind === 'element') inspect(id)
+  }, [addReagent, inspect, tabbed])
 
   useEffect(() => {
     let press: { x: number; y: number; pointer: number; dragged: boolean } | null = null
@@ -49,7 +66,7 @@ export default function DesignA() {
       if (press?.pointer !== event.pointerId) return
       press.dragged ||= Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 6
       if (!press.dragged) return
-      setDragOver(Boolean(document.elementFromPoint(event.clientX, event.clientY)?.closest('.a-lab .a-stage')))
+      setDragOver(Boolean(document.elementFromPoint(event.clientX, event.clientY)?.closest('.a-lab :is(.a-stage, #a-view-tab-flask)')))
     }
 
     function cancel() {
@@ -86,16 +103,26 @@ export default function DesignA() {
   }
 
   return (
-    <main className="a-lab" data-simplified={simplified} lang={lab.language}>
-      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified}
+    <main className="a-lab" data-layout={layout} data-drag-over={dragOver} data-simplified={simplified} lang={lab.language}>
+      <TopBar t={lab.t} language={lab.language} setLanguage={lab.setLanguage} simplified={simplified} phone={phone} compact={layout !== 'desktop'}
         toggleMotion={toggleMotion} instructionsButton={instructionsButton} openInstructions={() => setInstructionsOpen(true)}
         reactionsButton={reactionsButton} openReactions={() => setReactionsOpen(true)} />
-      <ReagentsPanel lab={lab} inspect={inspect} />
-      <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} />
-      <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length} />
+      {tabbed && <LabTabs t={lab.t} tab={tab} select={setTab} phone={phone} onDrop={drop} flaskTab={flaskTab} />}
+      <ReagentsPanel lab={lab} inspect={inspect} add={addReagent} tabbed={tabbed} hidden={tabbed && tab !== 'reagents'} />
+      <div className="a-flask-view" id="a-view-flask" role={tabbed ? 'tabpanel' : undefined}
+        aria-labelledby={tabbed ? 'a-view-tab-flask' : undefined} hidden={tabbed && tab !== 'flask'}>
+        <FlaskStage lab={lab} onDrop={drop} dragOver={dragOver} simplified={simplified} phone={phone} tabbed={tabbed} />
+        {!phone && <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length} />}
+      </div>
+      {phone && <TeacherPanel t={lab.t} language={lab.language} result={lab.result} reactionKey={lab.reactionKey} count={lab.flask.length}
+        phone hidden={tab !== 'equation'} />}
       <DragLayer />
-      {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} />}
-      {reactionsOpen && <ReactionsLibrary t={lab.t} close={() => setReactionsOpen(false)} returnFocus={reactionsButton} run={lab.runReaction} />}
+      {instructionsOpen && <Instructions t={lab.t} close={closeInstructions} returnFocus={instructionsButton} compact={layout !== 'desktop'} />}
+      {reactionsOpen && <ReactionsLibrary t={lab.t} close={() => setReactionsOpen(false)} returnFocus={reactionsButton} phone={phone}
+        run={(reactants) => {
+          if (tabbed) setTab('flask')
+          return lab.runReaction(reactants)
+        }} />}
     </main>
   )
 }

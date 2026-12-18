@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { react } from '../../../engine'
 import { resolveSubstance } from '../../../engine/substances'
 import { gasEmitter } from './gas'
-import { ParticlePool, gasInterval, randomSequence, scheduledSpawns, type Particle } from './engine'
+import { ParticlePool, canvasResolution, gasInterval, randomSequence, scheduledSpawns, type Particle } from './engine'
 import { sedimentTop, settlingY } from './precipitate'
 import { DEFAULT_LIQUID, liquidLevel, liquidSurface, prepareScene } from './scene'
 
@@ -11,24 +11,28 @@ const bubble: Particle = {
 }
 
 describe('particle engine', () => {
-  test.each([[false, 150], [true, 40]] as const)('caps the active pool with simplified=%s', (simplified, limit) => {
-    const pool = new ParticlePool(simplified)
-    for (let i = 0; i < 200; i++) pool.emit({ ...bubble })
-    expect(pool.particles).toHaveLength(limit)
-    pool.expire(1)
-    expect(pool.particles).toHaveLength(0)
-    pool.emit({ ...bubble, start: 1 })
-    expect(pool.particles).toHaveLength(1)
-  })
+  test.each([[false, false, 150], [false, true, 60], [true, false, 40], [true, true, 40]] as const)(
+    'caps the pool with simplified=%s and phone=%s', (simplified, phone, limit) => {
+      const pool = new ParticlePool(simplified, phone)
+      for (let i = 0; i < 200; i++) pool.emit({ ...bubble })
+      expect(pool.particles).toHaveLength(limit)
+      pool.expire(1)
+      expect(pool.particles).toHaveLength(0)
+      pool.emit({ ...bubble, start: 1 })
+      expect(pool.particles).toHaveLength(1)
+    },
+  )
 
   test('applies the simplified cap to particles already alive', () => {
     const pool = new ParticlePool(false)
     for (let i = 0; i < 100; i++) pool.emit({ ...bubble })
-    pool.setSimplified(true)
+    pool.setBudget(false, true)
+    expect(pool.particles).toHaveLength(60)
+    pool.setBudget(true, true)
     expect(pool.particles).toHaveLength(40)
     pool.emit(bubble)
     expect(pool.particles).toHaveLength(40)
-    pool.setSimplified(false)
+    pool.setBudget(false, false)
     pool.emit(bubble)
     expect(pool.particles).toHaveLength(41)
   })
@@ -75,6 +79,10 @@ describe('particle engine', () => {
     }
     expect(sedimentTop(74, surface)).not.toBe(sedimentTop(194, surface))
   })
+})
+
+test.each([[1, 320, 384], [1.5, 480, 576], [3, 640, 768]])('sizes the canvas at pixel ratio %d', (ratio, width, height) => {
+  expect(canvasResolution(319.9, 383.88, ratio)).toEqual({ width, height })
 })
 
 describe('flask liquid', () => {

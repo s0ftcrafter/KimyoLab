@@ -1,7 +1,7 @@
 import { COLOR_DURATION, drawLiquid, easeOut, LEVEL_DURATION, liquidSurfaceY } from './color'
 import { drawDeposit } from './deposit'
 import { dissolveEmitter, solidScale } from './dissolve'
-import { clampProgress, EFFECT_DURATION, ParticlePool, randomSequence } from './engine'
+import { canvasResolution, clampProgress, EFFECT_DURATION, ParticlePool, randomSequence } from './engine'
 import { drawFlame } from './flame'
 import { drawBubble, gasEmitter } from './gas'
 import { drawGlow } from './glow'
@@ -12,6 +12,7 @@ import { drawCloud, smokeEmitter } from './smoke'
 import { drawSplash, shakeOffset, splashEmitter } from './vigorous'
 
 export type LiquidState = { surface: number; color: string }
+type Options = { simplified: boolean; phone: boolean }
 
 interface FlaskNodes {
   frame: HTMLDivElement
@@ -22,11 +23,11 @@ interface FlaskNodes {
   solid: SVGGElement
 }
 
-export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, initiallySimplified: boolean, current: LiquidState) {
+export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, options: Options, current: LiquidState) {
   const { frame, canvas, base, tint, mask, solid } = nodes
   const context = canvas.getContext('2d')
   const glass = new Path2D(GLASS_PATH)
-  const pool = new ParticlePool(initiallySimplified)
+  const pool = new ParticlePool(options.simplified, options.phone)
   const random = randomSequence(key)
   const { effects, kinds, gasOrigin } = scene
   const precipitate = effects.find((effect) => effect.kind === 'precipitate')
@@ -36,7 +37,7 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, initi
     ? [{ piece, node: solid.children[index].firstElementChild! }] : [])
   const fromSurface = current.surface
   const fromColor = current.color
-  let simplified = initiallySimplified
+  let { simplified } = options
 
   function surfaceAt(seconds: number) {
     return fromSurface + (scene.surface - fromSurface) * easeOut(seconds / LEVEL_DURATION)
@@ -83,7 +84,7 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, initi
       node.setAttribute('transform', `translate(${x - piece.x} ${y - piece.y}) scale(${piece === dissolved ? scale : 1})`)
     }
 
-    if (context && !stableCanvas) {
+    if (context && canvas.width && canvas.height && !stableCanvas) {
       context.setTransform(canvas.width / FLASK_WIDTH, 0, 0, canvas.height / FLASK_HEIGHT, 0, 0)
       context.clearRect(0, 0, FLASK_WIDTH, FLASK_HEIGHT)
       context.save()
@@ -138,15 +139,34 @@ export function animateFlask(nodes: FlaskNodes, scene: Scene, key: number, initi
     }
   }
 
+  function resizeCanvas(width: number, height: number) {
+    const size = canvasResolution(width, height, window.devicePixelRatio)
+    if (!size.width || !size.height || (canvas.width === size.width && canvas.height === size.height)) return
+    canvas.width = size.width
+    canvas.height = size.height
+    stableCanvas = false
+  }
+
+  const initialSize = frame.getBoundingClientRect()
+  resizeCanvas(initialSize.width, initialSize.height)
+  const observer = new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect
+    resizeCanvas(width, height)
+    if (!stableCanvas && handle === null && width && height) handle = requestAnimationFrame(render)
+  })
+  observer.observe(frame)
   render(started)
   return {
-    setSimplified(value: boolean) {
-      if (simplified === value) return
-      simplified = value
-      pool.setSimplified(value)
-      if (handle === null) handle = requestAnimationFrame(render)
+    setOptions(next: Options) {
+      pool.setBudget(next.simplified, next.phone)
+      if (simplified !== next.simplified) {
+        simplified = next.simplified
+        stableCanvas = false
+        if (handle === null) handle = requestAnimationFrame(render)
+      }
     },
     stop() {
+      observer.disconnect()
       if (handle !== null) cancelAnimationFrame(handle)
       frame.style.removeProperty('--a-shake')
       for (const { node } of animatedSolids) node.removeAttribute('transform')

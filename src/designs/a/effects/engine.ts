@@ -1,6 +1,7 @@
 import type { Effect } from '../../../engine/types'
 
 export const MAX_PARTICLES = 150
+export const PHONE_MAX_PARTICLES = 60
 export const SIMPLIFIED_MAX_PARTICLES = 40
 export const EFFECT_DURATION = 5
 export const GAS_DURATION = 4
@@ -11,6 +12,16 @@ export const clampProgress = (value: number) => Math.max(0, Math.min(1, value))
 export const gasInterval = (intensity: keyof typeof gasIntervals) => gasIntervals[intensity]
 export const scheduledSpawns = (seconds: number, interval: number, duration: number) =>
   Math.floor((Math.min(Math.max(seconds, 0), duration) + 1e-9) / interval)
+
+export function canvasResolution(width: number, height: number, devicePixelRatio: number) {
+  const scale = Math.min(devicePixelRatio, 2)
+  return { width: Math.round(width * scale), height: Math.round(height * scale) }
+}
+
+function particleLimit(simplified: boolean, phone: boolean) {
+  if (simplified) return SIMPLIFIED_MAX_PARTICLES
+  return phone ? PHONE_MAX_PARTICLES : MAX_PARTICLES
+}
 
 export type ParticleKind = 'bubble' | 'dissolveBubble' | 'vapor' | 'flake' | 'splash' | 'smoke'
 export interface Particle {
@@ -30,12 +41,12 @@ export class ParticlePool {
   private readonly free: Particle[] = []
   private capacity: number
 
-  constructor(simplified: boolean) {
-    this.capacity = simplified ? SIMPLIFIED_MAX_PARTICLES : MAX_PARTICLES
+  constructor(simplified: boolean, phone = false) {
+    this.capacity = particleLimit(simplified, phone)
   }
 
-  setSimplified(simplified: boolean) {
-    this.capacity = simplified ? SIMPLIFIED_MAX_PARTICLES : MAX_PARTICLES
+  setBudget(simplified: boolean, phone: boolean) {
+    this.capacity = particleLimit(simplified, phone)
     while (this.particles.length > this.capacity) this.free.push(this.particles.pop()!)
   }
 

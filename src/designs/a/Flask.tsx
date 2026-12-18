@@ -25,10 +25,11 @@ function Solid({ id, x, y, metal, color, floating }: Scene['solids'][number]) {
   )
 }
 
-export const Flask = memo(function Flask({ scene, reactionKey, simplified }: {
+export const Flask = memo(function Flask({ scene, reactionKey, simplified, phone }: {
   scene: Scene
   reactionKey: number
   simplified: boolean
+  phone: boolean
 }) {
   const id = useId()
   const frame = useRef<HTMLDivElement>(null)
@@ -38,19 +39,19 @@ export const Flask = memo(function Flask({ scene, reactionKey, simplified }: {
   const mask = useRef<SVGCircleElement>(null)
   const solid = useRef<SVGGElement>(null)
   const liquid = useRef({ surface: BOTTOM, color: DEFAULT_LIQUID })
-  const motion = useRef(simplified)
+  const settings = useRef({ simplified, phone })
   const animation = useRef<ReturnType<typeof animateFlask> | null>(null)
 
   useEffect(() => {
-    motion.current = simplified
-    animation.current?.setSimplified(simplified)
-  }, [simplified])
+    settings.current = { simplified, phone }
+    animation.current?.setOptions(settings.current)
+  }, [simplified, phone])
 
   useEffect(() => {
     if (!frame.current || !canvas.current || !base.current || !tint.current || !mask.current || !solid.current) return
     const running = animateFlask({
       frame: frame.current, canvas: canvas.current, base: base.current, tint: tint.current, mask: mask.current, solid: solid.current,
-    }, scene, reactionKey, motion.current, liquid.current)
+    }, scene, reactionKey, settings.current, liquid.current)
     animation.current = running
     return () => {
       running.stop()
@@ -79,7 +80,7 @@ export const Flask = memo(function Flask({ scene, reactionKey, simplified }: {
         <path d={GLASS_PATH} fill="none" stroke="var(--glass-edge)" strokeWidth="4" strokeLinejoin="round" />
         <rect x="147" y="45" width="106" height="14" rx="6" fill="var(--surface)" stroke="var(--glass-edge)" strokeWidth="4" />
       </svg>
-      <canvas ref={canvas} width={FLASK_WIDTH * 2} height={FLASK_HEIGHT * 2} />
+      <canvas ref={canvas} width={0} height={0} />
     </div>
   )
 })

@@ -7,10 +7,11 @@ import { ReactionsIcon } from './ReactionsIcon'
 
 const sections = ['add', 'catalog', 'flask', 'teacher', 'badges', 'settings', 'noReaction', 'reactions'] as const
 
-export function Instructions({ t, close, returnFocus }: {
+export function Instructions({ t, close, returnFocus, compact }: {
   t: ReturnType<typeof useT>
   close: () => void
   returnFocus: RefObject<HTMLButtonElement | null>
+  compact: boolean
 }) {
   useEffect(() => markInstructionsSeen(), [])
 
@@ -52,6 +53,7 @@ export function Instructions({ t, close, returnFocus }: {
             <div>
               <h3>{t(`instructions.sections.${section}.title`)}</h3>
               <p>{t(`instructions.sections.${section}.body`, { max: MAX_FLASK_SUBSTANCES })}</p>
+              {compact && section === 'add' && <p>{t('a.touchDrag')}</p>}
             </div>
             <div className="a-instructions-illustration" aria-hidden="true">{illustrations[section]}</div>
           </li>

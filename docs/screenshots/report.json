@@ -49,7 +49,7 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 7.62
+        "averageFrameTimeMs": 7.45
       },
       "phenolphthalein-naoh": {
         "consoleErrors": [],
@@ -111,6 +111,98 @@
         }
       },
       "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "390x844": {
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "844x390": {
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "768x1024": {
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "1024x768": {
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
         "consoleErrors": [],
         "scrollbars": {
           "vertical": false,

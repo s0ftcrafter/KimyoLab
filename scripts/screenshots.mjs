@@ -11,7 +11,12 @@ const serverURL = new URL(process.argv[2] ?? 'http://localhost:4173')
 serverURL.searchParams.set('e2e', '1')
 const output = fileURLToPath(new URL('../docs/screenshots/', import.meta.url))
 const directory = join(output, 'a')
-const viewports = [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }]
+const viewports = [
+  { width: 1280, height: 720 }, { width: 1920, height: 1080 },
+  { width: 390, height: 844 }, { width: 844, height: 390 },
+  { width: 768, height: 1024 }, { width: 1024, height: 768 },
+]
+const responsiveScenarios = new Set(['empty', 'cuso4-naoh', 'reactions-library'])
 const scenarios = [
   { name: 'instructions', reagents: [], waitMs: 0, width: 1280 },
   { name: 'reactions-library', reagents: [], waitMs: 0, width: 1280 },
@@ -45,6 +50,8 @@ async function launchChromium() {
 }
 
 async function addThroughCatalog(page, id, messages) {
+  const reagentsTab = page.locator('#a-view-tab-reagents')
+  if (await reagentsTab.isVisible()) await reagentsTab.click()
   const search = page.getByRole('searchbox')
   const compound = formulas[id]
   if (compound) {
@@ -78,7 +85,7 @@ async function prepareScenario(page, scenario, fallbacks) {
   }
 }
 
-async function prepareReactionLibrary(page) {
+async function prepareReactionLibrary(page, phone) {
   const { title, search, groups, entries } = ru.reactionsLibrary
   const trigger = page.getByRole('button', { name: title, exact: true })
   const library = page.getByRole('dialog', { name: title, exact: true })
@@ -86,10 +93,11 @@ async function prepareReactionLibrary(page) {
 
   await trigger.click()
   await library.waitFor()
-  assert.equal(await searchBox.evaluate((element) => document.activeElement === element), true)
+  const initialFocus = phone ? library.getByRole('button', { name: ru.info.close }) : searchBox
+  assert.equal(await initialFocus.evaluate((element) => document.activeElement === element), true)
   assert.deepEqual(await library.getByRole('heading', { level: 3 }).allTextContents(), Object.values(groups))
   assert.equal(await library.locator('.a-library-row').count(), Object.keys(entries).length)
-  await searchBox.press('Escape')
+  await initialFocus.press('Escape')
   await library.waitFor({ state: 'hidden' })
   assert.equal(await trigger.evaluate((element) => document.activeElement === element), true)
 
@@ -155,7 +163,9 @@ async function measureFrameTime(page) {
 
 async function captureViewport(browser, viewport) {
   const size = `${viewport.width}x${viewport.height}`
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 })
+  const responsive = viewport.width < 1280
+  const phone = responsive && (viewport.width < 768 || viewport.height < 480)
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: responsive, isMobile: phone })
   try {
     const page = await context.newPage()
     page.setDefaultTimeout(5000)
@@ -170,7 +180,8 @@ async function captureViewport(browser, viewport) {
       consoleErrors.push({ source: 'page', message: error.message })
     })
 
-    const viewportScenarios = scenarios.filter(({ width }) => !width || viewport.width === width)
+    const viewportScenarios = scenarios.filter(({ name, width }) => responsive
+      ? responsiveScenarios.has(name) : !width || viewport.width === width)
     for (const [index, scenario] of viewportScenarios.entries()) {
       consoleErrors = []
       const response = index === 0 ? await page.goto(serverURL.href) : await page.reload()
@@ -186,7 +197,7 @@ async function captureViewport(browser, viewport) {
         else if (index === 0) await instructions.getByRole('button', { name: ru.info.close }).click()
         else await instructions.waitFor({ state: 'hidden' })
         await prepareScenario(page, scenario, fallbacks)
-        if (scenario.name === 'reactions-library') await prepareReactionLibrary(page)
+        if (scenario.name === 'reactions-library') await prepareReactionLibrary(page, phone)
         if (scenario.name === 'library-run') await prepareLibraryRun(page)
         if (scenario.name === 'fe-s') {
           await page.getByText(ru.instructions.equation, { exact: true }).waitFor()
@@ -204,6 +215,9 @@ async function captureViewport(browser, viewport) {
         vertical: document.documentElement.scrollHeight > innerHeight,
         horizontal: document.documentElement.scrollWidth > innerWidth,
       }))
+      if (result.scrollbars.horizontal || (!responsive && result.scrollbars.vertical) || consoleErrors.length || fallbacks.length) {
+        process.exitCode = 1
+      }
       if (frameTime) result.averageFrameTimeMs = await frameTime
       scenariosReport[scenario.name] = result
       console.log(`Captured a/${size}-${scenario.name}.png${result.scenarioError ? ' (scenario error)' : ''}`)
