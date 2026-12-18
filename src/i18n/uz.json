@@ -1,7 +1,6 @@
 {
   "app": {
     "title": "KimyoLab",
-    "loading": "Yuklanmoqda…",
     "subtitle": "Virtual kimyo laboratoriyasi"
   },
   "catalog": {
@@ -58,7 +57,7 @@
   "flask": {
     "title": "Kolba",
     "clear": "Tozalash",
-    "hint": "Moddani shu yerga torting yoki ustiga bosing",
+    "hint": "Element yoki birikma ustiga bosing yoki uni kolbaga torting",
     "empty": "Kolba bo'sh",
     "maxSubstances": "Kolbaga ko‘pi bilan {max} ta modda qo‘shish mumkin.",
     "remove": "Kolbadan olib tashlash: {name}"
@@ -70,12 +69,6 @@
     "state": "Agregat holati",
     "color": "Rangi",
     "close": "Yopish"
-  },
-  "design": {
-    "switch": "Interfeys varianti",
-    "a": "A",
-    "b": "B",
-    "separator": " | "
   },
   "teacher": {
     "title": "O'qituvchi paneli",
@@ -115,6 +108,121 @@
       "uz": "UZ"
     }
   },
+  "instructions": {
+    "title": "Yo'riqnoma",
+    "mark": "?",
+    "closeMark": "×",
+    "element": "Fe",
+    "equation": "Fe + S —t°→ FeS",
+    "sections": {
+      "add": {
+        "title": "Moddani qanday qo'shish mumkin?",
+        "body": "Element yoki birikma ustiga bosing yoki uni kolbaga torting. Kolbaga ko'pi bilan {max} ta modda qo'shish mumkin."
+      },
+      "catalog": {
+        "title": "Mendeleyev jadvali va birikmalar",
+        "body": "Nomi, belgisi yoki formulasi bo'yicha qidiring. «Birikmalar» bo'limida moddalarni toifasi bo'yicha saralash mumkin."
+      },
+      "flask": {
+        "title": "Kolba va «Tozalash» tugmasi",
+        "body": "Moddani olib tashlash uchun formula yonidagi xochni bosing. «Tozalash» tugmasi kolbani butunlay bo'shatadi."
+      },
+      "teacher": {
+        "title": "O'qituvchi paneli",
+        "body": "Panelda tenglama, reaksiya turi va kuzatuv ko'rsatiladi. Strelka yonidagi belgilar sharoitni bildiradi: t° — qizdirish yoki yondirish, kat. — katalizator, hν — yorug'lik, p — bosim."
+      },
+      "badges": {
+        "title": "«Tekshirilgan» va «Qoidalar bo'yicha bashorat qilingan»",
+        "body": "✓ belgisi tekshirilgan yozuvni, ≈ belgisi kimyoviy qoidalar asosida bashorat qilingan natijani bildiradi."
+      },
+      "settings": {
+        "title": "Til, to'liq ekran va animatsiyalar",
+        "body": "Tilni RU va UZ tugmalari bilan almashtiring. Sinfga ko'rsatish uchun to'liq ekranga o'ting. Soddalashtirilgan animatsiyalar harakatni kamaytiradi."
+      },
+      "noReaction": {
+        "title": "Reaksiya bormasa",
+        "body": "Sababini aniqlash mumkin bo'lsa, u o'qituvchi panelida ko'rsatiladi."
+      },
+      "reactions": {
+        "title": "«Mashhur reaksiyalar» tugmasi",
+        "body": "Reaksiyani formulasi yoki nomi bo'yicha topib, tanlang. Kolba bo'shatiladi, moddalar avtomatik qo'shiladi va tajriba boshlanadi."
+      }
+    }
+  },
+  "reactionsLibrary": {
+    "title": "Mashhur reaksiyalar",
+    "search": "Formula yoki nom bo'yicha qidirish",
+    "noReaction": "reaksiya bormaydi",
+    "litmus": "lakmus",
+    "groups": {
+      "neutralization": "Neytrallanish",
+      "metalAcid": "Metall + kislota",
+      "metalDisplacement": "Metallni siqib chiqarish",
+      "precipitates": "Cho'kmalar (sifat reaksiyalari)",
+      "gases": "Gazlar",
+      "indicators": "Indikatorlar",
+      "combustionCombination": "Yonish va birikish",
+      "vigorous": "Shiddatli reaksiyalar"
+    },
+    "entries": {
+      "na-h2o": "Natriyning suv bilan reaksiyasi",
+      "k-h2o": "Kaliyning suv bilan reaksiyasi",
+      "li-h2o": "Litiyning suv bilan reaksiyasi",
+      "ca-h2o": "Kalsiyning suv bilan reaksiyasi",
+      "cu-hno3": "Mis va suyultirilgan nitrat kislota",
+      "cu-hno3-conc": "Mis va konsentrlangan nitrat kislota",
+      "cu-h2so4-conc": "Mis va konsentrlangan sulfat kislota",
+      "zn-hno3": "Rux va juda suyultirilgan nitrat kislota",
+      "mg-hno3": "Magniy va suyultirilgan nitrat kislota",
+      "fe-hno3-conc": "Temirning nitrat kislotada passivlanishi",
+      "al-hno3-conc": "Alyuminiyning nitrat kislotada passivlanishi",
+      "fe-h2so4-conc": "Temirning sulfat kislotada passivlanishi",
+      "al-h2so4-conc": "Alyuminiyning sulfat kislotada passivlanishi",
+      "zn-h2so4-conc": "Rux va konsentrlangan sulfat kislota",
+      "kmno4-hcl": "Kaliy permanganatning qaytarilishi",
+      "al-naoh-h2o": "Alyuminiyning ishqor eritmasida erishi",
+      "zn-naoh-h2o": "Ruxning ishqor eritmasida erishi",
+      "h2o2-mno2": "Vodorod peroksidning parchalanishi",
+      "fe-cuso4": "Temir misni eritmadan siqib chiqaradi",
+      "zn-cuso4": "Rux misni siqib chiqaradi",
+      "cu-agno3": "Mis kumushni siqib chiqaradi",
+      "fe-cucl2": "Temir mis(II) xlorid eritmasida",
+      "zn-pbno32": "Rux qo'rg'oshinni siqib chiqaradi",
+      "cl-kbr": "Xlor bromni siqib chiqaradi",
+      "cl-ki": "Xlor yodni siqib chiqaradi",
+      "cuso4-naoh": "Mis(II) gidroksidning havorang cho'kmasi",
+      "fecl3-naoh": "Temir(III) gidroksidning qizg'ish qo'ng'ir cho'kmasi",
+      "feso4-naoh": "Temir(II) gidroksidning kulrang-yashil cho'kmasi",
+      "agno3-nacl": "Kumush xloridning oq cho'kmasi",
+      "agno3-ki": "Kumush yodidning sariq cho'kmasi",
+      "bacl2-h2so4": "Sulfat ionlarini aniqlash",
+      "pbno32-ki": "Qo'rg'oshin(II) yodidning sariq cho'kmasi",
+      "na2co3-hcl": "Natriy karbonatdan karbonat angidrid ajraladi",
+      "caco3-hcl": "Kalsiy karbonatdan karbonat angidrid ajraladi",
+      "co2-caoh2": "Ohakli suv loyqalanadi",
+      "nh4cl-naoh": "Ammoniy ionlarini aniqlash",
+      "hcl-naoh-phenolphthalein": "Fenolftalein ishtirokida neytrallanish",
+      "h2so4-naoh": "Natriy sulfat hosil bo'lishi",
+      "hno3-koh": "Kaliy nitrat hosil bo'lishi",
+      "hcl-caoh2": "Kalsiy xlorid hosil bo'lishi",
+      "h2so4-koh": "Kaliy sulfat hosil bo'lishi",
+      "hcl-cuoh2": "Mis(II) gidroksidning erishi",
+      "naoh-phenolphthalein": "Fenolftalein ishqorda to'q pushti tusga kiradi",
+      "hcl-litmus": "Lakmus kislotada qizaradi",
+      "naoh-litmus": "Lakmus ishqorda ko'karadi",
+      "hcl-methylorange": "Metiloranj kislotada qizaradi",
+      "mg-o2": "Magniyning yonishi",
+      "p-o2": "Fosforning yonishi",
+      "fe-cl2": "Temirning xlor bilan birikishi",
+      "fe-s": "Temirning oltingugurt bilan birikishi",
+      "k2cr2o7-hcl": "Kaliy dixromatning qaytarilishi",
+      "h-cl": "Vodorodning xlor bilan birikishi",
+      "n-h": "Ammiak sintezi",
+      "s-o": "Oltingugurtning yonishi",
+      "si-o": "Kremniyning oksidlanishi",
+      "h-o": "Vodorodning yonishi"
+    }
+  },
   "a": {
     "brandStart": "Kimyo",
     "brandEnd": "Lab",
@@ -122,7 +230,7 @@
     "reagents": "Reaktivlar",
     "legend": "Elementlar toifalari",
     "elementLabel": "{number}, {name} ({symbol})",
-    "periodicKeys": "Enter yoki bo'sh joy tugmasi elementni kolbaga qo'shadi. Pastga strelka element kartasini ochadi.",
+    "periodicKeys": "Enter yoki probel elementni kolbaga qo'shadi va kartasini ochadi. Pastga strelka faqat kartani ochadi.",
     "closeMark": "✕",
     "unknownValue": "—",
     "groupPeriod": "guruh / davr",
@@ -147,35 +255,11 @@
     "effectList": "Reaksiya effektlari",
     "gasEffect": "{label} ({formula})",
     "effects": {
+      "gasRelease": "gaz ajralishi",
       "dissolve": "erish",
       "deposit": "qoplama",
       "flame": "alanga",
       "vigorous": "shiddatli reaksiya"
     }
-  },
-  "b": {
-    "subtitle": "Virtual laboratoriya",
-    "exitFullscreen": "To'liq ekran rejimidan chiqish",
-    "catalog": "Moddalar katalogi",
-    "legend": "Ranglar izohi",
-    "elementDetails": "Element haqida",
-    "unknownValue": "Ma'lumot yo'q",
-    "elementCount": "{count} ta element",
-    "periodicHint": "Qo'shish uchun bosing yoki kolbaga torting.",
-    "periodicKeys": "Strelkalar yordamida elementni tanlang. Enter tugmasi uni kolbaga qo'shadi.",
-    "elementLabel": "{number}, {name} ({formula}). Kolbaga qo'shish",
-    "addSubstance": "Kolbaga qo'shish: {name} ({formula})",
-    "filterCategory": "Birikmalar toifasi",
-    "dropHint": "Moddani shu yerga torting",
-    "flaskFull": "Kolbada {max} ta modda bor. Boshqasini qo'shish uchun bittasini olib tashlang.",
-    "contents": "Kolba tarkibi",
-    "flaskCount": "Kolbada {max} tadan {count} ta modda bor",
-    "occupancy": "{count} / {max}",
-    "waiting": "Qaysi moddadan boshlaymiz?",
-    "waitingNext": "Yana bir modda qo'shing",
-    "startHint": "Element yoki birikmani tanlang. Tajriba natijasi shu yerda ko'rinadi.",
-    "nextHint": "Kolbadagi moddaga aralashtiriladigan moddani tanlang.",
-    "observationOnly": "Kolbadagi kuzatish",
-    "result": "Tajriba natijasi"
   }
 }

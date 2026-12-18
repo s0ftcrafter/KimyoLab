@@ -93,6 +93,7 @@
   },
   {
     "id": "cu-h2so4-conc",
+    "conditions": ["heat"],
     "reactants": ["Cu", "h2so4-conc"],
     "products": ["CuSO4", "SO2", "H2O"],
     "coefficients": [1, 2, 1, 1, 2],
@@ -205,6 +206,7 @@
   },
   {
     "id": "zn-h2so4-conc",
+    "conditions": ["heat"],
     "reactants": ["Zn", "h2so4-conc"],
     "products": ["ZnSO4", "H2S", "H2O"],
     "coefficients": [4, 5, 4, 1, 4],
@@ -271,6 +273,8 @@
   },
   {
     "id": "h2o2-mno2",
+    "conditions": ["catalyst"],
+    "catalyst": "MnO2",
     "reactants": ["h2o2", "mno2"],
     "products": ["H2O", "O2"],
     "coefficients": [2, 2, 1],
@@ -452,6 +456,7 @@
   },
   {
     "id": "nh4cl-naoh",
+    "conditions": ["heat"],
     "reactants": ["nh4cl", "naoh"],
     "products": ["NaCl", "NH3", "H2O"],
     "coefficients": [1, 1, 1, 1, 1],
@@ -542,6 +547,7 @@
   },
   {
     "id": "mg-o2",
+    "conditions": ["ignition"],
     "reactants": ["Mg", "O"],
     "products": ["MgO"],
     "coefficients": [2, 1, 2],
@@ -557,6 +563,7 @@
   },
   {
     "id": "p-o2",
+    "conditions": ["ignition"],
     "reactants": ["P", "O"],
     "products": ["P2O5"],
     "coefficients": [4, 5, 2],
@@ -572,6 +579,7 @@
   },
   {
     "id": "fe-cl2",
+    "conditions": ["heat"],
     "reactants": ["Fe", "Cl"],
     "products": ["FeCl3"],
     "coefficients": [2, 3, 2],
@@ -587,6 +595,7 @@
   },
   {
     "id": "fe-s",
+    "conditions": ["heat"],
     "reactants": ["Fe", "S"],
     "products": ["FeS"],
     "coefficients": [1, 1, 1],
@@ -602,6 +611,7 @@
   },
   {
     "id": "k2cr2o7-hcl",
+    "conditions": ["heat"],
     "reactants": ["k2cr2o7", "hcl"],
     "products": ["KCl", "CrCl3", "Cl2", "H2O"],
     "coefficients": [1, 14, 2, 2, 3, 7],

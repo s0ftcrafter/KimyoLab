@@ -1,6 +1,27 @@
 {
   "a": {
     "1280x720": {
+      "instructions": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "reactions-library": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "library-run": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
       "empty": {
         "consoleErrors": [],
         "scrollbars": {
@@ -28,9 +49,16 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 18.06
+        "averageFrameTimeMs": 7.62
       },
       "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "fe-s": {
         "consoleErrors": [],
         "scrollbars": {
           "vertical": false,
@@ -73,99 +101,7 @@
           "vertical": false,
           "horizontal": false
         },
-        "averageFrameTimeMs": 16.66
-      },
-      "phenolphthalein-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "uz-cuso4-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      }
-    }
-  },
-  "b": {
-    "1280x720": {
-      "empty": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "cuso4-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "zn-hcl": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "na-h2o": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        },
-        "averageFrameTimeMs": 16.66
-      },
-      "phenolphthalein-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "uz-cuso4-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      }
-    },
-    "1920x1080": {
-      "empty": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "cuso4-naoh": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "zn-hcl": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        }
-      },
-      "na-h2o": {
-        "consoleErrors": [],
-        "scrollbars": {
-          "vertical": false,
-          "horizontal": false
-        },
-        "averageFrameTimeMs": 16.66
+        "averageFrameTimeMs": 6.95
       },
       "phenolphthalein-naoh": {
         "consoleErrors": [],

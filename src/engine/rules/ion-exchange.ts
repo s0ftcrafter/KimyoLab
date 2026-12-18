@@ -25,6 +25,7 @@ interface ExchangeProduct {
   formulas: string[]
   drivesReaction: boolean
   usesWater?: boolean
+  soluble?: boolean
 }
 
 function exchangeProduct(cation: string, anion: string, acid?: Substance): ExchangeProduct | null {
@@ -48,7 +49,7 @@ function exchangeProduct(cation: string, anion: string, acid?: Substance): Excha
     if (!hydrolysisCations[anion]?.includes(cation)) return null
     return { formulas: [ionicFormula(cation, 'OH^-'), releases[anion]], drivesReaction: true, usesWater: true }
   }
-  return { formulas: [formula], drivesReaction: status === 'insoluble' }
+  return { formulas: [formula], drivesReaction: status === 'insoluble', soluble: status === 'soluble' }
 }
 
 function canExchange(substance: Substance, pair: IonPair, acid?: Substance): boolean {
@@ -67,14 +68,29 @@ function exchangeOrder(substance: Substance): number {
   return kind === 'salt' ? 0 : kind === 'alkali' ? 1 : 2
 }
 
-export function ionExchange(pair: Pair): RuleResult | null {
+function exchangeReagents(pair: Pair) {
   const [first, second] = [...pair].sort((a, b) => exchangeOrder(a) - exchangeOrder(b) || a.formula.localeCompare(b.formula, 'en'))
   const left = ionsForFormula(first.formula)
   const right = ionsForFormula(second.formula)
   const acid = classify(second) === 'acid' ? second : undefined
-  if (!left || !right || left.anion === right.anion) return null
+  if (!left || !right) return null
   if (!canExchange(first, left, acid) || !canExchange(second, right)) return null
+  return { first, second, left, right, acid }
+}
 
+export function exchangeHasOnlySolubleProducts(pair: Pair): boolean {
+  const reagents = exchangeReagents(pair)
+  if (!reagents) return false
+  const { left, right, acid } = reagents
+  return exchangeProduct(left.cation, right.anion, acid)?.soluble === true
+    && exchangeProduct(right.cation, left.anion, acid)?.soluble === true
+}
+
+export function ionExchange(pair: Pair): RuleResult | null {
+  const reagents = exchangeReagents(pair)
+  if (!reagents) return null
+  const { first, second, left, right, acid } = reagents
+  if (left.anion === right.anion) return null
   const reactants = [first.formula, second.formula]
   if (left.anion === 'HCO3^-' && right.anion === 'OH^-' && left.cation === right.cation) {
     return reaction(reactants, [ionicFormula(left.cation, 'CO3^2-'), 'H2O'], 'exchange', { aqueous: true })

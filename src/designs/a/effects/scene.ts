@@ -75,7 +75,7 @@ export function prepareScene(contents: readonly Substance[], result: ReactionRes
   const reaction = result && result.source !== 'none'
   const targetColor = !reaction && dissolved.length > 1 ? averageColor(dissolved)
     : liquidColor(colorChannels(reaction ? result.solutionColor : dissolved[0]?.color ?? null))
-  const level = liquidLevel(contents.length)
+  const level = liquidLevel(aqueous ? contents.length : 0)
 
   return {
     effects, kinds, solids: positions, level, targetColor,

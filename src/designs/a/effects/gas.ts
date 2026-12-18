@@ -26,7 +26,7 @@ export function gasEmitter(
   })
 
   return (seconds: number) => {
-    bubble(seconds)
+    if (scene.level > 0) bubble(seconds)
     if (effect.color) vapor(seconds)
   }
 }

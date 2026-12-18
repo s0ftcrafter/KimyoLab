@@ -1,7 +1,7 @@
 import { clampProgress } from './engine'
 import { CENTER, NECK } from './scene'
 
-export function drawHeat(context: CanvasRenderingContext2D, seconds: number, simplified: boolean) {
+export function drawHeat(context: CanvasRenderingContext2D, seconds: number, simplified: boolean, showSteam: boolean) {
   context.strokeStyle = '#ffb057'
   context.fillStyle = '#ffb057'
   context.globalAlpha = clampProgress((3 - seconds) * 2)
@@ -22,6 +22,7 @@ export function drawHeat(context: CanvasRenderingContext2D, seconds: number, sim
   context.lineTo(356, 290)
   context.stroke()
 
+  if (!showSteam) return
   context.globalAlpha *= 0.62
   context.strokeStyle = '#f3f6f4'
   for (let i = -1; i <= 1; i++) {

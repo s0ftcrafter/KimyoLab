@@ -1,4 +1,5 @@
 import { formatFormula, parseFormula, parseIon } from './parse'
+import type { ReactionConditions } from './types'
 
 function gcd(a: bigint, b: bigint): bigint {
   if (a < 0n) a = -a
@@ -128,6 +129,7 @@ export function formatEquation(
   products: string[],
   coeffs: number[],
   marks?: Record<string, '↑' | '↓'>,
+  { conditions = [], catalyst, reversible = false }: Partial<ReactionConditions> & { reversible?: boolean } = {},
 ): string {
   function formatSide(species: string[], offset: number) {
     return species.map((formula, index) => {
@@ -137,5 +139,12 @@ export function formatEquation(
     }).join(' + ')
   }
 
-  return `${formatSide(reactants, 0)} → ${formatSide(products, reactants.length)}`
+  const labels = [
+    conditions.includes('catalyst') && (catalyst ? formatFormula(catalyst) : 'kat.'),
+    (conditions.includes('heat') || conditions.includes('ignition')) && 't°',
+    conditions.includes('pressure') && 'p',
+    conditions.includes('light') && 'hν',
+  ].filter(Boolean)
+  const arrow = `${labels.length ? `—${labels.join(', ')}` : ''}${reversible ? '⇌' : '→'}`
+  return `${formatSide(reactants, 0)} ${arrow} ${formatSide(products, reactants.length)}`
 }

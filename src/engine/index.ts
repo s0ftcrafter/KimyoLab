@@ -1,9 +1,10 @@
 import curatedData from '../data/curated.json'
 import type { CuratedReaction } from '../types/chemistry'
 import { balance, formatEquation } from './balance'
-import { classify, solubility } from './classify'
+import { classify } from './classify'
+import { describeConditions } from './conditions'
 import { effectsFor } from './effects'
-import { ionsForFormula } from './ions'
+import { explainNoReaction, genericNoReaction } from './no-reaction'
 import type { Pair } from './reagents'
 import { activeMetalWater } from './rules/active-metal-water'
 import { elementCombination } from './rules/element-combination'
@@ -25,7 +26,7 @@ export { effectsFor } from './effects'
 export { formatFormula, parseFormula, parseIon } from './parse'
 export { resolveSubstance } from './substances'
 export type { Substance } from './substances'
-export type { Effect, ReactionResult, ReactionType, RuleId, RuleResult } from './types'
+export type { Effect, ReactionCondition, ReactionResult, ReactionType, RuleId, RuleResult } from './types'
 
 const rules: readonly [RuleId, (pair: Pair) => RuleResult | null][] = [
   ['active-metal-water', activeMetalWater],
@@ -59,14 +60,21 @@ function curatedMatch(substances: readonly Substance[]): { result: ReactionResul
     const mark = term.at(-1)
     if (mark === '↑' || mark === '↓') marks[entry.products[index]] = mark
   }
+  const conditions = entry.conditions ?? []
+  const details = { conditions, catalyst: entry.catalyst }
   const result: ReactionResult = {
-    equation: entry.equation, reactants,
+    equation: entry.equation && conditions.length
+      ? formatEquation(reactants, entry.products, entry.coefficients, marks, {
+        ...details, reversible: entry.equation.includes(' ⇌ '),
+      })
+      : entry.equation,
+    reactants, conditions, ...(entry.catalyst && { catalyst: entry.catalyst }),
     products: [...entry.products],
     coefficients: [...entry.coefficients],
     type: entry.type,
     effects: entry.effects.map((effect) => ({ ...effect })),
     solutionColor: entry.solutionColor,
-    description: { ...entry.description },
+    description: describeConditions(entry.description, details),
     source: 'curated',
   }
   return { result, marks }
@@ -111,12 +119,14 @@ function mixtureAfter(
 }
 
 function rulesResult(result: RuleResult, ruleId: RuleId, coefficients: number[]): ReactionResult {
-  const { reactants, products, marks, type, description } = result
+  const { reactants, products, marks, type, conditions = [], catalyst, reversible } = result
   const effects = effectsFor(result, { ruleId })
-  const equation = coefficients.length ? formatEquation(reactants, products, coefficients, marks) : null
+  const details = { conditions, catalyst }
+  const equation = coefficients.length ? formatEquation(reactants, products, coefficients, marks, { ...details, reversible }) : null
   return {
-    equation: result.reversible ? equation?.replace(' → ', ' ⇌ ') ?? null : equation,
-    reactants, products, coefficients, type, effects, description,
+    equation, reactants, products, coefficients, type, effects,
+    conditions, ...(catalyst && { catalyst }),
+    description: describeConditions(result.description, details, result.conditionDescription),
     solutionColor: effects.find((effect) => effect.kind === 'color')?.to ?? null,
     source: 'rules', ruleId,
   }
@@ -179,17 +189,11 @@ export function react(ids: readonly string[]): ReactionResult {
   const inferred = reactFromRules(substances, reagents)
   if (inferred) return inferred
 
-  const waterActiveMetal = reagents.some((substance) => classify(substance) === 'metal-active')
-  const solubleSalt = reagents.some((substance) => {
-    const pair = classify(substance) === 'salt' && ionsForFormula(substance.formula)
-    return pair && solubility(pair.cation, pair.anion) === 'soluble'
-  })
+  const noReactionReason = explainNoReaction(reagents)
   return {
     equation: null, reactants: reagents.map(({ formula }) => formula).sort(), products: [], coefficients: [],
-    type: null, effects: [], solutionColor: null, source: 'none',
-    description: {
-      ru: 'Реакция не идёт в стандартных условиях' + (waterActiveMetal && solubleSalt ? '. Металл реагирует с водой.' : ''),
-      uz: 'Standart sharoitda reaksiya bormaydi' + (waterActiveMetal && solubleSalt ? ". Metall suv bilan ta'sirlashadi." : ''),
-    },
+    type: null, effects: [], solutionColor: null, source: 'none', conditions: [],
+    ...(noReactionReason && { noReactionReason }),
+    description: noReactionReason ?? genericNoReaction,
   }
 }

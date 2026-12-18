@@ -47,6 +47,7 @@ export function effectsFor(result: RuleResult, { ruleId }: EffectContext): Effec
   }
   if (ruleId === 'element-combination' && result.reactants[1] === 'Cl2'
     && ['Fe', 'Cu'].includes(result.reactants[0])) effects.push({ kind: 'smoke' })
+  if (result.vigorous) effects.push({ kind: 'vigorous' })
   if (result.type === 'neutralization') effects.push({ kind: 'heat' })
   if (result.dissolves || ruleId === 'metal-acid' || ruleId === 'metal-salt') effects.push({ kind: 'dissolve' })
   if (ruleId === 'metal-salt') {

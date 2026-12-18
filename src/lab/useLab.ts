@@ -13,7 +13,7 @@ export function displaySubstance(substance: Substance, language: Lang) {
 
 export function useLab() {
   const {
-    flask: ids, lastResult, reactionKey, addToFlask, removeFromFlask, clearFlask,
+    flask: ids, lastResult, reactionKey, addToFlask, removeFromFlask, clearFlask, runReaction,
     selectSubstance, selectedSubstance, language, setLanguage, simplifiedAnimations, toggleSimplified,
   } = useLabStore()
   const t = useT()
@@ -25,7 +25,7 @@ export function useLab() {
   const selected = selectedSubstance === null ? null : resolveSubstance(selectedSubstance)
 
   return {
-    flask, result: lastResult, reactionKey, add: addToFlask, remove: removeFromFlask, clear: clearFlask,
+    flask, result: lastResult, reactionKey, add: addToFlask, remove: removeFromFlask, clear: clearFlask, runReaction,
     select: selectSubstance, selected: selected && displaySubstance(selected, language),
     language, setLanguage, t, simplified: simplifiedAnimations, toggleSimplified,
   }

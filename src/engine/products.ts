@@ -14,6 +14,22 @@ const names: Record<string, LocalizedText> = {
   Fe3O4: { ru: 'Железная окалина (Fe3O4)', uz: 'Temir kuyindisi (Fe3O4)' },
   NaAlO2: { ru: 'Алюминат натрия', uz: 'Natriy alyuminat' },
   Na2ZnO2: { ru: 'Цинкат натрия', uz: 'Natriy sinkat' },
+  Li3N: { ru: 'Нитрид лития', uz: 'Litiy nitrid' },
+  Mg3N2: { ru: 'Нитрид магния', uz: 'Magniy nitrid' },
+  Ca3N2: { ru: 'Нитрид кальция', uz: 'Kalsiy nitrid' },
+  AuCl3: { ru: 'Хлорид золота(III)', uz: 'Oltin(III) xlorid' },
+  CH4: { ru: 'Метан', uz: 'Metan' },
+  Na2O2: { ru: 'Пероксид натрия', uz: 'Natriy peroksid' },
+  KO2: { ru: 'Супероксид калия', uz: 'Kaliy superoksid' },
+  RbO2: { ru: 'Супероксид рубидия', uz: 'Rubidiy superoksid' },
+  CsO2: { ru: 'Супероксид цезия', uz: 'Seziy superoksid' },
+}
+
+const hydrogenHalideNames: Record<string, LocalizedText> = {
+  HCl: gases.HCl.name,
+  HBr: { ru: 'Бромоводород', uz: 'Vodorod bromid' },
+  HI: { ru: 'Иодоводород', uz: 'Vodorod yodid' },
+  HF: { ru: 'Фтороводород', uz: 'Vodorod ftorid' },
 }
 
 const white = { ru: 'белый', uz: 'oq' }
@@ -69,11 +85,13 @@ export function reaction(
   reactants: string[],
   products: string[],
   type: ReactionType,
-  { aqueous = false, reversible = false, dissolves }: Pick<RuleResult, 'aqueous' | 'reversible' | 'dissolves'> = {},
+  { aqueous = false, markGas = true, ...options }: Pick<RuleResult,
+    'aqueous' | 'reversible' | 'dissolves' | 'conditions' | 'catalyst' | 'conditionDescription' | 'vigorous'>
+    & { markGas?: boolean } = {},
 ): RuleResult {
   const marks: RuleResult['marks'] = {}
   const observations = products.map((formula): LocalizedText => {
-    const listed = productName(formula)
+    const listed = (!aqueous && hydrogenHalideNames[formula]) || productName(formula)
     const name = {
       ru: listed.ru.startsWith(formula) ? listed.ru : lowercaseFirst(listed.ru),
       uz: listed.uz.startsWith(formula) ? listed.uz : lowercaseFirst(listed.uz),
@@ -87,7 +105,7 @@ export function reaction(
         uz: `Eritmada ${name.uz}ning ${color ? `${color.uz} ` : ''}cho'kmasi hosil bo'ladi.`,
       }
     }
-    if (Object.hasOwn(gases, formula) && !(aqueous && formula === 'HCl')) {
+    if (markGas && Object.hasOwn(gases, formula) && !(aqueous && formula === 'HCl')) {
       marks[formula] = '↑'
       const gas = gases[formula].name
       return { ru: `Выделяется газ (${lowercaseFirst(gas.ru)}).`, uz: `Gaz ajralib chiqadi (${lowercaseFirst(gas.uz)}).` }
@@ -95,7 +113,7 @@ export function reaction(
     return { ru: `Образуется ${name.ru}.`, uz: `Natijada ${name.uz} hosil bo'ladi.` }
   })
   return {
-    reactants, products, marks, type, aqueous, reversible, dissolves,
+    reactants, products, marks, type, aqueous, ...options,
     description: {
       ru: observations.map(({ ru }) => ru).join(' '),
       uz: observations.map(({ uz }) => uz).join(' '),

@@ -1,5 +1,6 @@
-import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import { react } from '../src/engine'
+import { reactionLibrary } from '../src/lab/reactionLibrary'
 
 const storage = new Map<string, string>()
 let store: typeof import('../src/store/useLabStore').useLabStore
@@ -21,6 +22,7 @@ beforeEach(() => {
 })
 
 afterAll(() => vi.unstubAllGlobals())
+afterEach(() => vi.useRealTimers())
 
 test('adds up to four valid substances in order and ignores duplicates', () => {
   const { addToFlask } = store.getState()
@@ -46,6 +48,59 @@ test('stores each mixture result and increments the key when a reaction is evalu
 
   addToFlask('naoh')
   expect(store.getState().reactionKey).toBe(firstKey + 1)
+})
+
+test.each(reactionLibrary)('adds each reactant in order for $id', async ({ reactants, result }) => {
+  vi.useFakeTimers()
+  const { addToFlask, runReaction } = store.getState()
+  for (const id of ['Ne', 'Ar', 'Kr', 'Xe']) addToFlask(id)
+  const previousKey = store.getState().reactionKey
+
+  const run = runReaction(reactants)
+  for (const index of reactants.keys()) {
+    if (index > 0) await vi.advanceTimersToNextTimerAsync()
+    expect(store.getState()).toMatchObject({
+      flask: reactants.slice(0, index + 1), reactionKey: previousKey + index + 1,
+    })
+  }
+  await run
+  expect(store.getState().lastResult).toEqual(result)
+
+  const replay = runReaction(reactants)
+  await vi.runAllTimersAsync()
+  await replay
+  expect(store.getState()).toMatchObject({
+    flask: [...reactants], lastResult: result, reactionKey: previousKey + 2 * reactants.length,
+  })
+})
+
+test('keeps the current flask when a library recipe exceeds the substance limit', async () => {
+  const { addToFlask, runReaction } = store.getState()
+  addToFlask('Na')
+  const before = store.getState()
+
+  await runReaction(['H', 'He', 'Ne', 'Ar', 'Kr'])
+  expect(store.getState()).toBe(before)
+})
+
+test('only completes the latest library run, even when both start with the same reagent', async () => {
+  vi.useFakeTimers()
+  const { runReaction } = store.getState()
+  const first = runReaction(['agno3', 'nacl'])
+  const second = runReaction(['agno3', 'ki'])
+  await vi.runAllTimersAsync()
+  await Promise.all([first, second])
+  expect(store.getState().flask).toEqual(['agno3', 'ki'])
+})
+
+test('clearing the flask cancels the remaining library additions', async () => {
+  vi.useFakeTimers()
+  const { clearFlask, runReaction } = store.getState()
+  const run = runReaction(['bacl2', 'h2so4'])
+  clearFlask()
+  await vi.runAllTimersAsync()
+  await run
+  expect(store.getState()).toMatchObject({ flask: [], lastResult: null })
 })
 
 test('removes substances in place and refreshes or resets the result', () => {
