@@ -1,2 +1,2 @@
-// TODO: Implement the reaction engine in Stage 2.
-export {}
+export { balance, formatEquation, isBalanced } from './balance'
+export { formatFormula, parseFormula, parseIon } from './parse'
