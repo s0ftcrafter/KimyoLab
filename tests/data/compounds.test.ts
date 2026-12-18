@@ -37,7 +37,7 @@ test('includes the required school compounds', () => {
 })
 
 test.each(compounds)('$formula has valid catalog data', (compound) => {
-  expect(compound.id).toMatch(/^[a-z][a-z0-9]*$/)
+  expect(compound.id).toMatch(/^[a-z][a-z0-9]*(?:-conc)?$/)
   expect(compound.name.ru).toMatch(/\S/)
   expect(compound.name.uz).toMatch(/\S/)
   expect(compound.name.uz).toMatch(/^[\x20-\x7e]+$/)
@@ -66,6 +66,15 @@ test.each(compounds)('$formula has valid catalog data', (compound) => {
 
   if (compound.class === 'acid') expect(cation).toBe('H^+')
   if (compound.class === 'alkali' || compound.class === 'base') expect(anion).toBe('OH^-')
+})
+
+test.each(['hno3', 'h2so4'])('%s has a separate concentrated variant', (id) => {
+  const dilute = compounds.find((compound) => compound.id === id)!
+  const concentrated = compounds.find((compound) => compound.id === `${id}-conc`)!
+  expect(dilute.tags).not.toContain('concentrated')
+  expect(concentrated).toMatchObject({
+    formula: dilute.formula, ions: dilute.ions, class: 'acid', tags: expect.arrayContaining(['concentrated']),
+  })
 })
 
 test.each(['Al(OH)3', 'Zn(OH)2'])('%s is an amphoteric base', (formula) => {

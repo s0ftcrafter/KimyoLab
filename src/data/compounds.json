@@ -30,6 +30,26 @@
     "tags": ["school"]
   },
   {
+    "id": "hno3-conc",
+    "formula": "HNO3",
+    "name": { "ru": "Азотная кислота (конц.)", "uz": "Nitrat kislota (kons.)" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school", "concentrated"]
+  },
+  {
+    "id": "h2so4-conc",
+    "formula": "H2SO4",
+    "name": { "ru": "Серная кислота (конц.)", "uz": "Sulfat kislota (kons.)" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school", "concentrated"]
+  },
+  {
     "id": "h3po4",
     "formula": "H3PO4",
     "name": { "ru": "Фосфорная кислота", "uz": "Fosfat kislota" },
@@ -863,6 +883,16 @@
     "id": "cao",
     "formula": "CaO",
     "name": { "ru": "Оксид кальция", "uz": "Kalsiy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "li2o",
+    "formula": "Li2O",
+    "name": { "ru": "Оксид лития", "uz": "Litiy oksid" },
     "class": "oxide-basic",
     "ions": { "cation": null, "anion": null },
     "state": "solid",

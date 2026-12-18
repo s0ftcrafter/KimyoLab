@@ -1,1 +1,619 @@
-[]
+[
+  {
+    "id": "na-h2o",
+    "reactants": ["Na", "h2o"],
+    "products": ["NaOH", "H2"],
+    "coefficients": [2, 2, 2, 1],
+    "equation": "2Na + 2H₂O → 2NaOH + H₂↑",
+    "type": "displacement",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "high", "color": null }, { "kind": "heat" }, { "kind": "vigorous" }, { "kind": "glow" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Натрий бегает по поверхности воды, плавится в шарик и шипит. Вокруг шарика бурно выделяются пузырьки водорода, иногда видна жёлтая вспышка.",
+      "uz": "Natriy suv yuzida yugurib, eriydi va sharcha bo'lib qoladi, vishillagan tovush eshitiladi. Sharcha atrofida vodorod pufakchalari jadal ajraladi, ba'zan sariq alanga chaqnaydi."
+    },
+    "verified": true
+  },
+  {
+    "id": "k-h2o",
+    "reactants": ["K", "h2o"],
+    "products": ["KOH", "H2"],
+    "coefficients": [2, 2, 2, 1],
+    "equation": "2K + 2H₂O → 2KOH + H₂↑",
+    "type": "displacement",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "high", "color": null }, { "kind": "heat" }, { "kind": "vigorous" }, { "kind": "glow" }, { "kind": "flame" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Калий быстро движется по воде и вспыхивает фиолетовым пламенем. Бурно выделяются пузырьки водорода.",
+      "uz": "Kaliy suv yuzida tez harakatlanib, binafsha alanga bilan yonadi. Vodorod pufakchalari jadal ajraladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "li-h2o",
+    "reactants": ["Li", "h2o"],
+    "products": ["LiOH", "H2"],
+    "coefficients": [2, 2, 2, 1],
+    "equation": "2Li + 2H₂O → 2LiOH + H₂↑",
+    "type": "displacement",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "low", "color": null }, { "kind": "heat" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Литий плавает на поверхности воды и постепенно уменьшается. С его поверхности спокойно поднимаются пузырьки водорода.",
+      "uz": "Litiy suv yuzida suzib, asta-sekin kichrayadi. Uning sirtidan vodorod pufakchalari sekin ko'tariladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "ca-h2o",
+    "reactants": ["Ca", "h2o"],
+    "products": ["Ca(OH)2", "H2"],
+    "coefficients": [1, 2, 1, 1],
+    "equation": "Ca + 2H₂O → Ca(OH)₂ + H₂↑",
+    "type": "displacement",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "medium", "color": null }, { "kind": "heat" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "На кальции появляются пузырьки водорода. По мере образования гидроксида кальция вода может слегка помутнеть.",
+      "uz": "Kalsiy sirtida vodorod pufakchalari paydo bo'ladi. Kalsiy gidroksid hosil bo'lganda suv biroz loyqalanishi mumkin."
+    },
+    "verified": true
+  },
+  {
+    "id": "cu-hno3",
+    "reactants": ["Cu", "hno3"],
+    "products": ["Cu(NO3)2", "NO", "H2O"],
+    "coefficients": [3, 8, 3, 2, 4],
+    "equation": "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "gas", "gas": "NO", "intensity": "medium", "color": null }, { "kind": "color", "to": "#3fa7e0" }, { "kind": "dissolve" }],
+    "solutionColor": "#3fa7e0",
+    "description": {
+      "ru": "Медь растворяется, и раствор становится голубым. Бесцветный газ буреет при соприкосновении с воздухом.",
+      "uz": "Mis erib, eritma havorang tusga kiradi. Rangsiz gaz havoga chiqqanda qo'ng'ir tus oladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "cu-hno3-conc",
+    "reactants": ["Cu", "hno3-conc"],
+    "products": ["Cu(NO3)2", "NO2", "H2O"],
+    "coefficients": [1, 4, 1, 2, 2],
+    "equation": "Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "gas", "gas": "NO2", "intensity": "medium", "color": "#a54f27" }, { "kind": "color", "to": "#3fa7e0" }, { "kind": "dissolve" }],
+    "solutionColor": "#3fa7e0",
+    "description": {
+      "ru": "Медь растворяется с выделением бурого газа. Раствор соли меди имеет голубую окраску.",
+      "uz": "Mis eriydi va qo'ng'ir gaz ajraladi. Mis tuzining eritmasi havorang tusga kiradi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "cu-h2so4-conc",
+    "reactants": ["Cu", "h2so4-conc"],
+    "products": ["CuSO4", "SO2", "H2O"],
+    "coefficients": [1, 2, 1, 1, 2],
+    "equation": "Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "heat" }, { "kind": "gas", "gas": "SO2", "intensity": "medium", "color": null }, { "kind": "color", "to": "#3fa7e0" }, { "kind": "dissolve" }],
+    "solutionColor": "#3fa7e0",
+    "description": {
+      "ru": "При нагревании медь постепенно растворяется, выделяются пузырьки бесцветного диоксида серы. Раствор сульфата меди имеет голубую окраску.",
+      "uz": "Qizdirilganda mis asta-sekin eriydi va rangsiz oltingugurt dioksidi pufakchalari ajraladi. Mis sulfat eritmasi havorang bo'ladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "zn-hno3",
+    "reactants": ["Zn", "hno3"],
+    "products": ["Zn(NO3)2", "NH4NO3", "H2O"],
+    "coefficients": [4, 10, 4, 1, 3],
+    "equation": "4Zn + 10HNO₃ → 4Zn(NO₃)₂ + NH₄NO₃ + 3H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "В очень разбавленной азотной кислоте цинк постепенно растворяется без заметных пузырьков. Раствор остаётся бесцветным.",
+      "uz": "Juda suyultirilgan nitrat kislotada rux asta-sekin eriydi, gaz pufakchalari ko'rinmaydi. Eritma rangsiz qoladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "mg-hno3",
+    "reactants": ["Mg", "hno3"],
+    "products": ["Mg(NO3)2", "NH4NO3", "H2O"],
+    "coefficients": [4, 10, 4, 1, 3],
+    "equation": "4Mg + 10HNO₃ → 4Mg(NO₃)₂ + NH₄NO₃ + 3H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "В разбавленной азотной кислоте в условиях образования нитрата аммония магний растворяется без заметного выделения газа. Раствор остаётся бесцветным.",
+      "uz": "Suyultirilgan nitrat kislotada ammoniy nitrat hosil bo'ladigan sharoitda magniy eriydi va gaz pufakchalari ko'rinmaydi. Eritma rangsiz qoladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "fe-hno3-conc",
+    "reactants": ["Fe", "hno3-conc"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": null,
+    "effects": [],
+    "solutionColor": null,
+    "description": {
+      "ru": "При комнатной температуре железо не растворяется, пузырьков не видно. Тонкая защитная плёнка на поверхности пассивирует металл.",
+      "uz": "Xona haroratida temir erimaydi va gaz pufakchalari ko'rinmaydi. Sirtdagi yupqa himoya pardasi metallni passivlaydi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "al-hno3-conc",
+    "reactants": ["Al", "hno3-conc"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": null,
+    "effects": [],
+    "solutionColor": null,
+    "description": {
+      "ru": "При комнатной температуре алюминий не растворяется, пузырьков не видно. Защитная оксидная плёнка пассивирует металл.",
+      "uz": "Xona haroratida alyuminiy erimaydi va gaz pufakchalari ko'rinmaydi. Sirtdagi oksid pardasi metallni passivlaydi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "fe-h2so4-conc",
+    "reactants": ["Fe", "h2so4-conc"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": null,
+    "effects": [],
+    "solutionColor": null,
+    "description": {
+      "ru": "При комнатной температуре видимых изменений нет. Защитная плёнка пассивирует железо и препятствует его растворению.",
+      "uz": "Xona haroratida ko'zga ko'rinadigan o'zgarish yo'q. Sirtdagi himoya pardasi temirni passivlab, erishiga to'sqinlik qiladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "al-h2so4-conc",
+    "reactants": ["Al", "h2so4-conc"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": null,
+    "effects": [],
+    "solutionColor": null,
+    "description": {
+      "ru": "При комнатной температуре алюминий не растворяется и газ не выделяется. Металл пассивируется защитной плёнкой.",
+      "uz": "Xona haroratida alyuminiy erimaydi va gaz ajralmaydi. Sirtdagi himoya pardasi metallni passivlaydi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "zn-h2so4-conc",
+    "reactants": ["Zn", "h2so4-conc"],
+    "products": ["ZnSO4", "H2S", "H2O"],
+    "coefficients": [4, 5, 4, 1, 4],
+    "equation": "4Zn + 5H₂SO₄ → 4ZnSO₄ + H₂S↑ + 4H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "heat" }, { "kind": "gas", "gas": "H2S", "intensity": "medium", "color": null }, { "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При нагревании в условиях образования сероводорода цинк растворяется и поднимаются пузырьки бесцветного газа.",
+      "uz": "Qizdirilganda vodorod sulfid hosil bo'ladigan sharoitda rux eriydi va rangsiz gaz pufakchalari ko'tariladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "kmno4-hcl",
+    "reactants": ["kmno4", "hcl"],
+    "products": ["KCl", "MnCl2", "Cl2", "H2O"],
+    "coefficients": [2, 16, 2, 2, 5, 8],
+    "equation": "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "gas", "gas": "Cl2", "intensity": "medium", "color": "#a9b63a" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "В концентрированной соляной кислоте фиолетовая окраска перманганата исчезает, появляются пузырьки жёлто-зелёного хлора.",
+      "uz": "Konsentrlangan xlorid kislotada permanganatning binafsha rangi yo'qoladi, sariq-yashil xlor pufakchalari ajraladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "al-naoh-h2o",
+    "reactants": ["Al", "naoh", "h2o"],
+    "products": ["Na[Al(OH)4]", "H2"],
+    "coefficients": [2, 2, 6, 2, 3],
+    "equation": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑",
+    "type": "redox",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "high", "color": null }, { "kind": "heat" }, { "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Когда защитная плёнка растворяется, на алюминии появляются пузырьки водорода. Металл постепенно растворяется, раствор остаётся бесцветным.",
+      "uz": "Himoya pardasi erigach, alyuminiy sirtida vodorod pufakchalari paydo bo'ladi. Metall asta-sekin eriydi, eritma rangsiz qoladi."
+    },
+    "verified": true,
+    "exception": true,
+    "implicitWater": true
+  },
+  {
+    "id": "zn-naoh-h2o",
+    "reactants": ["Zn", "naoh", "h2o"],
+    "products": ["Na2[Zn(OH)4]", "H2"],
+    "coefficients": [1, 2, 2, 1, 1],
+    "equation": "Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑",
+    "type": "redox",
+    "effects": [{ "kind": "gas", "gas": "H2", "intensity": "medium", "color": null }, { "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "На поверхности цинка появляются пузырьки водорода. Кусочки цинка постепенно уменьшаются, а раствор остаётся бесцветным.",
+      "uz": "Rux sirtida vodorod pufakchalari paydo bo'ladi. Rux bo'laklari asta-sekin kichrayadi, eritma rangsiz qoladi."
+    },
+    "verified": true,
+    "exception": true,
+    "implicitWater": true
+  },
+  {
+    "id": "h2o2-mno2",
+    "reactants": ["h2o2", "mno2"],
+    "products": ["H2O", "O2"],
+    "coefficients": [2, 2, 1],
+    "equation": "2H₂O₂ → 2H₂O + O₂↑",
+    "type": "decomposition",
+    "effects": [{ "kind": "gas", "gas": "O2", "intensity": "high", "color": null }, { "kind": "vigorous" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При добавлении диоксида марганца бурно выделяется кислород, и тлеющая лучинка вспыхивает. Чёрный катализатор остаётся в смеси.",
+      "uz": "Marganes dioksidi qo'shilganda kislorod jadal ajraladi va cho'g'lanib turgan cho'p qayta alangalanadi. Qora katalizator aralashmada o'zgarmay qoladi."
+    },
+    "verified": true,
+    "exception": true
+  },
+  {
+    "id": "fe-cuso4",
+    "reactants": ["Fe", "cuso4"],
+    "products": ["FeSO4", "Cu"],
+    "coefficients": [1, 1, 1, 1],
+    "equation": "Fe + CuSO₄ → FeSO₄ + Cu",
+    "type": "displacement",
+    "effects": [{ "kind": "color", "to": "#b5e3b5" }, { "kind": "dissolve" }, { "kind": "deposit", "color": "#b87333" }],
+    "solutionColor": "#b5e3b5",
+    "description": {
+      "ru": "На железном гвозде появляется медно-красный налёт. Голубой раствор постепенно приобретает бледно-зелёный оттенок.",
+      "uz": "Temir mix ustida mis rangidagi qizg'ish qoplama paydo bo'ladi. Havorang eritma asta-sekin och yashil tusga kiradi."
+    },
+    "verified": true
+  },
+  {
+    "id": "cuso4-naoh",
+    "reactants": ["cuso4", "naoh"],
+    "products": ["Cu(OH)2", "Na2SO4"],
+    "coefficients": [1, 2, 1, 1],
+    "equation": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#4fa3d9" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "В растворе выпадает голубой студенистый осадок гидроксида меди(II).",
+      "uz": "Eritmada mis(II) gidroksidning havorang, quyuq cho'kmasi hosil bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "fecl3-naoh",
+    "reactants": ["fecl3", "naoh"],
+    "products": ["Fe(OH)3", "NaCl"],
+    "coefficients": [1, 3, 1, 3],
+    "equation": "FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#8b4513" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Сразу выпадает красно-бурый студенистый осадок гидроксида железа(III).",
+      "uz": "Darhol temir(III) gidroksidning qizg'ish qo'ng'ir, quyuq cho'kmasi hosil bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "feso4-naoh",
+    "reactants": ["feso4", "naoh"],
+    "products": ["Fe(OH)2", "Na2SO4"],
+    "coefficients": [1, 2, 1, 1],
+    "equation": "FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#667963" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Выпадает серо-зелёный осадок гидроксида железа(II). На воздухе осадок темнеет и буреет.",
+      "uz": "Temir(II) gidroksidning kulrang-yashil cho'kmasi hosil bo'ladi. Cho'kma havoda to'qlashib, qo'ng'ir tus oladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "agno3-nacl",
+    "reactants": ["agno3", "nacl"],
+    "products": ["AgCl", "NaNO3"],
+    "coefficients": [1, 1, 1, 1],
+    "equation": "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#ffffff" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Жидкость мутнеет, выпадает белый творожистый осадок хлорида серебра.",
+      "uz": "Eritma loyqalanadi va tvorogga o'xshash oq kumush xlorid cho'kmasi hosil bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "agno3-ki",
+    "reactants": ["agno3", "ki"],
+    "products": ["AgI", "KNO3"],
+    "coefficients": [1, 1, 1, 1],
+    "equation": "AgNO₃ + KI → AgI↓ + KNO₃",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#f0e050" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Образуется жёлтый осадок иодида серебра.",
+      "uz": "Kumush yodidning sariq cho'kmasi hosil bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "bacl2-h2so4",
+    "reactants": ["bacl2", "h2so4"],
+    "products": ["BaSO4", "HCl"],
+    "coefficients": [1, 1, 1, 2],
+    "equation": "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#ffffff" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Появляется белый осадок сульфата бария. Это качественная проба на сульфат-ионы.",
+      "uz": "Bariy sulfatning oq cho'kmasi paydo bo'ladi. Oq cho'kma sulfat ionlari borligini ko'rsatadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "pbno32-ki",
+    "reactants": ["pbno32", "ki"],
+    "products": ["PbI2", "KNO3"],
+    "coefficients": [1, 2, 1, 2],
+    "equation": "Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#ffd700" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Выпадает ярко-жёлтый осадок иодида свинца(II). При охлаждении горячего раствора осаждаются блестящие кристаллы, похожие на золотой дождь.",
+      "uz": "Qo'rg'oshin(II) yodidning yorqin sariq cho'kmasi hosil bo'ladi. Issiq eritma soviganda, yaltiroq kristallar oltin yomg'ir kabi cho'kadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "na2co3-hcl",
+    "reactants": ["na2co3", "hcl"],
+    "products": ["NaCl", "H2O", "CO2"],
+    "coefficients": [1, 2, 2, 1, 1],
+    "equation": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑",
+    "type": "exchange",
+    "effects": [{ "kind": "gas", "gas": "CO2", "intensity": "high", "color": null }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Раствор шипит, в нём быстро появляются пузырьки углекислого газа.",
+      "uz": "Eritma vishillaydi va unda karbonat angidrid pufakchalari tez paydo bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "caco3-hcl",
+    "reactants": ["caco3", "hcl"],
+    "products": ["CaCl2", "H2O", "CO2"],
+    "coefficients": [1, 2, 1, 1, 1],
+    "equation": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
+    "type": "exchange",
+    "effects": [{ "kind": "gas", "gas": "CO2", "intensity": "high", "color": null }, { "kind": "dissolve" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "На кусочке карбоната кальция бурно выделяются пузырьки углекислого газа. Кусочек постепенно уменьшается.",
+      "uz": "Kalsiy karbonat bo'lagi sirtidan karbonat angidrid pufakchalari jadal ajraladi. Bo'lak asta-sekin kichrayadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "co2-caoh2",
+    "reactants": ["co2", "caoh2"],
+    "products": ["CaCO3", "H2O"],
+    "coefficients": [1, 1, 1, 1],
+    "equation": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O",
+    "type": "exchange",
+    "effects": [{ "kind": "precipitate", "color": "#ffffff" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "Прозрачная известковая вода становится молочно-белой из-за мелкого осадка карбоната кальция.",
+      "uz": "Tiniq ohakli suv mayda kalsiy karbonat cho'kmasi tufayli sutdek oqarib, loyqalanadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "nh4cl-naoh",
+    "reactants": ["nh4cl", "naoh"],
+    "products": ["NaCl", "NH3", "H2O"],
+    "coefficients": [1, 1, 1, 1, 1],
+    "equation": "NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O",
+    "type": "exchange",
+    "effects": [{ "kind": "heat" }, { "kind": "gas", "gas": "NH3", "intensity": "low", "color": null }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При слабом нагревании выделяется бесцветный аммиак с резким запахом. Влажная красная лакмусовая бумага синеет.",
+      "uz": "Yengil qizdirilganda o'tkir hidli, rangsiz ammiak ajraladi. Nam qizil lakmus qog'ozi ko'karadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "hcl-naoh-phenolphthalein",
+    "reactants": ["hcl", "naoh", "phenolphthalein"],
+    "products": ["NaCl", "H2O"],
+    "coefficients": [1, 1, 1, 1],
+    "equation": "NaOH + HCl → NaCl + H₂O",
+    "type": "neutralization",
+    "effects": [{ "kind": "heat" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При нейтрализации щёлочи кислотой малиновая окраска фенолфталеина исчезает. Раствор становится бесцветным.",
+      "uz": "Ishqor kislota bilan neytrallanganda fenolftaleinning malina rangi yo'qoladi. Eritma rangsiz bo'lib qoladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "naoh-phenolphthalein",
+    "reactants": ["naoh", "phenolphthalein"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": "indicator",
+    "effects": [{ "kind": "color", "to": "#e0218a" }],
+    "solutionColor": "#e0218a",
+    "description": {
+      "ru": "В растворе щёлочи фенолфталеин становится малиновым.",
+      "uz": "Ishqor eritmasiga fenolftalein qo'shilganda eritma malina rangga kiradi."
+    },
+    "verified": true
+  },
+  {
+    "id": "hcl-litmus",
+    "reactants": ["hcl", "litmus"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": "indicator",
+    "effects": [{ "kind": "color", "to": "#d62828" }],
+    "solutionColor": "#d62828",
+    "description": {
+      "ru": "Лакмус в кислой среде становится красным.",
+      "uz": "Lakmus kislotali muhitda qizaradi."
+    },
+    "verified": true
+  },
+  {
+    "id": "naoh-litmus",
+    "reactants": ["naoh", "litmus"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": "indicator",
+    "effects": [{ "kind": "color", "to": "#1f5fbf" }],
+    "solutionColor": "#1f5fbf",
+    "description": {
+      "ru": "Лакмус в щелочной среде становится синим.",
+      "uz": "Lakmus ishqoriy muhitda ko'karadi."
+    },
+    "verified": true
+  },
+  {
+    "id": "hcl-methylorange",
+    "reactants": ["hcl", "methylorange"],
+    "products": [],
+    "coefficients": [],
+    "equation": null,
+    "type": "indicator",
+    "effects": [{ "kind": "color", "to": "#e0303a" }],
+    "solutionColor": "#e0303a",
+    "description": {
+      "ru": "Метилоранж в кислой среде приобретает красно-розовую окраску.",
+      "uz": "Metilzarg'aldoq kislotali muhitda qizg'ish pushti tusga kiradi."
+    },
+    "verified": true
+  },
+  {
+    "id": "mg-o2",
+    "reactants": ["Mg", "O"],
+    "products": ["MgO"],
+    "coefficients": [2, 1, 2],
+    "equation": "2Mg + O₂ → 2MgO",
+    "type": "combustion",
+    "effects": [{ "kind": "flame" }, { "kind": "glow" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "После поджигания магний горит ослепительно белым пламенем. Остаётся белый порошок оксида магния.",
+      "uz": "Magniy yoqilganda ko'zni qamashtiradigan oq alanga bilan yonadi. Oq magniy oksid kukuni qoladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "p-o2",
+    "reactants": ["P", "O"],
+    "products": ["P2O5"],
+    "coefficients": [4, 5, 2],
+    "equation": "4P + 5O₂ → 2P₂O₅",
+    "type": "combustion",
+    "effects": [{ "kind": "flame" }, { "kind": "glow" }, { "kind": "smoke" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "После поджигания фосфор ярко горит, и сосуд заполняется густым белым дымом.",
+      "uz": "Fosfor yoqilganda yorqin alanga bilan yonadi va idish quyuq oq tutunga to'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "fe-cl2",
+    "reactants": ["Fe", "Cl"],
+    "products": ["FeCl3"],
+    "coefficients": [2, 3, 2],
+    "equation": "2Fe + 3Cl₂ → 2FeCl₃",
+    "type": "combination",
+    "effects": [{ "kind": "glow" }, { "kind": "smoke" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При нагревании железо раскаляется в хлоре. Появляется бурый дым хлорида железа(III).",
+      "uz": "Temir xlor ichida qizdirilganda cho'g'lanadi. Temir(III) xloridning qo'ng'ir tutuni paydo bo'ladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "fe-s",
+    "reactants": ["Fe", "S"],
+    "products": ["FeS"],
+    "coefficients": [1, 1, 1],
+    "equation": "Fe + S → FeS",
+    "type": "combination",
+    "effects": [{ "kind": "heat" }, { "kind": "glow" }],
+    "solutionColor": null,
+    "description": {
+      "ru": "При нагревании смеси свечение распространяется по ней. После остывания остаётся чёрный сульфид железа(II).",
+      "uz": "Aralashma qizdirilganda cho'g'lanish butun aralashmaga tarqaladi. Sovigach, qora temir(II) sulfid qoladi."
+    },
+    "verified": true
+  },
+  {
+    "id": "k2cr2o7-hcl",
+    "reactants": ["k2cr2o7", "hcl"],
+    "products": ["KCl", "CrCl3", "Cl2", "H2O"],
+    "coefficients": [1, 14, 2, 2, 3, 7],
+    "equation": "K₂Cr₂O₇ + 14HCl → 2KCl + 2CrCl₃ + 3Cl₂↑ + 7H₂O",
+    "type": "redox",
+    "effects": [{ "kind": "heat" }, { "kind": "gas", "gas": "Cl2", "intensity": "medium", "color": "#a9b63a" }, { "kind": "color", "to": "#6ca75d" }],
+    "solutionColor": "#6ca75d",
+    "description": {
+      "ru": "При нагревании с концентрированной соляной кислотой оранжевый раствор становится зелёным. Выделяется жёлто-зелёный хлор.",
+      "uz": "Konsentrlangan xlorid kislota bilan qizdirilganda to'q sariq eritma yashil tusga kiradi. Sariq-yashil xlor ajraladi."
+    },
+    "verified": true,
+    "exception": true
+  }
+]
