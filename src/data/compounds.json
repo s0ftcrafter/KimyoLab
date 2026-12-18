@@ -1,1 +1,1132 @@
-[]
+[
+  {
+    "id": "hcl",
+    "formula": "HCl",
+    "name": { "ru": "Соляная кислота", "uz": "Xlorid kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "h2so4",
+    "formula": "H2SO4",
+    "name": { "ru": "Серная кислота", "uz": "Sulfat kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "hno3",
+    "formula": "HNO3",
+    "name": { "ru": "Азотная кислота", "uz": "Nitrat kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "h3po4",
+    "formula": "H3PO4",
+    "name": { "ru": "Фосфорная кислота", "uz": "Fosfat kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "PO4^3-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "h2s",
+    "formula": "H2S",
+    "name": { "ru": "Сероводородная кислота", "uz": "Sulfid kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "S^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "hbr",
+    "formula": "HBr",
+    "name": { "ru": "Бромоводородная кислота", "uz": "Bromid kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "Br^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "hi",
+    "formula": "HI",
+    "name": { "ru": "Иодоводородная кислота", "uz": "Yodid kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "I^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "hf",
+    "formula": "HF",
+    "name": { "ru": "Фтороводородная кислота", "uz": "Ftorid kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "F^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "ch3cooh",
+    "formula": "CH3COOH",
+    "name": { "ru": "Уксусная кислота", "uz": "Sirka kislota" },
+    "class": "acid",
+    "ions": { "cation": "H^+", "anion": "CH3COO^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "naoh",
+    "formula": "NaOH",
+    "name": { "ru": "Гидроксид натрия", "uz": "Natriy gidroksid" },
+    "class": "alkali",
+    "ions": { "cation": "Na^+", "anion": "OH^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "koh",
+    "formula": "KOH",
+    "name": { "ru": "Гидроксид калия", "uz": "Kaliy gidroksid" },
+    "class": "alkali",
+    "ions": { "cation": "K^+", "anion": "OH^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "lioh",
+    "formula": "LiOH",
+    "name": { "ru": "Гидроксид лития", "uz": "Litiy gidroksid" },
+    "class": "alkali",
+    "ions": { "cation": "Li^+", "anion": "OH^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "caoh2",
+    "formula": "Ca(OH)2",
+    "name": { "ru": "Гидроксид кальция", "uz": "Kalsiy gidroksid" },
+    "class": "alkali",
+    "ions": { "cation": "Ca^2+", "anion": "OH^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "baoh2",
+    "formula": "Ba(OH)2",
+    "name": { "ru": "Гидроксид бария", "uz": "Bariy gidroksid" },
+    "class": "alkali",
+    "ions": { "cation": "Ba^2+", "anion": "OH^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cuoh2",
+    "formula": "Cu(OH)2",
+    "name": { "ru": "Гидроксид меди(II)", "uz": "Mis(II) gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Cu^2+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#4fa3d9",
+    "tags": ["school", "blue"]
+  },
+  {
+    "id": "feoh2",
+    "formula": "Fe(OH)2",
+    "name": { "ru": "Гидроксид железа(II)", "uz": "Temir(II) gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Fe^2+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#6b8e5a",
+    "tags": ["school"]
+  },
+  {
+    "id": "feoh3",
+    "formula": "Fe(OH)3",
+    "name": { "ru": "Гидроксид железа(III)", "uz": "Temir(III) gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Fe^3+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#8b4513",
+    "tags": ["school"]
+  },
+  {
+    "id": "mgoh2",
+    "formula": "Mg(OH)2",
+    "name": { "ru": "Гидроксид магния", "uz": "Magniy gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Mg^2+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "aloh3",
+    "formula": "Al(OH)3",
+    "name": { "ru": "Гидроксид алюминия", "uz": "Alyuminiy gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Al^3+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school", "amphoteric"]
+  },
+  {
+    "id": "znoh2",
+    "formula": "Zn(OH)2",
+    "name": { "ru": "Гидроксид цинка", "uz": "Rux gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Zn^2+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school", "amphoteric"]
+  },
+  {
+    "id": "croh3",
+    "formula": "Cr(OH)3",
+    "name": { "ru": "Гидроксид хрома(III)", "uz": "Xrom(III) gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Cr^3+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#667963",
+    "tags": ["school", "amphoteric"]
+  },
+  {
+    "id": "nioh2",
+    "formula": "Ni(OH)2",
+    "name": { "ru": "Гидроксид никеля(II)", "uz": "Nikel(II) gidroksid" },
+    "class": "base",
+    "ions": { "cation": "Ni^2+", "anion": "OH^-" },
+    "state": "solid",
+    "color": "#6ca75d",
+    "tags": ["school"]
+  },
+  {
+    "id": "nacl",
+    "formula": "NaCl",
+    "name": { "ru": "Хлорид натрия", "uz": "Natriy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "kcl",
+    "formula": "KCl",
+    "name": { "ru": "Хлорид калия", "uz": "Kaliy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cacl2",
+    "formula": "CaCl2",
+    "name": { "ru": "Хлорид кальция", "uz": "Kalsiy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "bacl2",
+    "formula": "BaCl2",
+    "name": { "ru": "Хлорид бария", "uz": "Bariy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Ba^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "mgcl2",
+    "formula": "MgCl2",
+    "name": { "ru": "Хлорид магния", "uz": "Magniy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Mg^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "alcl3",
+    "formula": "AlCl3",
+    "name": { "ru": "Хлорид алюминия", "uz": "Alyuminiy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Al^3+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "zncl2",
+    "formula": "ZnCl2",
+    "name": { "ru": "Хлорид цинка", "uz": "Rux xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Zn^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "fecl2",
+    "formula": "FeCl2",
+    "name": { "ru": "Хлорид железа(II)", "uz": "Temir(II) xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Fe^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#b5e3b5",
+    "tags": ["school"]
+  },
+  {
+    "id": "fecl3",
+    "formula": "FeCl3",
+    "name": { "ru": "Хлорид железа(III)", "uz": "Temir(III) xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Fe^3+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#c9832e",
+    "tags": ["school"]
+  },
+  {
+    "id": "cucl2",
+    "formula": "CuCl2",
+    "name": { "ru": "Хлорид меди(II)", "uz": "Mis(II) xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Cu^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#42a899",
+    "tags": ["school"]
+  },
+  {
+    "id": "nh4cl",
+    "formula": "NH4Cl",
+    "name": { "ru": "Хлорид аммония", "uz": "Ammoniy xlorid" },
+    "class": "salt",
+    "ions": { "cation": "NH4^+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2so4",
+    "formula": "Na2SO4",
+    "name": { "ru": "Сульфат натрия", "uz": "Natriy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "k2so4",
+    "formula": "K2SO4",
+    "name": { "ru": "Сульфат калия", "uz": "Kaliy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cuso4",
+    "formula": "CuSO4",
+    "name": { "ru": "Сульфат меди(II)", "uz": "Mis(II) sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Cu^2+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#3fa7e0",
+    "tags": ["school", "blue"]
+  },
+  {
+    "id": "feso4",
+    "formula": "FeSO4",
+    "name": { "ru": "Сульфат железа(II)", "uz": "Temir(II) sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Fe^2+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#b5e3b5",
+    "tags": ["school"]
+  },
+  {
+    "id": "znso4",
+    "formula": "ZnSO4",
+    "name": { "ru": "Сульфат цинка", "uz": "Rux sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Zn^2+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "mgso4",
+    "formula": "MgSO4",
+    "name": { "ru": "Сульфат магния", "uz": "Magniy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Mg^2+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "al2so43",
+    "formula": "Al2(SO4)3",
+    "name": { "ru": "Сульфат алюминия", "uz": "Alyuminiy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Al^3+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "niso4",
+    "formula": "NiSO4",
+    "name": { "ru": "Сульфат никеля(II)", "uz": "Nikel(II) sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Ni^2+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#4caf50",
+    "tags": ["school"]
+  },
+  {
+    "id": "nano3",
+    "formula": "NaNO3",
+    "name": { "ru": "Нитрат натрия", "uz": "Natriy nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "kno3",
+    "formula": "KNO3",
+    "name": { "ru": "Нитрат калия", "uz": "Kaliy nitrat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "agno3",
+    "formula": "AgNO3",
+    "name": { "ru": "Нитрат серебра", "uz": "Kumush nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "pbno32",
+    "formula": "Pb(NO3)2",
+    "name": { "ru": "Нитрат свинца(II)", "uz": "Qo'rg'oshin(II) nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Pb^2+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cuno32",
+    "formula": "Cu(NO3)2",
+    "name": { "ru": "Нитрат меди(II)", "uz": "Mis(II) nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Cu^2+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#3fa7e0",
+    "tags": ["school", "blue"]
+  },
+  {
+    "id": "cano32",
+    "formula": "Ca(NO3)2",
+    "name": { "ru": "Нитрат кальция", "uz": "Kalsiy nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "bano32",
+    "formula": "Ba(NO3)2",
+    "name": { "ru": "Нитрат бария", "uz": "Bariy nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Ba^2+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "feno33",
+    "formula": "Fe(NO3)3",
+    "name": { "ru": "Нитрат железа(III)", "uz": "Temir(III) nitrat" },
+    "class": "salt",
+    "ions": { "cation": "Fe^3+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#c9832e",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2co3",
+    "formula": "Na2CO3",
+    "name": { "ru": "Карбонат натрия", "uz": "Natriy karbonat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "CO3^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "k2co3",
+    "formula": "K2CO3",
+    "name": { "ru": "Карбонат калия", "uz": "Kaliy karbonat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "CO3^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "nahco3",
+    "formula": "NaHCO3",
+    "name": { "ru": "Гидрокарбонат натрия", "uz": "Natriy gidrokarbonat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "HCO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "caco3",
+    "formula": "CaCO3",
+    "name": { "ru": "Карбонат кальция", "uz": "Kalsiy karbonat" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "CO3^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "baco3",
+    "formula": "BaCO3",
+    "name": { "ru": "Карбонат бария", "uz": "Bariy karbonat" },
+    "class": "salt",
+    "ions": { "cation": "Ba^2+", "anion": "CO3^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na3po4",
+    "formula": "Na3PO4",
+    "name": { "ru": "Фосфат натрия", "uz": "Natriy fosfat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "PO4^3-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2s",
+    "formula": "Na2S",
+    "name": { "ru": "Сульфид натрия", "uz": "Natriy sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "S^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2so3",
+    "formula": "Na2SO3",
+    "name": { "ru": "Сульфит натрия", "uz": "Natriy sulfit" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "SO3^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2sio3",
+    "formula": "Na2SiO3",
+    "name": { "ru": "Силикат натрия", "uz": "Natriy silikat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "SiO3^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "ki",
+    "formula": "KI",
+    "name": { "ru": "Иодид калия", "uz": "Kaliy yodid" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "I^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "kbr",
+    "formula": "KBr",
+    "name": { "ru": "Бромид калия", "uz": "Kaliy bromid" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "Br^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "nabr",
+    "formula": "NaBr",
+    "name": { "ru": "Бромид натрия", "uz": "Natriy bromid" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "Br^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "naf",
+    "formula": "NaF",
+    "name": { "ru": "Фторид натрия", "uz": "Natriy ftorid" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "F^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "kmno4",
+    "formula": "KMnO4",
+    "name": { "ru": "Перманганат калия", "uz": "Kaliy permanganat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "MnO4^-" },
+    "state": "solution",
+    "color": "#8b008b",
+    "tags": ["school"]
+  },
+  {
+    "id": "k2cro4",
+    "formula": "K2CrO4",
+    "name": { "ru": "Хромат калия", "uz": "Kaliy xromat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "CrO4^2-" },
+    "state": "solution",
+    "color": "#ffd400",
+    "tags": ["school"]
+  },
+  {
+    "id": "k2cr2o7",
+    "formula": "K2Cr2O7",
+    "name": { "ru": "Дихромат калия", "uz": "Kaliy dixromat" },
+    "class": "salt",
+    "ions": { "cation": "K^+", "anion": "Cr2O7^2-" },
+    "state": "solution",
+    "color": "#ff8c00",
+    "tags": ["school"]
+  },
+  {
+    "id": "cocl2",
+    "formula": "CoCl2",
+    "name": { "ru": "Хлорид кобальта(II)", "uz": "Kobalt(II) xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Co^2+", "anion": "Cl^-" },
+    "state": "solution",
+    "color": "#e88ab0",
+    "tags": ["school"]
+  },
+  {
+    "id": "baso4",
+    "formula": "BaSO4",
+    "name": { "ru": "Сульфат бария", "uz": "Bariy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Ba^2+", "anion": "SO4^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "agcl",
+    "formula": "AgCl",
+    "name": { "ru": "Хлорид серебра", "uz": "Kumush xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "Cl^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "agbr",
+    "formula": "AgBr",
+    "name": { "ru": "Бромид серебра", "uz": "Kumush bromid" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "Br^-" },
+    "state": "solid",
+    "color": "#f5f0b0",
+    "tags": ["school"]
+  },
+  {
+    "id": "agi",
+    "formula": "AgI",
+    "name": { "ru": "Иодид серебра", "uz": "Kumush yodid" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "I^-" },
+    "state": "solid",
+    "color": "#f0e050",
+    "tags": ["school"]
+  },
+  {
+    "id": "pbi2",
+    "formula": "PbI2",
+    "name": { "ru": "Иодид свинца(II)", "uz": "Qo'rg'oshin(II) yodid" },
+    "class": "salt",
+    "ions": { "cation": "Pb^2+", "anion": "I^-" },
+    "state": "solid",
+    "color": "#ffd700",
+    "tags": ["school"]
+  },
+  {
+    "id": "ca3po42",
+    "formula": "Ca3(PO4)2",
+    "name": { "ru": "Фосфат кальция", "uz": "Kalsiy fosfat" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "PO4^3-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "ch3coona",
+    "formula": "CH3COONa",
+    "name": { "ru": "Ацетат натрия", "uz": "Natriy asetat" },
+    "class": "salt",
+    "ions": { "cation": "Na^+", "anion": "CH3COO^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "caf2",
+    "formula": "CaF2",
+    "name": { "ru": "Фторид кальция", "uz": "Kalsiy ftorid" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "F^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "caso4",
+    "formula": "CaSO4",
+    "name": { "ru": "Сульфат кальция", "uz": "Kalsiy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Ca^2+", "anion": "SO4^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "pbcl2",
+    "formula": "PbCl2",
+    "name": { "ru": "Хлорид свинца(II)", "uz": "Qo'rg'oshin(II) xlorid" },
+    "class": "salt",
+    "ions": { "cation": "Pb^2+", "anion": "Cl^-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "pbso4",
+    "formula": "PbSO4",
+    "name": { "ru": "Сульфат свинца(II)", "uz": "Qo'rg'oshin(II) sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Pb^2+", "anion": "SO4^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "ag2so4",
+    "formula": "Ag2SO4",
+    "name": { "ru": "Сульфат серебра", "uz": "Kumush sulfat" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "SO4^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "ag3po4",
+    "formula": "Ag3PO4",
+    "name": { "ru": "Фосфат серебра", "uz": "Kumush fosfat" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "PO4^3-" },
+    "state": "solid",
+    "color": "#f0d000",
+    "tags": ["school"]
+  },
+  {
+    "id": "fes",
+    "formula": "FeS",
+    "name": { "ru": "Сульфид железа(II)", "uz": "Temir(II) sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Fe^2+", "anion": "S^2-" },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "cus",
+    "formula": "CuS",
+    "name": { "ru": "Сульфид меди(II)", "uz": "Mis(II) sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Cu^2+", "anion": "S^2-" },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "zns",
+    "formula": "ZnS",
+    "name": { "ru": "Сульфид цинка", "uz": "Rux sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Zn^2+", "anion": "S^2-" },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "pbs",
+    "formula": "PbS",
+    "name": { "ru": "Сульфид свинца(II)", "uz": "Qo'rg'oshin(II) sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Pb^2+", "anion": "S^2-" },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "ag2s",
+    "formula": "Ag2S",
+    "name": { "ru": "Сульфид серебра", "uz": "Kumush sulfid" },
+    "class": "salt",
+    "ions": { "cation": "Ag^+", "anion": "S^2-" },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "nh42so4",
+    "formula": "(NH4)2SO4",
+    "name": { "ru": "Сульфат аммония", "uz": "Ammoniy sulfat" },
+    "class": "salt",
+    "ions": { "cation": "NH4^+", "anion": "SO4^2-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "nh4no3",
+    "formula": "NH4NO3",
+    "name": { "ru": "Нитрат аммония", "uz": "Ammoniy nitrat" },
+    "class": "salt",
+    "ions": { "cation": "NH4^+", "anion": "NO3^-" },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cao",
+    "formula": "CaO",
+    "name": { "ru": "Оксид кальция", "uz": "Kalsiy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "na2o",
+    "formula": "Na2O",
+    "name": { "ru": "Оксид натрия", "uz": "Natriy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "k2o",
+    "formula": "K2O",
+    "name": { "ru": "Оксид калия", "uz": "Kaliy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#f4efd4",
+    "tags": ["school"]
+  },
+  {
+    "id": "mgo",
+    "formula": "MgO",
+    "name": { "ru": "Оксид магния", "uz": "Magniy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "bao",
+    "formula": "BaO",
+    "name": { "ru": "Оксид бария", "uz": "Bariy oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "cuo",
+    "formula": "CuO",
+    "name": { "ru": "Оксид меди(II)", "uz": "Mis(II) oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "fe2o3",
+    "formula": "Fe2O3",
+    "name": { "ru": "Оксид железа(III)", "uz": "Temir(III) oksid" },
+    "class": "oxide-amphoteric",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#9a3d2e",
+    "tags": ["school", "weakly-amphoteric"]
+  },
+  {
+    "id": "feo",
+    "formula": "FeO",
+    "name": { "ru": "Оксид железа(II)", "uz": "Temir(II) oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#242424",
+    "tags": ["school"]
+  },
+  {
+    "id": "mno",
+    "formula": "MnO",
+    "name": { "ru": "Оксид марганца(II)", "uz": "Marganes(II) oksid" },
+    "class": "oxide-basic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#879b74",
+    "tags": ["school"]
+  },
+  {
+    "id": "co2",
+    "formula": "CO2",
+    "name": { "ru": "Оксид углерода(IV)", "uz": "Uglerod(IV) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "so2",
+    "formula": "SO2",
+    "name": { "ru": "Оксид серы(IV)", "uz": "Oltingugurt(IV) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "so3",
+    "formula": "SO3",
+    "name": { "ru": "Оксид серы(VI)", "uz": "Oltingugurt(VI) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school", "alpha"]
+  },
+  {
+    "id": "p2o5",
+    "formula": "P2O5",
+    "name": { "ru": "Оксид фосфора(V)", "uz": "Fosfor(V) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "sio2",
+    "formula": "SiO2",
+    "name": { "ru": "Оксид кремния(IV)", "uz": "Kremniy(IV) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "no2",
+    "formula": "NO2",
+    "name": { "ru": "Оксид азота(IV)", "uz": "Azot(IV) oksid" },
+    "class": "oxide-acidic",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#a54f27",
+    "tags": ["school"]
+  },
+  {
+    "id": "zno",
+    "formula": "ZnO",
+    "name": { "ru": "Оксид цинка", "uz": "Rux oksid" },
+    "class": "oxide-amphoteric",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "al2o3",
+    "formula": "Al2O3",
+    "name": { "ru": "Оксид алюминия", "uz": "Alyuminiy oksid" },
+    "class": "oxide-amphoteric",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "mno2",
+    "formula": "MnO2",
+    "name": { "ru": "Оксид марганца(IV)", "uz": "Marganes(IV) oksid" },
+    "class": "oxide-amphoteric",
+    "ions": { "cation": null, "anion": null },
+    "state": "solid",
+    "color": "#171717",
+    "tags": ["school"]
+  },
+  {
+    "id": "co",
+    "formula": "CO",
+    "name": { "ru": "Оксид углерода(II)", "uz": "Uglerod(II) oksid" },
+    "class": "oxide-neutral",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "no",
+    "formula": "NO",
+    "name": { "ru": "Оксид азота(II)", "uz": "Azot(II) oksid" },
+    "class": "oxide-neutral",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#ffffff",
+    "tags": ["school"]
+  },
+  {
+    "id": "h2o",
+    "formula": "H2O",
+    "name": { "ru": "Вода", "uz": "Suv" },
+    "class": "water",
+    "ions": { "cation": null, "anion": null },
+    "state": "liquid",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "phenolphthalein",
+    "formula": "C20H14O4",
+    "name": { "ru": "Фенолфталеин", "uz": "Fenolftalein" },
+    "class": "indicator",
+    "ions": { "cation": null, "anion": null },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "litmus",
+    "formula": "Litmus",
+    "name": { "ru": "Лакмус", "uz": "Lakmus" },
+    "class": "indicator",
+    "ions": { "cation": null, "anion": null },
+    "state": "solution",
+    "color": "#8e44ad",
+    "tags": ["school"]
+  },
+  {
+    "id": "methylorange",
+    "formula": "C14H14N3NaO3S",
+    "name": { "ru": "Метиловый оранжевый", "uz": "Metilzarg'aldoq" },
+    "class": "indicator",
+    "ions": { "cation": null, "anion": null },
+    "state": "solution",
+    "color": "#f39c12",
+    "tags": ["school"]
+  },
+  {
+    "id": "universalindicator",
+    "formula": "Universal",
+    "name": { "ru": "Универсальный индикатор", "uz": "Universal indikator" },
+    "class": "indicator",
+    "ions": { "cation": null, "anion": null },
+    "state": "solution",
+    "color": "#43a047",
+    "tags": ["school"]
+  },
+  {
+    "id": "h2o2",
+    "formula": "H2O2",
+    "name": { "ru": "Пероксид водорода", "uz": "Vodorod peroksid" },
+    "class": "other",
+    "ions": { "cation": null, "anion": null },
+    "state": "solution",
+    "color": "#e8f4ff",
+    "tags": ["school"]
+  },
+  {
+    "id": "nh3",
+    "formula": "NH3",
+    "name": { "ru": "Аммиак", "uz": "Ammiak" },
+    "class": "other",
+    "ions": { "cation": null, "anion": null },
+    "state": "gas",
+    "color": "#ffffff",
+    "tags": ["school"]
+  }
+]

@@ -1,1 +1,26 @@
-{}
+{
+  "phenolphthalein": {
+    "acid": "none",
+    "neutral": "none",
+    "base": "#e0218a",
+    "transparentIn": ["acid", "neutral"]
+  },
+  "litmus": {
+    "acid": "#d62828",
+    "neutral": "#8e44ad",
+    "base": "#1f5fbf",
+    "transparentIn": []
+  },
+  "methylorange": {
+    "acid": "#e0303a",
+    "neutral": "#f39c12",
+    "base": "#f1c40f",
+    "transparentIn": []
+  },
+  "universalindicator": {
+    "acid": "#e53935",
+    "neutral": "#43a047",
+    "base": "#3949ab",
+    "transparentIn": []
+  }
+}

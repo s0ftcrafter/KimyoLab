@@ -1,1 +1,8 @@
-{}
+{
+  "series": ["Li", "K", "Ba", "Ca", "Na", "Mg", "Al", "Mn", "Zn", "Cr", "Fe", "Ni", "Sn", "Pb", "H", "Cu", "Hg", "Ag", "Pt", "Au"],
+  "reactsWithWater": ["Li", "K", "Ba", "Ca", "Na"],
+  "note": {
+    "ru": "В ряду Бекетова активность металлов уменьшается слева направо. Водород служит ориентиром для вытеснения водорода из разбавленных неокисляющих кислот.",
+    "uz": "Beketov qatorida metallarning faolligi chapdan o'ngga kamayadi. Vodorod metallar suyultirilgan oksidlovchi bo'lmagan kislotalardan vodorodni siqib chiqara olishini aniqlash uchun mezon bo'lib xizmat qiladi."
+  }
+}

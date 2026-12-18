@@ -1,1 +1,102 @@
-{}
+{
+  "H2": {
+    "name": { "ru": "Водород", "uz": "Vodorod" },
+    "color": null,
+    "smell": false,
+    "bubbles": "high",
+    "test": {
+      "ru": "При поджигании слышен хлопок.",
+      "uz": "Yondirilganda paqillagan tovush eshitiladi."
+    }
+  },
+  "O2": {
+    "name": { "ru": "Кислород", "uz": "Kislorod" },
+    "color": null,
+    "smell": false,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Тлеющая лучинка вспыхивает.",
+      "uz": "Cho'g'lanib turgan cho'p qayta alangalanadi."
+    }
+  },
+  "CO2": {
+    "name": { "ru": "Оксид углерода(IV)", "uz": "Uglerod(IV) oksid" },
+    "color": null,
+    "smell": false,
+    "bubbles": "high",
+    "test": {
+      "ru": "Известковая вода мутнеет.",
+      "uz": "Ohakli suv loyqalanadi."
+    }
+  },
+  "SO2": {
+    "name": { "ru": "Оксид серы(IV)", "uz": "Oltingugurt(IV) oksid" },
+    "color": null,
+    "smell": true,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Подкисленный раствор перманганата калия обесцвечивается. Газ имеет резкий запах.",
+      "uz": "Kislotali kaliy permanganat eritmasi rangsizlanadi. Gaz o'tkir hidli."
+    }
+  },
+  "H2S": {
+    "name": { "ru": "Сероводород", "uz": "Vodorod sulfid" },
+    "color": null,
+    "smell": true,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Бумага, смоченная раствором ацетата свинца(II), чернеет. Газ имеет запах тухлых яиц.",
+      "uz": "Qo'rg'oshin(II) asetat eritmasi bilan namlangan qog'oz qorayadi. Gazdan chirigan tuxum hidi keladi."
+    }
+  },
+  "NH3": {
+    "name": { "ru": "Аммиак", "uz": "Ammiak" },
+    "color": null,
+    "smell": true,
+    "bubbles": "low",
+    "test": {
+      "ru": "Влажная красная лакмусовая бумага синеет. Газ имеет резкий запах.",
+      "uz": "Nam qizil lakmus qog'ozi ko'karadi. Gaz o'tkir hidli."
+    }
+  },
+  "Cl2": {
+    "name": { "ru": "Хлор", "uz": "Xlor" },
+    "color": "#a9b63a",
+    "smell": true,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Влажная синяя лакмусовая бумага краснеет, затем обесцвечивается.",
+      "uz": "Nam ko'k lakmus qog'ozi qizaradi, so'ng rangsizlanadi."
+    }
+  },
+  "NO2": {
+    "name": { "ru": "Оксид азота(IV)", "uz": "Azot(IV) oksid" },
+    "color": "#a54f27",
+    "smell": true,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Бурый газ окрашивает влажную синюю лакмусовую бумагу в красный цвет.",
+      "uz": "Qo'ng'ir gaz nam ko'k lakmus qog'ozini qizartiradi."
+    }
+  },
+  "NO": {
+    "name": { "ru": "Оксид азота(II)", "uz": "Azot(II) oksid" },
+    "color": null,
+    "smell": false,
+    "bubbles": "medium",
+    "test": {
+      "ru": "Бесцветный газ буреет на воздухе при образовании NO2.",
+      "uz": "Rangsiz gaz havoda NO2 hosil bo'lishi tufayli qo'ng'ir tusga kiradi."
+    }
+  },
+  "HCl": {
+    "name": { "ru": "Хлороводород", "uz": "Vodorod xlorid" },
+    "color": null,
+    "smell": true,
+    "bubbles": "low",
+    "test": {
+      "ru": "При контакте с аммиаком образуется белый дым хлорида аммония.",
+      "uz": "Ammiak bilan ta'sirlashganda ammoniy xloridning oq tutuni hosil bo'ladi."
+    }
+  }
+}

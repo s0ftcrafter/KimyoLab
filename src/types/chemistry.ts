@@ -52,28 +52,36 @@ export interface Compound {
 }
 
 export interface Ion {
-  id: string
-  formula: string
   name: LocalizedText
   charge: number
+  kind: 'cation' | 'anion'
+  color: string | null
+}
+
+export interface ActivitySeries {
+  series: string[]
+  reactsWithWater: string[]
+  note: LocalizedText
 }
 
 export interface SolubilityEntry {
-  cation: string
-  anion: string
-  solubility: 'soluble' | 'slightly-soluble' | 'insoluble' | 'unknown'
+  solubility: 'soluble' | 'insoluble' | 'slightly' | 'decomposes' | 'none'
+  precipitateColor: string | null
 }
 
 export interface GasInfo {
-  formula: string
   name: LocalizedText
-  color: string
+  color: string | null
+  smell: boolean
+  bubbles: 'low' | 'medium' | 'high'
+  test: LocalizedText
 }
 
 export interface IndicatorInfo {
-  acidColor: string
-  neutralColor: string
-  baseColor: string
+  acid: string
+  neutral: string
+  base: string
+  transparentIn: ('acid' | 'neutral' | 'base')[]
 }
 
 export interface CuratedReaction {

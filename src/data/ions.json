@@ -1,1 +1,296 @@
-{}
+{
+  "H^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион водорода", "uz": "Vodorod ioni" },
+    "color": null
+  },
+  "Li^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион лития", "uz": "Litiy ioni" },
+    "color": null
+  },
+  "Na^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион натрия", "uz": "Natriy ioni" },
+    "color": null
+  },
+  "K^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион калия", "uz": "Kaliy ioni" },
+    "color": null
+  },
+  "NH4^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион аммония", "uz": "Ammoniy ioni" },
+    "color": null
+  },
+  "Ba^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион бария", "uz": "Bariy ioni" },
+    "color": null
+  },
+  "Ca^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион кальция", "uz": "Kalsiy ioni" },
+    "color": null
+  },
+  "Mg^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион магния", "uz": "Magniy ioni" },
+    "color": null
+  },
+  "Sr^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион стронция", "uz": "Stronsiy ioni" },
+    "color": null
+  },
+  "Al^3+": {
+    "charge": 3,
+    "kind": "cation",
+    "name": { "ru": "Ион алюминия", "uz": "Alyuminiy ioni" },
+    "color": null
+  },
+  "Cr^3+": {
+    "charge": 3,
+    "kind": "cation",
+    "name": { "ru": "Ион хрома(III)", "uz": "Xrom(III) ioni" },
+    "color": "#6b8e23"
+  },
+  "Fe^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион железа(II)", "uz": "Temir(II) ioni" },
+    "color": "#b5e3b5"
+  },
+  "Fe^3+": {
+    "charge": 3,
+    "kind": "cation",
+    "name": { "ru": "Ион железа(III)", "uz": "Temir(III) ioni" },
+    "color": "#c9832e"
+  },
+  "Ni^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион никеля(II)", "uz": "Nikel(II) ioni" },
+    "color": "#4caf50"
+  },
+  "Co^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион кобальта(II)", "uz": "Kobalt(II) ioni" },
+    "color": "#e88ab0"
+  },
+  "Mn^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион марганца(II)", "uz": "Marganes(II) ioni" },
+    "color": "#f8e0e6"
+  },
+  "Zn^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион цинка", "uz": "Rux ioni" },
+    "color": null
+  },
+  "Ag^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион серебра", "uz": "Kumush ioni" },
+    "color": null
+  },
+  "Hg^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион ртути(II)", "uz": "Simob(II) ioni" },
+    "color": null
+  },
+  "Pb^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион свинца(II)", "uz": "Qo'rg'oshin(II) ioni" },
+    "color": null
+  },
+  "Sn^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион олова(II)", "uz": "Qalay(II) ioni" },
+    "color": null
+  },
+  "Cu^2+": {
+    "charge": 2,
+    "kind": "cation",
+    "name": { "ru": "Ион меди(II)", "uz": "Mis(II) ioni" },
+    "color": "#3fa7e0"
+  },
+  "H3O^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион гидроксония", "uz": "Gidroksoniy ioni" },
+    "color": null
+  },
+  "Cu^+": {
+    "charge": 1,
+    "kind": "cation",
+    "name": { "ru": "Ион меди(I)", "uz": "Mis(I) ioni" },
+    "color": null
+  },
+  "OH^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Гидроксид-ион", "uz": "Gidroksid ioni" },
+    "color": null
+  },
+  "F^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Фторид-ион", "uz": "Ftorid ioni" },
+    "color": null
+  },
+  "Cl^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Хлорид-ион", "uz": "Xlorid ioni" },
+    "color": null
+  },
+  "Br^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Бромид-ион", "uz": "Bromid ioni" },
+    "color": null
+  },
+  "I^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Иодид-ион", "uz": "Yodid ioni" },
+    "color": null
+  },
+  "S^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Сульфид-ион", "uz": "Sulfid ioni" },
+    "color": null
+  },
+  "SO3^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Сульфит-ион", "uz": "Sulfit ioni" },
+    "color": null
+  },
+  "SO4^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Сульфат-ион", "uz": "Sulfat ioni" },
+    "color": null
+  },
+  "NO3^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Нитрат-ион", "uz": "Nitrat ioni" },
+    "color": null
+  },
+  "PO4^3-": {
+    "charge": -3,
+    "kind": "anion",
+    "name": { "ru": "Фосфат-ион", "uz": "Fosfat ioni" },
+    "color": null
+  },
+  "CO3^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Карбонат-ион", "uz": "Karbonat ioni" },
+    "color": null
+  },
+  "SiO3^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Силикат-ион", "uz": "Silikat ioni" },
+    "color": null
+  },
+  "CH3COO^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Ацетат-ион", "uz": "Asetat ioni" },
+    "color": null
+  },
+  "HCO3^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Гидрокарбонат-ион", "uz": "Gidrokarbonat ioni" },
+    "color": null
+  },
+  "MnO4^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Перманганат-ион", "uz": "Permanganat ioni" },
+    "color": "#8b008b"
+  },
+  "CrO4^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Хромат-ион", "uz": "Xromat ioni" },
+    "color": "#ffd400"
+  },
+  "Cr2O7^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Дихромат-ион", "uz": "Dixromat ioni" },
+    "color": "#ff8c00"
+  },
+  "HS^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Гидросульфид-ион", "uz": "Gidrosulfid ioni" },
+    "color": null
+  },
+  "HSO4^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Гидросульфат-ион", "uz": "Gidrosulfat ioni" },
+    "color": null
+  },
+  "HPO4^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Гидрофосфат-ион", "uz": "Gidrofosfat ioni" },
+    "color": null
+  },
+  "H2PO4^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Дигидрофосфат-ион", "uz": "Digidrofosfat ioni" },
+    "color": null
+  },
+  "NO2^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Нитрит-ион", "uz": "Nitrit ioni" },
+    "color": null
+  },
+  "ClO^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Гипохлорит-ион", "uz": "Gipoxlorit ioni" },
+    "color": null
+  },
+  "C2O4^2-": {
+    "charge": -2,
+    "kind": "anion",
+    "name": { "ru": "Оксалат-ион", "uz": "Oksalat ioni" },
+    "color": null
+  },
+  "SCN^-": {
+    "charge": -1,
+    "kind": "anion",
+    "name": { "ru": "Тиоцианат-ион", "uz": "Tiosianat ioni" },
+    "color": null
+  }
+}
