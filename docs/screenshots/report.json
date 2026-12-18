@@ -1,0 +1,192 @@
+{
+  "a": {
+    "1280x720": {
+      "empty": {
+        "consoleErrors": [
+          {
+            "source": "console",
+            "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "url": "http://localhost:4173/favicon.ico"
+          }
+        ],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 18.28
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "1920x1080": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.66
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    }
+  },
+  "b": {
+    "1280x720": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.67
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    },
+    "1920x1080": {
+      "empty": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "zn-hcl": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "na-h2o": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        },
+        "averageFrameTimeMs": 16.66
+      },
+      "phenolphthalein-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      },
+      "uz-cuso4-naoh": {
+        "consoleErrors": [],
+        "scrollbars": {
+          "vertical": false,
+          "horizontal": false
+        }
+      }
+    }
+  }
+}
